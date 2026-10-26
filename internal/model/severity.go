@@ -30,3 +30,9 @@ func (s Severity) String() string {
 }
 
 // ParseSeverity converts a string into a Severity.
+func ParseSeverity(value string) (Severity, error) {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "info", "informational", "note":
+		return SeverityInfo, nil
+	case "low", "minor":
+		return SeverityLow, nil
