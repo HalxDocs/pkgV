@@ -87,3 +87,10 @@ func (s *Severity) UnmarshalYAML(node *yaml.Node) error {
 		return err
 	}
 	*s = parsed
+	return nil
+}
+
+// AtLeast reports whether s is at least as severe as threshold.
+func (s Severity) AtLeast(threshold Severity) bool {
+	return s >= threshold
+}
