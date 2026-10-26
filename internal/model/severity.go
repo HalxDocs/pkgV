@@ -68,3 +68,11 @@ func (s *Severity) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	parsed, err := ParseSeverity(value)
+	if err != nil {
+		return err
+	}
+	*s = parsed
+	return nil
+}
+
+// MarshalYAML encodes severity as its string form.
