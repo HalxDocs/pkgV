@@ -57,3 +57,8 @@ func MustParseSeverity(value string) Severity {
 }
 
 // MarshalJSON encodes severity as its string form.
+func (s Severity) MarshalJSON() ([]byte, error) {
+	return json.Marshal(s.String())
+}
+
+// UnmarshalJSON decodes severity from a string.
