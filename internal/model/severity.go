@@ -48,3 +48,12 @@ func ParseSeverity(value string) (Severity, error) {
 }
 
 // MustParseSeverity is ParseSeverity for trusted, embedded values.
+func MustParseSeverity(value string) Severity {
+	s, err := ParseSeverity(value)
+	if err != nil {
+		panic(err)
+	}
+	return s
+}
+
+// MarshalJSON encodes severity as its string form.
