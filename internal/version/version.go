@@ -23,3 +23,9 @@ type Info struct {
 }
 
 // Get returns the build information for this binary.
+func Get() Info {
+	return Info{
+		Version:   Version,
+		Commit:    Commit,
+		Date:      Date,
+		GoVersion: runtime.Version(),
