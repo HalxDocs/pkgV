@@ -81,3 +81,9 @@ func (s Severity) MarshalYAML() (any, error) {
 }
 
 // UnmarshalYAML decodes severity from a YAML scalar.
+func (s *Severity) UnmarshalYAML(node *yaml.Node) error {
+	parsed, err := ParseSeverity(node.Value)
+	if err != nil {
+		return err
+	}
+	*s = parsed
