@@ -62,3 +62,9 @@ func (s Severity) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON decodes severity from a string.
+func (s *Severity) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	parsed, err := ParseSeverity(value)
