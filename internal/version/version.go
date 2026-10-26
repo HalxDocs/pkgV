@@ -7,3 +7,10 @@ import (
 )
 
 // These values are overridden at build time with -ldflags.
+var (
+	Version = "dev"
+	Commit  = "none"
+	Date    = "unknown"
+)
+
+// Info describes the running pkgV build.
