@@ -36,3 +36,9 @@ func ParseSeverity(value string) (Severity, error) {
 		return SeverityInfo, nil
 	case "low", "minor":
 		return SeverityLow, nil
+	case "medium", "moderate", "warning", "warn":
+		return SeverityMedium, nil
+	case "high", "major", "error":
+		return SeverityHigh, nil
+	case "critical", "severe", "blocker":
+		return SeverityCritical, nil
