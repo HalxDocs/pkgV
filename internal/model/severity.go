@@ -42,3 +42,9 @@ func ParseSeverity(value string) (Severity, error) {
 		return SeverityHigh, nil
 	case "critical", "severe", "blocker":
 		return SeverityCritical, nil
+	default:
+		return SeverityInfo, fmt.Errorf("unknown severity %q", value)
+	}
+}
+
+// MustParseSeverity is ParseSeverity for trusted, embedded values.
