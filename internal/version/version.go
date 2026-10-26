@@ -29,3 +29,11 @@ func Get() Info {
 		Commit:    Commit,
 		Date:      Date,
 		GoVersion: runtime.Version(),
+		Platform:  runtime.GOOS + "/" + runtime.GOARCH,
+	}
+}
+
+// String returns a human-readable build summary.
+func (i Info) String() string {
+	return fmt.Sprintf("pkgv %s (commit %s, built %s, %s, %s)", i.Version, i.Commit, i.Date, i.GoVersion, i.Platform)
+}
