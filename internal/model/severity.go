@@ -22,3 +22,11 @@ const (
 var severityNames = [...]string{"info", "low", "medium", "high", "critical"}
 
 // String returns the lower-case severity name.
+func (s Severity) String() string {
+	if int(s) < 0 || int(s) >= len(severityNames) {
+		return "unknown"
+	}
+	return severityNames[s]
+}
+
+// ParseSeverity converts a string into a Severity.
