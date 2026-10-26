@@ -1,0 +1,8 @@
+/pkgv
+/out/
+*.sarif
+*.test
+coverage.out
+/dist/
+.DS_Store
+.pkgv-baseline.json
