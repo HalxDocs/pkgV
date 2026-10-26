@@ -76,3 +76,8 @@ func (s *Severity) UnmarshalJSON(data []byte) error {
 }
 
 // MarshalYAML encodes severity as its string form.
+func (s Severity) MarshalYAML() (any, error) {
+	return s.String(), nil
+}
+
+// UnmarshalYAML decodes severity from a YAML scalar.
