@@ -22,3 +22,9 @@ func ShannonEntropy(s string) float64 {
 }
 
 // IsLikelySecret reports whether a candidate looks random enough to be a key.
+func IsLikelySecret(candidate string, minLength int, minEntropy float64) bool {
+	if len(candidate) < minLength {
+		return false
+	}
+	return ShannonEntropy(candidate) >= minEntropy
+}
