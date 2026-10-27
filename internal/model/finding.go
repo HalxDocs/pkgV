@@ -34,3 +34,12 @@ func (f Finding) Location() string {
 	}
 	location := filepath.ToSlash(f.File)
 	if f.Line > 0 {
+		location = fmt.Sprintf("%s:%d", location, f.Line)
+		if f.Column > 0 {
+			location = fmt.Sprintf("%s:%d", location, f.Column)
+		}
+	}
+	return location
+}
+
+// EnsureFingerprint computes a stable identity for de-duplication and baselines.
