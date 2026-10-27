@@ -29,3 +29,10 @@ func (idx *LineIndex) Position(offset int) (line, column int) {
 	}
 	line = sort.Search(len(idx.starts), func(i int) bool { return idx.starts[i] > offset })
 	if line == 0 {
+		line = 1
+	}
+	column = offset - idx.starts[line-1] + 1
+	return line, column
+}
+
+// Snippet returns the trimmed line containing offset, capped at max runes.
