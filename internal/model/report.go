@@ -51,3 +51,9 @@ func NewReport(version string, roots, scanners []string) *Report {
 }
 
 // Finalize sorts findings and fills in derived statistics.
+func (r *Report) Finalize() {
+	sort.SliceStable(r.Findings, func(i, j int) bool {
+		a, b := r.Findings[i], r.Findings[j]
+		if a.Severity != b.Severity {
+			return a.Severity > b.Severity
+		}
