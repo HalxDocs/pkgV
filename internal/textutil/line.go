@@ -48,3 +48,8 @@ func (idx *LineIndex) Snippet(data []byte, offset, max int) string {
 	}
 	lineBytes := bytes.TrimRight(data[start:end], "\r")
 	text := strings.TrimSpace(string(lineBytes))
+	if max > 0 && len(text) > max {
+		text = text[:max] + "..."
+	}
+	return text
+}
