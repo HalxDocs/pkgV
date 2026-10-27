@@ -69,3 +69,12 @@ func (r *Report) Finalize() {
 		return a.Message < b.Message
 	})
 	for i := range r.Findings {
+		r.Findings[i].EnsureFingerprint()
+	}
+	r.Stats.Findings = len(r.Findings)
+	if !r.StartedAt.IsZero() {
+		r.DurationMS = time.Since(r.StartedAt).Milliseconds()
+	}
+}
+
+// Counts returns the number of findings at each severity.
