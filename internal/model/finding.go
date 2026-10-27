@@ -21,3 +21,10 @@ type Finding struct {
 	Column      int      `json:"column,omitempty" yaml:"column,omitempty"`
 	Snippet     string   `json:"snippet,omitempty" yaml:"snippet,omitempty"`
 	Message     string   `json:"message" yaml:"message"`
+	Remediation string   `json:"remediation,omitempty" yaml:"remediation,omitempty"`
+	References  []string `json:"references,omitempty" yaml:"references,omitempty"`
+	Tags        []string `json:"tags,omitempty" yaml:"tags,omitempty"`
+	Fingerprint string   `json:"fingerprint" yaml:"fingerprint"`
+}
+
+// Location returns a compact file:line:column location.
