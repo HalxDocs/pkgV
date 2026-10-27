@@ -49,3 +49,12 @@ func (f *Finding) EnsureFingerprint() {
 	}
 	material := strings.Join([]string{
 		f.RuleID,
+		filepath.ToSlash(f.File),
+		strings.TrimSpace(f.Snippet),
+		f.Message,
+	}, "\x00")
+	sum := sha256.Sum256([]byte(material))
+	f.Fingerprint = hex.EncodeToString(sum[:])
+}
+
+// Clone returns a deep-enough copy for reporting.
