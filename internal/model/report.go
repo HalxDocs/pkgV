@@ -57,3 +57,9 @@ func (r *Report) Finalize() {
 		if a.Severity != b.Severity {
 			return a.Severity > b.Severity
 		}
+		if a.File != b.File {
+			return a.File < b.File
+		}
+		if a.Line != b.Line {
+			return a.Line < b.Line
+		}
