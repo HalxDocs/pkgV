@@ -38,3 +38,9 @@ type Report struct {
 }
 
 // NewReport creates an empty, well-formed report.
+func NewReport(version string, roots, scanners []string) *Report {
+	return &Report{
+		SchemaVersion: SchemaVersion,
+		Tool:          "pkgv",
+		Version:       version,
+		StartedAt:     time.Now().UTC(),
