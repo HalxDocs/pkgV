@@ -30,3 +30,11 @@ type Report struct {
 	Version       string      `json:"version"`
 	StartedAt     time.Time   `json:"started_at"`
 	DurationMS    int64       `json:"duration_ms"`
+	Roots         []string    `json:"roots"`
+	Scanners      []string    `json:"scanners"`
+	Stats         Stats       `json:"stats"`
+	Findings      []Finding   `json:"findings"`
+	Errors        []ScanError `json:"errors,omitempty"`
+}
+
+// NewReport creates an empty, well-formed report.
