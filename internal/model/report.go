@@ -78,3 +78,12 @@ func (r *Report) Finalize() {
 }
 
 // Counts returns the number of findings at each severity.
+func (r *Report) Counts() map[Severity]int {
+	counts := make(map[Severity]int, 5)
+	for _, finding := range r.Findings {
+		counts[finding.Severity]++
+	}
+	return counts
+}
+
+// HighestSeverity returns the highest severity in the report.
