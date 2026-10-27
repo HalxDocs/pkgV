@@ -28,3 +28,9 @@ type Finding struct {
 }
 
 // Location returns a compact file:line:column location.
+func (f Finding) Location() string {
+	if f.File == "" {
+		return "-"
+	}
+	location := filepath.ToSlash(f.File)
+	if f.Line > 0 {
