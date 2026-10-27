@@ -24,3 +24,9 @@ type Stats struct {
 }
 
 // Report is the complete result of one pkgV invocation.
+type Report struct {
+	SchemaVersion string      `json:"schema_version"`
+	Tool          string      `json:"tool"`
+	Version       string      `json:"version"`
+	StartedAt     time.Time   `json:"started_at"`
+	DurationMS    int64       `json:"duration_ms"`
