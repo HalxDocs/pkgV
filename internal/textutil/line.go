@@ -23,3 +23,9 @@ func NewLineIndex(data []byte) *LineIndex {
 }
 
 // Position returns the 1-based line and column for a byte offset.
+func (idx *LineIndex) Position(offset int) (line, column int) {
+	if offset < 0 {
+		offset = 0
+	}
+	line = sort.Search(len(idx.starts), func(i int) bool { return idx.starts[i] > offset })
+	if line == 0 {
