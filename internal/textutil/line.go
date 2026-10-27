@@ -18,3 +18,8 @@ func NewLineIndex(data []byte) *LineIndex {
 		if b == '\n' {
 			starts = append(starts, i+1)
 		}
+	}
+	return &LineIndex{starts: starts}
+}
+
+// Position returns the 1-based line and column for a byte offset.
