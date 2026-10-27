@@ -93,3 +93,8 @@ func (r *Report) HighestSeverity() Severity {
 		if finding.Severity > highest {
 			highest = finding.Severity
 		}
+	}
+	return highest
+}
+
+// AddFinding appends a finding, assigning its fingerprint.
