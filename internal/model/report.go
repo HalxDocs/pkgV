@@ -16,3 +16,11 @@ type ScanError struct {
 }
 
 // Stats summarizes scanning work.
+type Stats struct {
+	FilesScanned int   `json:"files_scanned"`
+	FilesSkipped int   `json:"files_skipped"`
+	BytesScanned int64 `json:"bytes_scanned"`
+	Findings     int   `json:"findings"`
+}
+
+// Report is the complete result of one pkgV invocation.
