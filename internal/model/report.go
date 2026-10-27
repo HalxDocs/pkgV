@@ -63,3 +63,9 @@ func (r *Report) Finalize() {
 		if a.Line != b.Line {
 			return a.Line < b.Line
 		}
+		if a.RuleID != b.RuleID {
+			return a.RuleID < b.RuleID
+		}
+		return a.Message < b.Message
+	})
+	for i := range r.Findings {
