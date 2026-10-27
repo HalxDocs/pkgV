@@ -104,3 +104,9 @@ func (r *Report) AddFinding(finding Finding) {
 }
 
 // AddError appends a non-fatal error.
+func (r *Report) AddError(scanner, path string, err error) {
+	if err == nil {
+		return
+	}
+	r.Errors = append(r.Errors, ScanError{Scanner: scanner, Path: path, Message: err.Error()})
+}
