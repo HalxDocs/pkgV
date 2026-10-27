@@ -15,3 +15,10 @@ func ShannonEntropy(s string) float64 {
 	}
 	var entropy float64
 	for _, count := range counts {
+		p := float64(count) / float64(total)
+		entropy -= p * math.Log2(p)
+	}
+	return entropy
+}
+
+// IsLikelySecret reports whether a candidate looks random enough to be a key.
