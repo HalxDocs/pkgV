@@ -42,3 +42,9 @@ func (idx *LineIndex) Snippet(data []byte, offset, max int) string {
 		return ""
 	}
 	start := idx.starts[line-1]
+	end := len(data)
+	if line < len(idx.starts) {
+		end = idx.starts[line] - 1
+	}
+	lineBytes := bytes.TrimRight(data[start:end], "\r")
+	text := strings.TrimSpace(string(lineBytes))
