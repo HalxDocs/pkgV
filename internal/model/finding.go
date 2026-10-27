@@ -58,3 +58,9 @@ func (f *Finding) EnsureFingerprint() {
 }
 
 // Clone returns a deep-enough copy for reporting.
+func (f Finding) Clone() Finding {
+	copy := f
+	copy.References = append([]string(nil), f.References...)
+	copy.Tags = append([]string(nil), f.Tags...)
+	return copy
+}
