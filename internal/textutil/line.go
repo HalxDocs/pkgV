@@ -36,3 +36,9 @@ func (idx *LineIndex) Position(offset int) (line, column int) {
 }
 
 // Snippet returns the trimmed line containing offset, capped at max runes.
+func (idx *LineIndex) Snippet(data []byte, offset, max int) string {
+	line, _ := idx.Position(offset)
+	if line < 1 || line > len(idx.starts) {
+		return ""
+	}
+	start := idx.starts[line-1]
