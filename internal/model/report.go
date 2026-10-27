@@ -44,3 +44,10 @@ func NewReport(version string, roots, scanners []string) *Report {
 		Tool:          "pkgv",
 		Version:       version,
 		StartedAt:     time.Now().UTC(),
+		Roots:         append([]string(nil), roots...),
+		Scanners:      append([]string(nil), scanners...),
+		Findings:      []Finding{},
+	}
+}
+
+// Finalize sorts findings and fills in derived statistics.
