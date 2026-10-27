@@ -98,3 +98,9 @@ func (r *Report) HighestSeverity() Severity {
 }
 
 // AddFinding appends a finding, assigning its fingerprint.
+func (r *Report) AddFinding(finding Finding) {
+	finding.EnsureFingerprint()
+	r.Findings = append(r.Findings, finding)
+}
+
+// AddError appends a non-fatal error.
