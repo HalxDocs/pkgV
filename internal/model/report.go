@@ -87,3 +87,9 @@ func (r *Report) Counts() map[Severity]int {
 }
 
 // HighestSeverity returns the highest severity in the report.
+func (r *Report) HighestSeverity() Severity {
+	highest := SeverityInfo
+	for _, finding := range r.Findings {
+		if finding.Severity > highest {
+			highest = finding.Severity
+		}
