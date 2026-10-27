@@ -43,3 +43,9 @@ func (f Finding) Location() string {
 }
 
 // EnsureFingerprint computes a stable identity for de-duplication and baselines.
+func (f *Finding) EnsureFingerprint() {
+	if f.Fingerprint != "" {
+		return
+	}
+	material := strings.Join([]string{
+		f.RuleID,
