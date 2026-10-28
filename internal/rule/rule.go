@@ -72,3 +72,9 @@ func (r *Rule) Normalize() {
 	}
 	if r.Message == "" {
 		r.Message = r.Title
+	}
+	if r.Description == "" {
+		r.Description = r.Title
+	}
+	for i := range r.FileTypes {
+		r.FileTypes[i] = strings.ToLower(strings.TrimPrefix(strings.TrimSpace(r.FileTypes[i]), "."))
