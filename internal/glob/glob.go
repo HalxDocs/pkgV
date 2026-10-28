@@ -41,3 +41,9 @@ func Match(pattern, name string) (bool, error) {
 }
 
 // MatchAny reports whether any pattern matches name.
+func MatchAny(patterns []string, name string) bool {
+	for _, pattern := range patterns {
+		if ok, err := Match(pattern, name); err == nil && ok {
+			return true
+		}
+	}
