@@ -11,3 +11,11 @@ import (
 // Level controls diagnostic verbosity.
 type Level int
 
+const (
+	LevelQuiet Level = iota
+	LevelNormal
+	LevelVerbose
+	LevelDebug
+)
+
+// Logger writes human-readable diagnostics to stderr.
