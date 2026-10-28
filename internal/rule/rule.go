@@ -11,3 +11,11 @@ import (
 )
 
 // Detection types.
+const (
+	TypeRegex   = "regex"
+	TypeLiteral = "literal"
+	TypePath    = "path"
+	TypeGlob    = "glob"
+)
+
+// Match modes for multi-pattern rules.
