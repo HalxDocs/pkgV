@@ -14,3 +14,9 @@ type PathFilter struct {
 }
 
 // Matches reports whether path is selected by the filter.
+func (f PathFilter) Matches(name string) bool {
+	if len(f.Include) > 0 && !glob.MatchAny(f.Include, name) {
+		return false
+	}
+	if len(f.Exclude) > 0 && glob.MatchAny(f.Exclude, name) {
+		return false
