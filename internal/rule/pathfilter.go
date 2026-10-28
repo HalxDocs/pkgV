@@ -25,3 +25,9 @@ func (f PathFilter) Matches(name string) bool {
 }
 
 // Validate checks every glob in the filter.
+func (f PathFilter) Validate() error {
+	for _, pattern := range append(append([]string(nil), f.Include...), f.Exclude...) {
+		if err := glob.Validate(pattern); err != nil {
+			return err
+		}
+	}
