@@ -41,3 +41,13 @@ func (f PathFilter) Describe() string {
 	}
 	parts := append([]string(nil), f.Include...)
 	if len(f.Exclude) > 0 {
+		parts = append(parts, "except "+strings.Join(f.Exclude, ", "))
+	}
+	return strings.Join(parts, ", ")
+}
+
+// String implements fmt.Stringer.
+func (f PathFilter) String() string { return f.Describe() }
+
+// ErrEmptyInclude is returned when a path rule has no include globs.
+var ErrEmptyInclude = fmt.Errorf("path rules require at least one include glob")
