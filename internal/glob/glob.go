@@ -32,3 +32,12 @@ func Match(pattern, name string) (bool, error) {
 	}
 	// "**/foo" should also match a root-level "foo" for intuitive rules.
 	if strings.HasPrefix(pattern, "**/") {
+		matched, err = doublestar.Match(strings.TrimPrefix(pattern, "**/"), name)
+		if err != nil {
+			return false, err
+		}
+	}
+	return matched, nil
+}
+
+// MatchAny reports whether any pattern matches name.
