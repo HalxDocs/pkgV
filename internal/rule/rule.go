@@ -43,3 +43,14 @@ type Rule struct {
 	MinEntropy  float64        `yaml:"min_entropy,omitempty" json:"min_entropy,omitempty"`
 	MinLength   int            `yaml:"min_length,omitempty" json:"min_length,omitempty"`
 	Paths       PathFilter     `yaml:"paths,omitempty" json:"paths,omitempty"`
+	Tags        []string       `yaml:"tags,omitempty" json:"tags,omitempty"`
+	Remediation string         `yaml:"remediation,omitempty" json:"remediation,omitempty"`
+	References  []string       `yaml:"references,omitempty" json:"references,omitempty"`
+	Enabled     *bool          `yaml:"enabled,omitempty" json:"enabled,omitempty"`
+	Source      string         `yaml:"-" json:"source,omitempty"`
+}
+
+// IsEnabled reports whether the rule is enabled (the default).
+func (r *Rule) IsEnabled() bool { return r.Enabled == nil || *r.Enabled }
+
+// Normalize fills defaults and canonicalizes fields.
