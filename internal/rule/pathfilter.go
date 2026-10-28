@@ -20,3 +20,8 @@ func (f PathFilter) Matches(name string) bool {
 	}
 	if len(f.Exclude) > 0 && glob.MatchAny(f.Exclude, name) {
 		return false
+	}
+	return true
+}
+
+// Validate checks every glob in the filter.
