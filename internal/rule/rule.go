@@ -19,3 +19,9 @@ const (
 )
 
 // Match modes for multi-pattern rules.
+const (
+	ModeAny = "any"
+	ModeAll = "all"
+)
+
+// Rule is one declarative detection. Rules are data, never executable code.
