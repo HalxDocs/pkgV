@@ -51,3 +51,15 @@ func MatchAny(patterns []string, name string) bool {
 }
 
 // Validate checks that every pattern is syntactically valid.
+func Validate(pattern string) error {
+	if pattern == "" {
+		return fmt.Errorf("empty glob")
+	}
+	_, err := doublestar.Match(pattern, "probe")
+	return err
+}
+
+// CleanBase returns the final component of a slash path.
+func CleanBase(name string) string {
+	return path.Base(Normalize(name))
+}
