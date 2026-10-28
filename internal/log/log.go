@@ -57,3 +57,9 @@ func (l *Logger) Debugf(format string, args ...any) {
 }
 
 // Warnf logs a warning even in normal mode.
+func (l *Logger) Warnf(format string, args ...any) {
+	if l == nil || l.level == LevelQuiet {
+		return
+	}
+	l.log(LevelNormal, "pkgv: warning: ", format, args...)
+}
