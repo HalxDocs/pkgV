@@ -60,3 +60,9 @@ func (r *Rule) Normalize() {
 	r.Category = strings.ToLower(strings.TrimSpace(r.Category))
 	r.Confidence = strings.ToLower(strings.TrimSpace(r.Confidence))
 	r.Type = strings.ToLower(strings.TrimSpace(r.Type))
+	if r.Type == "" {
+		r.Type = TypeRegex
+	}
+	if r.Mode == "" {
+		r.Mode = ModeAny
+	}
