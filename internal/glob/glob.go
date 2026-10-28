@@ -26,3 +26,9 @@ func Match(pattern, name string) (bool, error) {
 	matched, err := doublestar.Match(pattern, name)
 	if err != nil {
 		return false, fmt.Errorf("invalid glob %q: %w", pattern, err)
+	}
+	if matched {
+		return true, nil
+	}
+	// "**/foo" should also match a root-level "foo" for intuitive rules.
+	if strings.HasPrefix(pattern, "**/") {
