@@ -31,3 +31,7 @@ func (f PathFilter) Validate() error {
 			return err
 		}
 	}
+	return nil
+}
+
+// Describe renders the filter for rule listings.
