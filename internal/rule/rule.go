@@ -25,3 +25,9 @@ const (
 )
 
 // Rule is one declarative detection. Rules are data, never executable code.
+type Rule struct {
+	ID          string         `yaml:"id" json:"id"`
+	Title       string         `yaml:"title" json:"title"`
+	Severity    model.Severity `yaml:"severity" json:"severity"`
+	Category    string         `yaml:"category" json:"category"`
+	Confidence  string         `yaml:"confidence,omitempty" json:"confidence,omitempty"`
