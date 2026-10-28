@@ -16,3 +16,7 @@ func Normalize(name string) string {
 	if name == "" {
 		return "."
 	}
+	return name
+}
+
+// Match reports whether name matches pattern. Patterns use doublestar syntax.
