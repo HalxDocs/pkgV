@@ -26,3 +26,13 @@ type Logger struct {
 }
 
 // New creates a logger targeting out.
+func New(out io.Writer, level Level) *Logger {
+	if out == nil {
+		out = os.Stderr
+	}
+	return &Logger{out: out, level: level}
+}
+
+// Default is a normal-verbosity stderr logger.
+var Default = New(os.Stderr, LevelNormal)
+
