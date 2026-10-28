@@ -47,3 +47,7 @@ func MatchAny(patterns []string, name string) bool {
 			return true
 		}
 	}
+	return false
+}
+
+// Validate checks that every pattern is syntactically valid.
