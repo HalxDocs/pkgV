@@ -36,3 +36,9 @@ func New(out io.Writer, level Level) *Logger {
 // Default is a normal-verbosity stderr logger.
 var Default = New(os.Stderr, LevelNormal)
 
+func (l *Logger) log(level Level, prefix, format string, args ...any) {
+	if l == nil || level > l.level || l.level == LevelQuiet {
+		return
+	}
+	l.mu.Lock()
+	defer l.mu.Unlock()
