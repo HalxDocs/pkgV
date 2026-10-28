@@ -37,3 +37,9 @@ type Rule struct {
 	Pattern     string         `yaml:"pattern,omitempty" json:"pattern,omitempty"`
 	Patterns    []string       `yaml:"patterns,omitempty" json:"patterns,omitempty"`
 	Mode        string         `yaml:"mode,omitempty" json:"mode,omitempty"`
+	Flags       string         `yaml:"flags,omitempty" json:"flags,omitempty"`
+	FileTypes   []string       `yaml:"file_types,omitempty" json:"file_types,omitempty"`
+	Keywords    []string       `yaml:"keywords,omitempty" json:"keywords,omitempty"`
+	MinEntropy  float64        `yaml:"min_entropy,omitempty" json:"min_entropy,omitempty"`
+	MinLength   int            `yaml:"min_length,omitempty" json:"min_length,omitempty"`
+	Paths       PathFilter     `yaml:"paths,omitempty" json:"paths,omitempty"`
