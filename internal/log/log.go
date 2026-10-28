@@ -42,3 +42,13 @@ func (l *Logger) log(level Level, prefix, format string, args ...any) {
 	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	fmt.Fprintf(l.out, "%s%s\n", prefix, fmt.Sprintf(format, args...))
+}
+
+// Infof logs a normal informational message.
+func (l *Logger) Infof(format string, args ...any) { l.log(LevelNormal, "", format, args...) }
+
+// Verbosef logs a message only in verbose mode.
+func (l *Logger) Verbosef(format string, args ...any) { l.log(LevelVerbose, "pkgv: ", format, args...) }
+
+// Debugf logs a message only in debug mode.
