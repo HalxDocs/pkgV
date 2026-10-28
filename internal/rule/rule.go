@@ -66,3 +66,9 @@ func (r *Rule) Normalize() {
 	if r.Mode == "" {
 		r.Mode = ModeAny
 	}
+	r.Mode = strings.ToLower(strings.TrimSpace(r.Mode))
+	if r.Confidence == "" {
+		r.Confidence = "medium"
+	}
+	if r.Message == "" {
+		r.Message = r.Title
