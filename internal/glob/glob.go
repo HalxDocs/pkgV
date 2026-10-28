@@ -10,3 +10,9 @@ import (
 )
 
 // Normalize converts a filesystem path to the slash form used by rules.
+func Normalize(name string) string {
+	name = strings.ReplaceAll(name, "\\", "/")
+	name = strings.TrimPrefix(name, "./")
+	if name == "" {
+		return "."
+	}
