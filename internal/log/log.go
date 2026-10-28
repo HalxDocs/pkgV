@@ -4,3 +4,10 @@ package log
 import (
 	"fmt"
 	"io"
+	"os"
+	"sync"
+)
+
+// Level controls diagnostic verbosity.
+type Level int
+
