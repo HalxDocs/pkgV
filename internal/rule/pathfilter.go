@@ -35,3 +35,9 @@ func (f PathFilter) Validate() error {
 }
 
 // Describe renders the filter for rule listings.
+func (f PathFilter) Describe() string {
+	if len(f.Include) == 0 {
+		return "all files"
+	}
+	parts := append([]string(nil), f.Include...)
+	if len(f.Exclude) > 0 {
