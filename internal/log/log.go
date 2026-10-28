@@ -52,3 +52,8 @@ func (l *Logger) Infof(format string, args ...any) { l.log(LevelNormal, "", form
 func (l *Logger) Verbosef(format string, args ...any) { l.log(LevelVerbose, "pkgv: ", format, args...) }
 
 // Debugf logs a message only in debug mode.
+func (l *Logger) Debugf(format string, args ...any) {
+	l.log(LevelDebug, "pkgv[debug]: ", format, args...)
+}
+
+// Warnf logs a warning even in normal mode.
