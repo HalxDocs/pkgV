@@ -19,3 +19,10 @@ const (
 )
 
 // Logger writes human-readable diagnostics to stderr.
+type Logger struct {
+	mu    sync.Mutex
+	out   io.Writer
+	level Level
+}
+
+// New creates a logger targeting out.
