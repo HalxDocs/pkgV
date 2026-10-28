@@ -54,3 +54,9 @@ type Rule struct {
 func (r *Rule) IsEnabled() bool { return r.Enabled == nil || *r.Enabled }
 
 // Normalize fills defaults and canonicalizes fields.
+func (r *Rule) Normalize() {
+	r.ID = strings.TrimSpace(r.ID)
+	r.Title = strings.TrimSpace(r.Title)
+	r.Category = strings.ToLower(strings.TrimSpace(r.Category))
+	r.Confidence = strings.ToLower(strings.TrimSpace(r.Confidence))
+	r.Type = strings.ToLower(strings.TrimSpace(r.Type))
