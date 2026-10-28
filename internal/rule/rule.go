@@ -31,3 +31,9 @@ type Rule struct {
 	Severity    model.Severity `yaml:"severity" json:"severity"`
 	Category    string         `yaml:"category" json:"category"`
 	Confidence  string         `yaml:"confidence,omitempty" json:"confidence,omitempty"`
+	Description string         `yaml:"description,omitempty" json:"description,omitempty"`
+	Message     string         `yaml:"message,omitempty" json:"message,omitempty"`
+	Type        string         `yaml:"type,omitempty" json:"type,omitempty"`
+	Pattern     string         `yaml:"pattern,omitempty" json:"pattern,omitempty"`
+	Patterns    []string       `yaml:"patterns,omitempty" json:"patterns,omitempty"`
+	Mode        string         `yaml:"mode,omitempty" json:"mode,omitempty"`
