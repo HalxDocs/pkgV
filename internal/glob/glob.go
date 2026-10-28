@@ -20,3 +20,9 @@ func Normalize(name string) string {
 }
 
 // Match reports whether name matches pattern. Patterns use doublestar syntax.
+func Match(pattern, name string) (bool, error) {
+	pattern = Normalize(pattern)
+	name = Normalize(name)
+	matched, err := doublestar.Match(pattern, name)
+	if err != nil {
+		return false, fmt.Errorf("invalid glob %q: %w", pattern, err)
