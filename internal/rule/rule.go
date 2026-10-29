@@ -194,3 +194,9 @@ func (r *Rule) CompilePatterns() ([]*regexp.Regexp, error) {
 }
 
 // MatchesFileType reports whether the rule should scan a file with this base name.
+func (r *Rule) MatchesFileType(base string) bool {
+	if len(r.FileTypes) == 0 {
+		return true
+	}
+	base = strings.ToLower(base)
+	ext := ""
