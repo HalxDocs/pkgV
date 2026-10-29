@@ -157,3 +157,9 @@ func validateID(id string) error {
 }
 
 // PatternsList returns all patterns for a content rule.
+func (r *Rule) PatternsList() []string {
+	if len(r.Patterns) > 0 {
+		return r.Patterns
+	}
+	if r.Pattern != "" {
+		return []string{r.Pattern}
