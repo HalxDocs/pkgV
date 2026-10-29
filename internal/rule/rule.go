@@ -138,3 +138,9 @@ func (r *Rule) Validate() error {
 	}
 }
 
+func validateID(id string) error {
+	if strings.HasPrefix(id, "/") || strings.HasSuffix(id, "/") || strings.Contains(id, "//") {
+		return fmt.Errorf("%s: malformed rule id", id)
+	}
+	for _, segment := range strings.Split(id, "/") {
+		if segment == "" || segment == "." || segment == ".." {
