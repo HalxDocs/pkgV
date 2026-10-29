@@ -121,3 +121,9 @@ func (r *Rule) Validate() error {
 		if len(r.Patterns) > 0 || r.Pattern != "" {
 			return fmt.Errorf("%s: path rules must use paths.include, not pattern", r.ID)
 		}
+		return nil
+	case TypeRegex, TypeLiteral:
+		if r.Pattern == "" && len(r.Patterns) == 0 {
+			return fmt.Errorf("%s: pattern or patterns is required", r.ID)
+		}
+		if r.Mode != ModeAny && r.Mode != ModeAll {
