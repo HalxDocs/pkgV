@@ -168,3 +168,9 @@ func (r *Rule) PatternsList() []string {
 }
 
 // CompilePatterns compiles the rule's content patterns.
+func (r *Rule) CompilePatterns() ([]*regexp.Regexp, error) {
+	raw := r.PatternsList()
+	compiled := make([]*regexp.Regexp, 0, len(raw))
+	for _, pattern := range raw {
+		if r.Type == TypeLiteral {
+			pattern = regexp.QuoteMeta(pattern)
