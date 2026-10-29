@@ -180,3 +180,9 @@ func (r *Rule) CompilePatterns() ([]*regexp.Regexp, error) {
 			for _, flag := range r.Flags {
 				if !strings.ContainsRune("imsU", flag) {
 					return nil, fmt.Errorf("%s: unsupported regex flag %q", r.ID, flag)
+				}
+			}
+			prefix = "(?" + r.Flags + ")"
+		}
+		re, err := regexp.Compile(prefix + pattern)
+		if err != nil {
