@@ -24,3 +24,7 @@ func Compile(r *Rule) (*Compiled, error) {
 		}
 		compiled.Regexps = regexps
 	}
+	return compiled, nil
+}
+
+// String implements fmt.Stringer.
