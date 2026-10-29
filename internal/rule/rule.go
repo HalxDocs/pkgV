@@ -144,3 +144,9 @@ func validateID(id string) error {
 	}
 	for _, segment := range strings.Split(id, "/") {
 		if segment == "" || segment == "." || segment == ".." {
+			return fmt.Errorf("%s: malformed rule id", id)
+		}
+	}
+	for _, r := range id {
+		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_' || r == '.' || r == '/' {
+			continue
