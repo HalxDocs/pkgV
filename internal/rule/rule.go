@@ -206,3 +206,15 @@ func (r *Rule) MatchesFileType(base string) bool {
 	for _, want := range r.FileTypes {
 		switch want {
 		case "text", "all", "*":
+			return true
+		case base, ext:
+			return true
+		}
+	}
+	return false
+}
+
+// MatchesPath reports whether the rule's path filters allow name.
+func (r *Rule) MatchesPath(name string) bool {
+	return r.Paths.Matches(glob.Normalize(name))
+}
