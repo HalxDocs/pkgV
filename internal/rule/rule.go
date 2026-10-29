@@ -186,3 +186,11 @@ func (r *Rule) CompilePatterns() ([]*regexp.Regexp, error) {
 		}
 		re, err := regexp.Compile(prefix + pattern)
 		if err != nil {
+			return nil, fmt.Errorf("%s: invalid regex: %w", r.ID, err)
+		}
+		compiled = append(compiled, re)
+	}
+	return compiled, nil
+}
+
+// MatchesFileType reports whether the rule should scan a file with this base name.
