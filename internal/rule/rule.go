@@ -103,3 +103,9 @@ func (r *Rule) Validate() error {
 	case "low", "medium", "high":
 	default:
 		return fmt.Errorf("%s: confidence must be low, medium, or high", r.ID)
+	}
+	if err := r.Paths.Validate(); err != nil {
+		return fmt.Errorf("%s: %w", r.ID, err)
+	}
+	if r.MinEntropy < 0 || r.MinEntropy > 8 {
+		return fmt.Errorf("%s: min_entropy must be between 0 and 8", r.ID)
