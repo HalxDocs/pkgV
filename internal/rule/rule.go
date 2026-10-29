@@ -150,3 +150,10 @@ func validateID(id string) error {
 	for _, r := range id {
 		if (r >= 'a' && r <= 'z') || (r >= '0' && r <= '9') || r == '-' || r == '_' || r == '.' || r == '/' {
 			continue
+		}
+		return fmt.Errorf("%s: rule ids may contain lowercase letters, digits, dot, dash, underscore, and slash", id)
+	}
+	return nil
+}
+
+// PatternsList returns all patterns for a content rule.
