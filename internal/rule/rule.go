@@ -109,3 +109,9 @@ func (r *Rule) Validate() error {
 	}
 	if r.MinEntropy < 0 || r.MinEntropy > 8 {
 		return fmt.Errorf("%s: min_entropy must be between 0 and 8", r.ID)
+	}
+	if r.MinLength < 0 {
+		return fmt.Errorf("%s: min_length cannot be negative", r.ID)
+	}
+	switch r.Type {
+	case TypePath, TypeGlob:
