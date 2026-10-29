@@ -38,3 +38,10 @@ type Config struct {
 	RedactSecrets      bool           `yaml:"redact_secrets"`
 	NoColor            bool           `yaml:"no_color"`
 	Quiet              bool           `yaml:"quiet"`
+	Verbose            bool           `yaml:"verbose"`
+	System             bool           `yaml:"system"`
+	NpmGlobal          bool           `yaml:"npm_global"`
+	FollowSymlinks     bool           `yaml:"follow_symlinks"`
+}
+
+// Default returns the configuration used when no file is present.
