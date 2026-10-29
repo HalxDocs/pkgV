@@ -78,3 +78,10 @@ func (r *Rule) Normalize() {
 	}
 	for i := range r.FileTypes {
 		r.FileTypes[i] = strings.ToLower(strings.TrimPrefix(strings.TrimSpace(r.FileTypes[i]), "."))
+	}
+	for i := range r.Keywords {
+		r.Keywords[i] = strings.ToLower(strings.TrimSpace(r.Keywords[i]))
+	}
+}
+
+// Validate checks a normalized rule for structural and regex errors.
