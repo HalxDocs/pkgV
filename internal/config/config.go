@@ -57,3 +57,14 @@ func Default() Config {
 		IncludeHidden:      true,
 		RespectGitignore:   true,
 		Exclude:            []string{},
+		IgnorePaths:        []string{},
+		IgnoreRules:        []string{},
+		RedactSecrets:      true,
+		NpmGlobal:          true,
+	}
+}
+
+// ByteSize is a byte count that accepts human-friendly YAML values.
+type ByteSize int64
+
+// UnmarshalYAML parses "2MiB", "512KB", or a plain byte count.
