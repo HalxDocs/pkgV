@@ -91,3 +91,9 @@ func (r *Rule) Validate() error {
 		return fmt.Errorf("rule id is required")
 	}
 	if err := validateID(r.ID); err != nil {
+		return err
+	}
+	if r.Title == "" {
+		return fmt.Errorf("%s: title is required", r.ID)
+	}
+	if r.Category == "" {
