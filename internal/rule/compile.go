@@ -12,3 +12,9 @@ type Compiled struct {
 }
 
 // Compile validates and compiles a rule.
+func Compile(r *Rule) (*Compiled, error) {
+	if err := r.Validate(); err != nil {
+		return nil, err
+	}
+	compiled := &Compiled{Rule: r}
+	if r.Type == TypeRegex || r.Type == TypeLiteral {
