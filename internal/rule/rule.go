@@ -133,3 +133,8 @@ func (r *Rule) Validate() error {
 			return err
 		}
 		return nil
+	default:
+		return fmt.Errorf("%s: unsupported detection type %q", r.ID, r.Type)
+	}
+}
+
