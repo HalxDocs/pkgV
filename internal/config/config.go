@@ -20,3 +20,9 @@ const maxConfigSize = 1 << 20
 const DefaultFileSize int64 = 2 << 20
 
 // Config is the effective pkgV configuration.
+type Config struct {
+	Scanners           []string       `yaml:"scanners"`
+	Severity           model.Severity `yaml:"severity"`
+	Format             string         `yaml:"format"`
+	FailOn             model.Severity `yaml:"fail_on"`
+	Jobs               int            `yaml:"jobs"`
