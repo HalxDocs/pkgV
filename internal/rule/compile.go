@@ -18,3 +18,9 @@ func Compile(r *Rule) (*Compiled, error) {
 	}
 	compiled := &Compiled{Rule: r}
 	if r.Type == TypeRegex || r.Type == TypeLiteral {
+		regexps, err := r.CompilePatterns()
+		if err != nil {
+			return nil, err
+		}
+		compiled.Regexps = regexps
+	}
