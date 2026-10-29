@@ -68,3 +68,9 @@ func Default() Config {
 type ByteSize int64
 
 // UnmarshalYAML parses "2MiB", "512KB", or a plain byte count.
+func (b *ByteSize) UnmarshalYAML(node *yaml.Node) error {
+	size, err := ParseByteSize(node.Value)
+	if err != nil {
+		return err
+	}
+	*b = ByteSize(size)
