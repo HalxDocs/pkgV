@@ -200,3 +200,9 @@ func (r *Rule) MatchesFileType(base string) bool {
 	}
 	base = strings.ToLower(base)
 	ext := ""
+	if i := strings.LastIndex(base, "."); i >= 0 && i < len(base)-1 {
+		ext = base[i+1:]
+	}
+	for _, want := range r.FileTypes {
+		switch want {
+		case "text", "all", "*":
