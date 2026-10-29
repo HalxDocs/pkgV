@@ -115,3 +115,9 @@ func (r *Rule) Validate() error {
 	}
 	switch r.Type {
 	case TypePath, TypeGlob:
+		if len(r.Paths.Include) == 0 {
+			return fmt.Errorf("%s: %w", r.ID, ErrEmptyInclude)
+		}
+		if len(r.Patterns) > 0 || r.Pattern != "" {
+			return fmt.Errorf("%s: path rules must use paths.include, not pattern", r.ID)
+		}
