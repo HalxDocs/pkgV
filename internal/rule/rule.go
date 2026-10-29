@@ -97,3 +97,9 @@ func (r *Rule) Validate() error {
 		return fmt.Errorf("%s: title is required", r.ID)
 	}
 	if r.Category == "" {
+		return fmt.Errorf("%s: category is required", r.ID)
+	}
+	switch r.Confidence {
+	case "low", "medium", "high":
+	default:
+		return fmt.Errorf("%s: confidence must be low, medium, or high", r.ID)
