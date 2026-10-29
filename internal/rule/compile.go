@@ -28,3 +28,9 @@ func Compile(r *Rule) (*Compiled, error) {
 }
 
 // String implements fmt.Stringer.
+func (c *Compiled) String() string {
+	if c == nil || c.Rule == nil {
+		return "rule(<nil>)"
+	}
+	return fmt.Sprintf("%s (%s)", c.Rule.ID, c.Rule.Severity)
+}
