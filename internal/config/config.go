@@ -45,3 +45,9 @@ type Config struct {
 }
 
 // Default returns the configuration used when no file is present.
+func Default() Config {
+	return Config{
+		Scanners:           []string{"repo", "npm", "tools"},
+		Severity:           model.SeverityLow,
+		Format:             "table",
+		FailOn:             model.SeverityHigh,
