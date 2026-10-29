@@ -32,3 +32,9 @@ type Config struct {
 	RespectGitignore   bool           `yaml:"respect_gitignore"`
 	Exclude            []string       `yaml:"exclude"`
 	IgnorePaths        []string       `yaml:"ignore_paths"`
+	IgnoreRules        []string       `yaml:"ignore_rules"`
+	Baseline           string         `yaml:"baseline"`
+	Rules              []string       `yaml:"rules"`
+	RedactSecrets      bool           `yaml:"redact_secrets"`
+	NoColor            bool           `yaml:"no_color"`
+	Quiet              bool           `yaml:"quiet"`
