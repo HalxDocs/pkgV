@@ -85,3 +85,9 @@ func (r *Rule) Normalize() {
 }
 
 // Validate checks a normalized rule for structural and regex errors.
+func (r *Rule) Validate() error {
+	r.Normalize()
+	if r.ID == "" {
+		return fmt.Errorf("rule id is required")
+	}
+	if err := validateID(r.ID); err != nil {
