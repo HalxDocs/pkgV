@@ -163,3 +163,8 @@ func (r *Rule) PatternsList() []string {
 	}
 	if r.Pattern != "" {
 		return []string{r.Pattern}
+	}
+	return nil
+}
+
+// CompilePatterns compiles the rule's content patterns.
