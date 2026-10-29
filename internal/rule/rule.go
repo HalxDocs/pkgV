@@ -127,3 +127,9 @@ func (r *Rule) Validate() error {
 			return fmt.Errorf("%s: pattern or patterns is required", r.ID)
 		}
 		if r.Mode != ModeAny && r.Mode != ModeAll {
+			return fmt.Errorf("%s: mode must be any or all", r.ID)
+		}
+		if _, err := r.CompilePatterns(); err != nil {
+			return err
+		}
+		return nil
