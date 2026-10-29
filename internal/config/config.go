@@ -26,3 +26,9 @@ type Config struct {
 	Format             string         `yaml:"format"`
 	FailOn             model.Severity `yaml:"fail_on"`
 	Jobs               int            `yaml:"jobs"`
+	MaxFileSize        ByteSize       `yaml:"max_file_size"`
+	MaxFindingsPerFile int            `yaml:"max_findings_per_file"`
+	IncludeHidden      bool           `yaml:"include_hidden"`
+	RespectGitignore   bool           `yaml:"respect_gitignore"`
+	Exclude            []string       `yaml:"exclude"`
+	IgnorePaths        []string       `yaml:"ignore_paths"`
