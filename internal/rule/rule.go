@@ -174,3 +174,9 @@ func (r *Rule) CompilePatterns() ([]*regexp.Regexp, error) {
 	for _, pattern := range raw {
 		if r.Type == TypeLiteral {
 			pattern = regexp.QuoteMeta(pattern)
+		}
+		prefix := ""
+		if r.Flags != "" {
+			for _, flag := range r.Flags {
+				if !strings.ContainsRune("imsU", flag) {
+					return nil, fmt.Errorf("%s: unsupported regex flag %q", r.ID, flag)
