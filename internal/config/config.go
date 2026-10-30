@@ -180,3 +180,9 @@ func Discover(start string) string {
 		return ""
 	}
 	for {
+		for _, name := range []string{".pkgv.yaml", ".pkgv.yml", "pkgv.yaml"} {
+			candidate := filepath.Join(dir, name)
+			if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+				return candidate
+			}
+		}
