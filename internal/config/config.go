@@ -157,3 +157,9 @@ func Load(path string) (Config, error) {
 	if err != nil {
 		return cfg, err
 	}
+	if info.IsDir() {
+		return cfg, fmt.Errorf("%s is a directory", path)
+	}
+	if info.Size() > maxConfigSize {
+		return cfg, fmt.Errorf("config file is too large (%d bytes)", info.Size())
+	}
