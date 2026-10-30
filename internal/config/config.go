@@ -144,3 +144,10 @@ func (c *Config) Validate() error {
 	default:
 		return fmt.Errorf("unsupported format %q", c.Format)
 	}
+	if c.Baseline != "" {
+		c.Baseline = ExpandHome(c.Baseline)
+	}
+	return nil
+}
+
+// Load reads a YAML configuration file, layering it over defaults.
