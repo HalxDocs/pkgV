@@ -151,3 +151,9 @@ func (c *Config) Validate() error {
 }
 
 // Load reads a YAML configuration file, layering it over defaults.
+func Load(path string) (Config, error) {
+	cfg := Default()
+	info, err := os.Stat(path)
+	if err != nil {
+		return cfg, err
+	}
