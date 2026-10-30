@@ -236,3 +236,9 @@ func SplitList(value string) []string {
 }
 
 // NormalizeScanners expands "all", removes duplicates, and preserves order.
+func NormalizeScanners(values []string) []string {
+	seen := make(map[string]struct{})
+	var out []string
+	add := func(name string) {
+		name = strings.ToLower(strings.TrimSpace(name))
+		if name == "" {
