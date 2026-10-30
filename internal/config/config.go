@@ -108,3 +108,9 @@ func ParseByteSize(value string) (int64, error) {
 	}{
 		{"gib", 1 << 30}, {"gb", 1 << 30},
 		{"mib", 1 << 20}, {"mb", 1 << 20},
+		{"kib", 1 << 10}, {"kb", 1 << 10},
+		{"b", 1},
+	}
+	for _, suffix := range suffixes {
+		if strings.HasSuffix(value, suffix.suffix) {
+			multiplier = suffix.scale
