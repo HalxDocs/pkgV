@@ -120,3 +120,9 @@ func ParseByteSize(value string) (int64, error) {
 	}
 	number, err := strconv.ParseInt(value, 10, 64)
 	if err != nil || number < 0 {
+		return 0, fmt.Errorf("invalid byte size %q", value)
+	}
+	return number * multiplier, nil
+}
+
+// Validate checks the effective configuration for unusable values.
