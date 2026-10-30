@@ -254,3 +254,12 @@ func NormalizeScanners(values []string) []string {
 		if strings.EqualFold(value, "all") {
 			for _, name := range []string{"repo", "npm", "tools", "system"} {
 				add(name)
+			}
+			continue
+		}
+		add(value)
+	}
+	return out
+}
+
+// ExpandHome replaces a leading ~ with the current user's home directory.
