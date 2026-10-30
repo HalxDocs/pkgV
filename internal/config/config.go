@@ -81,3 +81,9 @@ func (b *ByteSize) UnmarshalYAML(node *yaml.Node) error {
 func (b ByteSize) MarshalYAML() (any, error) { return int64(b), nil }
 
 // String renders a human-readable byte count.
+func (b ByteSize) String() string {
+	value := int64(b)
+	switch {
+	case value >= 1<<30 && value%(1<<30) == 0:
+		return fmt.Sprintf("%dGiB", value/(1<<30))
+	case value >= 1<<20 && value%(1<<20) == 0:
