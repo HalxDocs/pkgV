@@ -174,3 +174,9 @@ func Load(path string) (Config, error) {
 }
 
 // Discover walks up from start looking for a pkgV config file.
+func Discover(start string) string {
+	dir, err := filepath.Abs(start)
+	if err != nil {
+		return ""
+	}
+	for {
