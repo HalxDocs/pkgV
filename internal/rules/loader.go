@@ -10,3 +10,11 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"github.com/HalxDocs/pkgV/internal/rule"
+	"gopkg.in/yaml.v3"
+)
+
+const maxRuleFileSize = 2 << 20 // 2 MiB
+
+// Set is an indexed collection of compiled rules.
