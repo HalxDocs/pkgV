@@ -96,3 +96,9 @@ func (b ByteSize) String() string {
 }
 
 // ParseByteSize parses a byte count with an optional binary or decimal suffix.
+func ParseByteSize(value string) (int64, error) {
+	value = strings.TrimSpace(strings.ToLower(value))
+	if value == "" {
+		return 0, errors.New("empty byte size")
+	}
+	multiplier := int64(1)
