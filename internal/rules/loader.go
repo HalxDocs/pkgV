@@ -18,3 +18,9 @@ import (
 const maxRuleFileSize = 2 << 20 // 2 MiB
 
 // Set is an indexed collection of compiled rules.
+type Set struct {
+	Rules []*rule.Compiled
+	ByID  map[string]*rule.Compiled
+}
+
+// NewSet creates an empty rule set.
