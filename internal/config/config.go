@@ -263,3 +263,9 @@ func NormalizeScanners(values []string) []string {
 }
 
 // ExpandHome replaces a leading ~ with the current user's home directory.
+func ExpandHome(path string) string {
+	if path == "~" {
+		if home, err := os.UserHomeDir(); err == nil {
+			return home
+		}
+	}
