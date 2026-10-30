@@ -114,3 +114,9 @@ func ParseByteSize(value string) (int64, error) {
 	for _, suffix := range suffixes {
 		if strings.HasSuffix(value, suffix.suffix) {
 			multiplier = suffix.scale
+			value = strings.TrimSpace(strings.TrimSuffix(value, suffix.suffix))
+			break
+		}
+	}
+	number, err := strconv.ParseInt(value, 10, 64)
+	if err != nil || number < 0 {
