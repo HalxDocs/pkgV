@@ -126,3 +126,9 @@ func ParseByteSize(value string) (int64, error) {
 }
 
 // Validate checks the effective configuration for unusable values.
+func (c *Config) Validate() error {
+	if len(c.Scanners) == 0 {
+		return errors.New("at least one scanner is required")
+	}
+	if c.Jobs < 0 {
+		return errors.New("jobs cannot be negative")
