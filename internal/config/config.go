@@ -201,3 +201,9 @@ func (c *Config) ApplyEnv() error {
 	}
 	if value := os.Getenv("PKGV_FAIL_ON"); value != "" {
 		severity, err := model.ParseSeverity(value)
+		if err != nil {
+			return err
+		}
+		c.FailOn = severity
+	}
+	if value := os.Getenv("PKGV_SCANNERS"); value != "" {
