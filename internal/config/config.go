@@ -195,3 +195,9 @@ func Discover(start string) string {
 }
 
 // ApplyEnv overlays supported environment variables onto the configuration.
+func (c *Config) ApplyEnv() error {
+	if value := os.Getenv("PKGV_FORMAT"); value != "" {
+		c.Format = strings.ToLower(value)
+	}
+	if value := os.Getenv("PKGV_FAIL_ON"); value != "" {
+		severity, err := model.ParseSeverity(value)
