@@ -248,3 +248,9 @@ func NormalizeScanners(values []string) []string {
 			return
 		}
 		seen[name] = struct{}{}
+		out = append(out, name)
+	}
+	for _, value := range values {
+		if strings.EqualFold(value, "all") {
+			for _, name := range []string{"repo", "npm", "tools", "system"} {
+				add(name)
