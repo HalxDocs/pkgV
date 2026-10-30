@@ -207,3 +207,9 @@ func (c *Config) ApplyEnv() error {
 		c.FailOn = severity
 	}
 	if value := os.Getenv("PKGV_SCANNERS"); value != "" {
+		c.Scanners = SplitList(value)
+	}
+	if value := os.Getenv("PKGV_SEVERITY"); value != "" {
+		severity, err := model.ParseSeverity(value)
+		if err != nil {
+			return err
