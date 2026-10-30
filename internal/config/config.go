@@ -74,3 +74,10 @@ func (b *ByteSize) UnmarshalYAML(node *yaml.Node) error {
 		return err
 	}
 	*b = ByteSize(size)
+	return nil
+}
+
+// MarshalYAML renders a byte count.
+func (b ByteSize) MarshalYAML() (any, error) { return int64(b), nil }
+
+// String renders a human-readable byte count.
