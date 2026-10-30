@@ -229,3 +229,10 @@ func SplitList(value string) []string {
 	for _, part := range parts {
 		part = strings.TrimSpace(part)
 		if part != "" {
+			out = append(out, part)
+		}
+	}
+	return out
+}
+
+// NormalizeScanners expands "all", removes duplicates, and preserves order.
