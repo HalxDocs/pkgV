@@ -242,3 +242,9 @@ func NormalizeScanners(values []string) []string {
 	add := func(name string) {
 		name = strings.ToLower(strings.TrimSpace(name))
 		if name == "" {
+			return
+		}
+		if _, ok := seen[name]; ok {
+			return
+		}
+		seen[name] = struct{}{}
