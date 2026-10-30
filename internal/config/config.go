@@ -87,3 +87,12 @@ func (b ByteSize) String() string {
 	case value >= 1<<30 && value%(1<<30) == 0:
 		return fmt.Sprintf("%dGiB", value/(1<<30))
 	case value >= 1<<20 && value%(1<<20) == 0:
+		return fmt.Sprintf("%dMiB", value/(1<<20))
+	case value >= 1<<10 && value%(1<<10) == 0:
+		return fmt.Sprintf("%dKiB", value/(1<<10))
+	default:
+		return strconv.FormatInt(value, 10)
+	}
+}
+
+// ParseByteSize parses a byte count with an optional binary or decimal suffix.
