@@ -219,3 +219,7 @@ func (c *Config) ApplyEnv() error {
 	if _, ok := os.LookupEnv("NO_COLOR"); ok {
 		c.NoColor = true
 	}
+	return nil
+}
+
+// SplitList splits a comma-separated list, trimming empty entries.
