@@ -102,3 +102,9 @@ func ParseByteSize(value string) (int64, error) {
 		return 0, errors.New("empty byte size")
 	}
 	multiplier := int64(1)
+	suffixes := []struct {
+		suffix string
+		scale  int64
+	}{
+		{"gib", 1 << 30}, {"gb", 1 << 30},
+		{"mib", 1 << 20}, {"mb", 1 << 20},
