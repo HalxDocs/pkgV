@@ -24,3 +24,8 @@ type Set struct {
 }
 
 // NewSet creates an empty rule set.
+func NewSet() *Set {
+	return &Set{ByID: make(map[string]*rule.Compiled)}
+}
+
+// Len returns the number of rules.
