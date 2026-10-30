@@ -163,3 +163,9 @@ func Load(path string) (Config, error) {
 	if info.Size() > maxConfigSize {
 		return cfg, fmt.Errorf("config file is too large (%d bytes)", info.Size())
 	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return cfg, err
+	}
+	if err := yaml.Unmarshal(data, &cfg); err != nil {
+		return cfg, fmt.Errorf("parse %s: %w", path, err)
