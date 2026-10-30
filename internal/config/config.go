@@ -213,3 +213,9 @@ func (c *Config) ApplyEnv() error {
 		severity, err := model.ParseSeverity(value)
 		if err != nil {
 			return err
+		}
+		c.Severity = severity
+	}
+	if _, ok := os.LookupEnv("NO_COLOR"); ok {
+		c.NoColor = true
+	}
