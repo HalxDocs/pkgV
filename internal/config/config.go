@@ -223,3 +223,9 @@ func (c *Config) ApplyEnv() error {
 }
 
 // SplitList splits a comma-separated list, trimming empty entries.
+func SplitList(value string) []string {
+	parts := strings.Split(value, ",")
+	out := make([]string, 0, len(parts))
+	for _, part := range parts {
+		part = strings.TrimSpace(part)
+		if part != "" {
