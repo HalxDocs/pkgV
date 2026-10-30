@@ -269,3 +269,10 @@ func ExpandHome(path string) string {
 			return home
 		}
 	}
+	if strings.HasPrefix(path, "~/") {
+		if home, err := os.UserHomeDir(); err == nil {
+			return filepath.Join(home, path[2:])
+		}
+	}
+	return path
+}
