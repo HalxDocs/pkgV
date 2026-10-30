@@ -186,3 +186,12 @@ func Discover(start string) string {
 				return candidate
 			}
 		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return ""
+		}
+		dir = parent
+	}
+}
+
+// ApplyEnv overlays supported environment variables onto the configuration.
