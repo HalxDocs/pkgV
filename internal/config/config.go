@@ -132,3 +132,9 @@ func (c *Config) Validate() error {
 	}
 	if c.Jobs < 0 {
 		return errors.New("jobs cannot be negative")
+	}
+	if c.MaxFileSize <= 0 {
+		return errors.New("max_file_size must be positive")
+	}
+	if c.MaxFindingsPerFile < 0 {
+		return errors.New("max_findings_per_file cannot be negative")
