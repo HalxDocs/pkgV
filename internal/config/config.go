@@ -138,3 +138,9 @@ func (c *Config) Validate() error {
 	}
 	if c.MaxFindingsPerFile < 0 {
 		return errors.New("max_findings_per_file cannot be negative")
+	}
+	switch c.Format {
+	case "table", "json", "sarif", "markdown", "csv", "jsonl":
+	default:
+		return fmt.Errorf("unsupported format %q", c.Format)
+	}
