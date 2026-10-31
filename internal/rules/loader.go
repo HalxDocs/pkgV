@@ -86,3 +86,12 @@ func (s *Set) sort() {
 }
 
 // Get returns a rule by ID.
+func (s *Set) Get(id string) (*rule.Compiled, bool) {
+	if s == nil {
+		return nil, false
+	}
+	compiled, ok := s.ByID[id]
+	return compiled, ok
+}
+
+// Categories returns sorted unique categories.
