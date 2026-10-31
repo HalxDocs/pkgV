@@ -37,3 +37,9 @@ func (s *Set) Len() int {
 }
 
 // Add compiles and adds a rule. When override is false, duplicate IDs fail.
+func (s *Set) Add(r *rule.Rule, override bool) error {
+	compiled, err := rule.Compile(r)
+	if err != nil {
+		return err
+	}
+	if existing, ok := s.ByID[r.ID]; ok && !override {
