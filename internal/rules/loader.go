@@ -144,3 +144,10 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 			if err := set.Add(r, false); err != nil {
 				return nil, fmt.Errorf("%s: %w", path, err)
 			}
+		}
+	}
+	set.sort()
+	return set, nil
+}
+
+// LoadFileFS loads all rule documents from one file.
