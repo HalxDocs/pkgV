@@ -138,3 +138,9 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 		loaded, err := LoadFileFS(fsys, path)
 		if err != nil {
 			return nil, err
+		}
+		for _, r := range loaded {
+			r.Source = path
+			if err := set.Add(r, false); err != nil {
+				return nil, fmt.Errorf("%s: %w", path, err)
+			}
