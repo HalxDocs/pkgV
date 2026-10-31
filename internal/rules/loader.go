@@ -218,3 +218,7 @@ func loadFile(path string) ([]*rule.Rule, error) {
 	}
 	for _, r := range rules {
 		r.Source = path
+	}
+	return rules, nil
+}
+
