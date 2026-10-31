@@ -77,3 +77,12 @@ func (s *Set) Merge(other *Set) error {
 	return nil
 }
 
+func (s *Set) sort() {
+	s.Rules = s.Rules[:0]
+	for _, compiled := range s.ByID {
+		s.Rules = append(s.Rules, compiled)
+	}
+	sort.Slice(s.Rules, func(i, j int) bool { return s.Rules[i].Rule.ID < s.Rules[j].Rule.ID })
+}
+
+// Get returns a rule by ID.
