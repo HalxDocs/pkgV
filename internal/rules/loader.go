@@ -114,3 +114,9 @@ func LoadBuiltin() (*Set, error) {
 }
 
 // LoadFS loads every YAML rule under root in fsys.
+func LoadFS(fsys fs.FS, root string) (*Set, error) {
+	set := NewSet()
+	var files []string
+	err := fs.WalkDir(fsys, root, func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
