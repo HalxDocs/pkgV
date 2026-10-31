@@ -173,3 +173,9 @@ func LoadPaths(paths []string) (*Set, error) {
 			if err != nil {
 				return nil, err
 			}
+			for _, r := range loaded {
+				if err := set.Add(r, false); err != nil {
+					return nil, fmt.Errorf("%s: %w", root, err)
+				}
+			}
+			continue
