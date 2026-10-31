@@ -222,3 +222,9 @@ func loadFile(path string) ([]*rule.Rule, error) {
 	return rules, nil
 }
 
+func decodeRules(reader io.Reader, path string) ([]*rule.Rule, error) {
+	decoder := yaml.NewDecoder(reader)
+	var out []*rule.Rule
+	for {
+		var r rule.Rule
+		err := decoder.Decode(&r)
