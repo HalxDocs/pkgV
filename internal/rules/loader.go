@@ -29,3 +29,11 @@ func NewSet() *Set {
 }
 
 // Len returns the number of rules.
+func (s *Set) Len() int {
+	if s == nil {
+		return 0
+	}
+	return len(s.Rules)
+}
+
+// Add compiles and adds a rule. When override is false, duplicate IDs fail.
