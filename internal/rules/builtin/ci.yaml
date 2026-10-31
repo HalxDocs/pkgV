@@ -13,3 +13,18 @@ paths:
     - "**/.github/workflows/*.yml"
     - "**/.github/workflows/*.yaml"
 
+---
+id: "ci/actions-unpinned"
+title: "GitHub Action not pinned to SHA"
+severity: medium
+category: "supply-chain"
+confidence: medium
+type: regex
+pattern: "uses:\\s*[^\\s@]+@v?[0-9][^\\s]*"
+keywords:
+  - "uses:"
+paths:
+  include:
+    - "**/.github/workflows/*.yml"
+    - "**/.github/workflows/*.yaml"
+
