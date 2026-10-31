@@ -167,3 +167,9 @@ func LoadPaths(paths []string) (*Set, error) {
 		info, err := os.Stat(root)
 		if err != nil {
 			return nil, fmt.Errorf("rule path %s: %w", root, err)
+		}
+		if !info.IsDir() {
+			loaded, err := loadFile(root)
+			if err != nil {
+				return nil, err
+			}
