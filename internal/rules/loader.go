@@ -157,3 +157,7 @@ func LoadFileFS(fsys fs.FS, path string) ([]*rule.Rule, error) {
 		return nil, fmt.Errorf("open rule %s: %w", path, err)
 	}
 	defer file.Close()
+	return decodeRules(io.LimitReader(file, maxRuleFileSize), path)
+}
+
+// LoadPaths loads rules from explicit files and directories.
