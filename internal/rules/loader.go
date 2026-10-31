@@ -49,3 +49,9 @@ func (s *Set) Add(r *rule.Rule, override bool) error {
 		s.ByID = make(map[string]*rule.Compiled)
 	}
 	_, exists := s.ByID[r.ID]
+	s.ByID[r.ID] = compiled
+	if exists {
+		for i, existing := range s.Rules {
+			if existing.Rule.ID == r.ID {
+				s.Rules[i] = compiled
+				break
