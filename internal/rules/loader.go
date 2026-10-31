@@ -206,3 +206,9 @@ func LoadPaths(paths []string) (*Set, error) {
 	return set, nil
 }
 
+func loadFile(path string) ([]*rule.Rule, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open rule %s: %w", path, err)
+	}
+	defer file.Close()
