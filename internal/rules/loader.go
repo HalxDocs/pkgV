@@ -179,3 +179,9 @@ func LoadPaths(paths []string) (*Set, error) {
 				}
 			}
 			continue
+		}
+		err = filepath.WalkDir(root, func(path string, entry fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if entry.IsDir() || !isRuleFile(path) {
