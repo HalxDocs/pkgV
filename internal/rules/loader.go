@@ -234,3 +234,9 @@ func decodeRules(reader io.Reader, path string) ([]*rule.Rule, error) {
 		if err != nil {
 			return nil, fmt.Errorf("%s: parse yaml: %w", path, err)
 		}
+		if r.ID == "" && r.Title == "" {
+			continue
+		}
+		r.Source = path
+		if err := r.Validate(); err != nil {
+			return nil, fmt.Errorf("%s: %w", path, err)
