@@ -55,3 +55,12 @@ func (s *Set) Add(r *rule.Rule, override bool) error {
 			if existing.Rule.ID == r.ID {
 				s.Rules[i] = compiled
 				break
+			}
+		}
+	} else {
+		s.Rules = append(s.Rules, compiled)
+	}
+	return nil
+}
+
+// Merge adds every rule from other, overriding identical IDs.
