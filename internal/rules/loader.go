@@ -70,3 +70,10 @@ func (s *Set) Merge(other *Set) error {
 	}
 	for _, compiled := range other.Rules {
 		if err := s.Add(compiled.Rule, true); err != nil {
+			return err
+		}
+	}
+	s.sort()
+	return nil
+}
+
