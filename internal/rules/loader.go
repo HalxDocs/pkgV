@@ -132,3 +132,9 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 	})
 	if err != nil {
 		return nil, fmt.Errorf("walk rules: %w", err)
+	}
+	sort.Strings(files)
+	for _, path := range files {
+		loaded, err := LoadFileFS(fsys, path)
+		if err != nil {
+			return nil, err
