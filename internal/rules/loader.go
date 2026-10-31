@@ -151,3 +151,9 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 }
 
 // LoadFileFS loads all rule documents from one file.
+func LoadFileFS(fsys fs.FS, path string) ([]*rule.Rule, error) {
+	file, err := fsys.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open rule %s: %w", path, err)
+	}
+	defer file.Close()
