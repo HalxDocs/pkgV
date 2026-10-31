@@ -249,3 +249,7 @@ func decodeRules(reader io.Reader, path string) ([]*rule.Rule, error) {
 	return out, nil
 }
 
+func isRuleFile(path string) bool {
+	ext := strings.ToLower(filepath.Ext(path))
+	return ext == ".yaml" || ext == ".yml"
+}
