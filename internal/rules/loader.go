@@ -43,3 +43,9 @@ func (s *Set) Add(r *rule.Rule, override bool) error {
 		return err
 	}
 	if existing, ok := s.ByID[r.ID]; ok && !override {
+		return fmt.Errorf("duplicate rule id %q (%s and %s)", r.ID, existing.Rule.Source, r.Source)
+	}
+	if s.ByID == nil {
+		s.ByID = make(map[string]*rule.Compiled)
+	}
+	_, exists := s.ByID[r.ID]
