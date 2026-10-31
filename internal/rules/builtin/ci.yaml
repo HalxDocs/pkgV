@@ -28,3 +28,17 @@ paths:
     - "**/.github/workflows/*.yml"
     - "**/.github/workflows/*.yaml"
 
+---
+id: "ci/secrets-echo"
+title: "CI echoes secrets"
+severity: high
+category: "secrets"
+confidence: high
+type: regex
+pattern: "echo[^|\\n]*\\$\\{\\{\\s*secrets\\."
+keywords:
+  - "secrets."
+paths:
+  include:
+    - "**/.github/workflows/*.yml"
+    - "**/.github/workflows/*.yaml"
