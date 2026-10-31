@@ -197,3 +197,12 @@ func LoadPaths(paths []string) (*Set, error) {
 				}
 			}
 			return nil
+		})
+		if err != nil {
+			return nil, fmt.Errorf("walk rules %s: %w", root, err)
+		}
+	}
+	set.sort()
+	return set, nil
+}
+
