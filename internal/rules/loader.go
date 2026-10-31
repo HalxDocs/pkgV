@@ -101,3 +101,11 @@ func (s *Set) Categories() []string {
 		seen[compiled.Rule.Category] = struct{}{}
 	}
 	out := make([]string, 0, len(seen))
+	for category := range seen {
+		out = append(out, category)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// LoadBuiltin loads the embedded rule corpus.
