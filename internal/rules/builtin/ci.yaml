@@ -1,0 +1,15 @@
+id: "ci/curl-pipe-shell-action"
+title: "CI download piped to shell"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "(curl|wget)[^|\\n]*\\|\\s*(ba|z)?sh"
+keywords:
+  - "curl"
+  - "wget"
+paths:
+  include:
+    - "**/.github/workflows/*.yml"
+    - "**/.github/workflows/*.yaml"
+
