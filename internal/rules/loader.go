@@ -95,3 +95,9 @@ func (s *Set) Get(id string) (*rule.Compiled, bool) {
 }
 
 // Categories returns sorted unique categories.
+func (s *Set) Categories() []string {
+	seen := make(map[string]struct{})
+	for _, compiled := range s.Rules {
+		seen[compiled.Rule.Category] = struct{}{}
+	}
+	out := make([]string, 0, len(seen))
