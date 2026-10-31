@@ -120,3 +120,9 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 	err := fs.WalkDir(fsys, root, func(path string, entry fs.DirEntry, err error) error {
 		if err != nil {
 			return err
+		}
+		if entry.IsDir() {
+			return nil
+		}
+		if !isRuleFile(path) {
+			return nil
