@@ -64,3 +64,9 @@ func (s *Set) Add(r *rule.Rule, override bool) error {
 }
 
 // Merge adds every rule from other, overriding identical IDs.
+func (s *Set) Merge(other *Set) error {
+	if other == nil {
+		return nil
+	}
+	for _, compiled := range other.Rules {
+		if err := s.Add(compiled.Rule, true); err != nil {
