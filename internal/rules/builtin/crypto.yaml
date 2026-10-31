@@ -1,0 +1,10 @@
+id: "crypto/miner-stratum"
+title: "Crypto mining pool connection"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+pattern: "stratum\\+tcp://"
+keywords:
+  - "stratum"
+
