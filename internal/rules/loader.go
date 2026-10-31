@@ -185,3 +185,9 @@ func LoadPaths(paths []string) (*Set, error) {
 				return err
 			}
 			if entry.IsDir() || !isRuleFile(path) {
+				return nil
+			}
+			loaded, err := loadFile(path)
+			if err != nil {
+				return err
+			}
