@@ -109,3 +109,8 @@ func (s *Set) Categories() []string {
 }
 
 // LoadBuiltin loads the embedded rule corpus.
+func LoadBuiltin() (*Set, error) {
+	return LoadFS(builtinFS, builtinRoot)
+}
+
+// LoadFS loads every YAML rule under root in fsys.
