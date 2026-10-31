@@ -161,3 +161,9 @@ func LoadFileFS(fsys fs.FS, path string) ([]*rule.Rule, error) {
 }
 
 // LoadPaths loads rules from explicit files and directories.
+func LoadPaths(paths []string) (*Set, error) {
+	set := NewSet()
+	for _, root := range paths {
+		info, err := os.Stat(root)
+		if err != nil {
+			return nil, fmt.Errorf("rule path %s: %w", root, err)
