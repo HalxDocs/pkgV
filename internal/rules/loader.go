@@ -126,3 +126,9 @@ func LoadFS(fsys fs.FS, root string) (*Set, error) {
 		}
 		if !isRuleFile(path) {
 			return nil
+		}
+		files = append(files, path)
+		return nil
+	})
+	if err != nil {
+		return nil, fmt.Errorf("walk rules: %w", err)
