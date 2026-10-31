@@ -212,3 +212,9 @@ func loadFile(path string) ([]*rule.Rule, error) {
 		return nil, fmt.Errorf("open rule %s: %w", path, err)
 	}
 	defer file.Close()
+	rules, err := decodeRules(io.LimitReader(file, maxRuleFileSize), path)
+	if err != nil {
+		return nil, err
+	}
+	for _, r := range rules {
+		r.Source = path
