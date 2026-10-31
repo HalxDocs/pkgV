@@ -240,3 +240,12 @@ func decodeRules(reader io.Reader, path string) ([]*rule.Rule, error) {
 		r.Source = path
 		if err := r.Validate(); err != nil {
 			return nil, fmt.Errorf("%s: %w", path, err)
+		}
+		out = append(out, &r)
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("%s: no rules found", path)
+	}
+	return out, nil
+}
+
