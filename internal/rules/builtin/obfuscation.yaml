@@ -1,0 +1,10 @@
+id: "obfuscation/from-char-code"
+title: "String.fromCharCode decoding"
+severity: medium
+category: "obfuscation"
+confidence: high
+type: regex
+pattern: "String\\.fromCharCode\\s*\\("
+keywords:
+  - "fromCharCode"
+
