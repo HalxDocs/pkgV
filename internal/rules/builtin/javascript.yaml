@@ -66,3 +66,13 @@ pattern: "__proto__"
 keywords:
   - "__proto__"
 
+---
+id: "javascript/document-write"
+title: "document.write usage"
+severity: medium
+category: "execution"
+confidence: high
+type: regex
+pattern: "document\\.write\\s*\\("
+keywords:
+  - "document.write"
