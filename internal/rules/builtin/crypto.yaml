@@ -8,3 +8,15 @@ pattern: "stratum\\+tcp://"
 keywords:
   - "stratum"
 
+---
+id: "crypto/xmrig"
+title: "xmrig miner reference"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+pattern: "\\bxmrig\\b"
+flags: "i"
+keywords:
+  - "xmrig"
+
