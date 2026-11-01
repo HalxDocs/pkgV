@@ -27,3 +27,19 @@ pattern: "new\\s+Function\\s*\\("
 keywords:
   - "Function"
 
+---
+id: "javascript/child-process"
+title: "Node child_process"
+severity: medium
+category: "execution"
+confidence: high
+type: regex
+pattern: "child_process"
+keywords:
+  - "child_process"
+file_types:
+  - "js"
+  - "ts"
+  - "mjs"
+  - "cjs"
+
