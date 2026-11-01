@@ -19,3 +19,12 @@ pattern: "(\\\\x[0-9a-fA-F]{2}){8,}"
 keywords:
   - "\\x"
 
+---
+id: "obfuscation/base64-blob"
+title: "Long base64 blob"
+severity: medium
+category: "obfuscation"
+confidence: low
+type: regex
+pattern: "[A-Za-z0-9+/]{120,}={0,2}"
+min_length: 120
