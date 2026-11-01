@@ -55,3 +55,15 @@ keywords:
   - "id_rsa"
   - ".ssh"
 
+---
+id: "network/browser-creds"
+title: "Browser credential store access"
+severity: high
+category: "malware"
+confidence: high
+type: regex
+pattern: "(Login Data|logins\\.json|key4\\.db)"
+flags: "i"
+keywords:
+  - "Login Data"
+  - "logins.json"
