@@ -43,3 +43,15 @@ keywords:
   - "process.env"
   - "os.environ"
 
+---
+id: "network/ssh-key-read"
+title: "SSH private key read"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+pattern: "(\\.ssh/id_(rsa|ed25519)|id_rsa)"
+keywords:
+  - "id_rsa"
+  - ".ssh"
+
