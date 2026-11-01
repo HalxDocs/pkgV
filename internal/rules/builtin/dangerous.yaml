@@ -8,3 +8,14 @@ pattern: "/var/run/docker\\.sock"
 keywords:
   - "docker.sock"
 
+---
+id: "dangerous/privileged-container"
+title: "Privileged container"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "--privileged\\b"
+keywords:
+  - "--privileged"
+
