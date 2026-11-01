@@ -11,3 +11,17 @@ paths:
 tags:
   - "ssh"
 
+---
+id: "persistence/cron-file"
+title: "Cron file present"
+severity: low
+category: "persistence"
+confidence: high
+type: path
+paths:
+  include:
+    - "**/crontab"
+    - "**/cron.d/*"
+tags:
+  - "cron"
+
