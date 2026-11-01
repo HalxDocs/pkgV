@@ -43,3 +43,15 @@ file_types:
   - "mjs"
   - "cjs"
 
+---
+id: "javascript/https-ignore-cert"
+title: "TLS verification disabled in Node"
+severity: high
+category: "network"
+confidence: high
+type: regex
+pattern: "(NODE_TLS_REJECT_UNAUTHORIZED\\s*=\\s*[\\\"']?0|rejectUnauthorized\\s*:\\s*false)"
+keywords:
+  - "NODE_TLS_REJECT_UNAUTHORIZED"
+  - "rejectUnauthorized"
+
