@@ -1,0 +1,13 @@
+id: "persistence/authorized-keys-file"
+title: "authorized_keys present"
+severity: medium
+category: "persistence"
+confidence: high
+type: path
+paths:
+  include:
+    - "**/.ssh/authorized_keys"
+    - "**/authorized_keys"
+tags:
+  - "ssh"
+
