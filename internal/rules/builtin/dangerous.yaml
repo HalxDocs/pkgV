@@ -1,0 +1,10 @@
+id: "dangerous/docker-socket"
+title: "Docker socket mount"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "/var/run/docker\\.sock"
+keywords:
+  - "docker.sock"
+
