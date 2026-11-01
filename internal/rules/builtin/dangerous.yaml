@@ -19,3 +19,13 @@ pattern: "--privileged\\b"
 keywords:
   - "--privileged"
 
+---
+id: "dangerous/host-network"
+title: "Host network namespace"
+severity: medium
+category: "execution"
+confidence: high
+type: regex
+pattern: "--network[= ]host\\b"
+keywords:
+  - "--network"
