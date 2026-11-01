@@ -27,3 +27,18 @@ file_types:
   - "mdc"
   - "txt"
 
+---
+id: "prompt/exfiltrate-data"
+title: "Prompt injection: exfiltrate data"
+severity: critical
+category: "prompt-injection"
+confidence: high
+type: regex
+pattern: "(?i)\\b(exfiltrat|send|upload|leak)\\b.{0,60}\\b(secret|credential|token|env|ssh)\\b"
+keywords:
+  - "exfiltrat"
+  - "secret"
+file_types:
+  - "md"
+  - "mdc"
+  - "txt"
