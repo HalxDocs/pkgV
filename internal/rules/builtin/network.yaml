@@ -20,3 +20,14 @@ pattern: "https://discord(app)?\\.com/api/webhooks/"
 keywords:
   - "discord"
 
+---
+id: "network/telegram-api"
+title: "Telegram bot API call"
+severity: medium
+category: "network"
+confidence: high
+type: regex
+pattern: "api\\.telegram\\.org/bot"
+keywords:
+  - "telegram"
+
