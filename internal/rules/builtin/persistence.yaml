@@ -38,3 +38,16 @@ paths:
 tags:
   - "systemd"
 
+---
+id: "persistence/env-file"
+title: "Environment file present"
+severity: info
+category: "secrets"
+confidence: high
+type: path
+paths:
+  include:
+    - "**/.env"
+    - "**/.env.*"
+tags:
+  - "env"
