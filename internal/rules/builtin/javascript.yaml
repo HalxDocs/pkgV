@@ -55,3 +55,14 @@ keywords:
   - "NODE_TLS_REJECT_UNAUTHORIZED"
   - "rejectUnauthorized"
 
+---
+id: "javascript/proto-pollution"
+title: "Prototype pollution sink"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "__proto__"
+keywords:
+  - "__proto__"
+
