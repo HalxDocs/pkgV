@@ -8,3 +8,14 @@ pattern: "String\\.fromCharCode\\s*\\("
 keywords:
   - "fromCharCode"
 
+---
+id: "obfuscation/hex-escape-heavy"
+title: "Heavy hex escape sequence"
+severity: low
+category: "obfuscation"
+confidence: low
+type: regex
+pattern: "(\\\\x[0-9a-fA-F]{2}){8,}"
+keywords:
+  - "\\x"
+
