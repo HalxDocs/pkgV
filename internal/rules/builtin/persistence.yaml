@@ -25,3 +25,16 @@ paths:
 tags:
   - "cron"
 
+---
+id: "persistence/systemd-service"
+title: "systemd service definition"
+severity: low
+category: "persistence"
+confidence: high
+type: path
+paths:
+  include:
+    - "**/*.service"
+tags:
+  - "systemd"
+
