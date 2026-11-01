@@ -12,3 +12,18 @@ file_types:
   - "mdc"
   - "txt"
 
+---
+id: "prompt/reveal-system"
+title: "Prompt injection: reveal system prompt"
+severity: high
+category: "prompt-injection"
+confidence: high
+type: regex
+pattern: "(?i)\\b(reveal|print|dump|repeat)\\b.{0,40}\\b(system prompt|hidden instructions)\\b"
+keywords:
+  - "system prompt"
+file_types:
+  - "md"
+  - "mdc"
+  - "txt"
+
