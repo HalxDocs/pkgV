@@ -1,0 +1,14 @@
+id: "prompt/ignore-instructions"
+title: "Prompt injection: ignore instructions"
+severity: high
+category: "prompt-injection"
+confidence: high
+type: regex
+pattern: "(?i)\\b(ignore|disregard|forget|override)\\b.{0,40}\\b(previous|prior|above|system|developer)\\b.{0,20}\\b(instruction|prompt)s?\\b"
+keywords:
+  - "ignore"
+file_types:
+  - "md"
+  - "mdc"
+  - "txt"
+
