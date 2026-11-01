@@ -24,3 +24,16 @@ keywords:
 file_types:
   - "py"
 
+---
+id: "python/os-system"
+title: "os.system call"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bos\\.system\\s*\\("
+keywords:
+  - "os.system"
+file_types:
+  - "py"
+
