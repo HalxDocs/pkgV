@@ -1,0 +1,13 @@
+id: "python/eval-exec"
+title: "Python eval/exec"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(eval|exec)\\s*\\("
+keywords:
+  - "eval("
+  - "exec("
+file_types:
+  - "py"
+
