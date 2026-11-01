@@ -11,3 +11,16 @@ keywords:
 file_types:
   - "py"
 
+---
+id: "python/subprocess-shell"
+title: "subprocess with shell=True"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "subprocess\\.(Popen|call|run|check_output)\\([^)]*shell\\s*=\\s*True"
+keywords:
+  - "subprocess"
+file_types:
+  - "py"
+
