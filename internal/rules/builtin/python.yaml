@@ -63,3 +63,15 @@ keywords:
 file_types:
   - "py"
 
+---
+id: "python/requests-verify-false"
+title: "requests verify=False"
+severity: high
+category: "network"
+confidence: high
+type: regex
+pattern: "verify\\s*=\\s*False"
+keywords:
+  - "verify"
+file_types:
+  - "py"
