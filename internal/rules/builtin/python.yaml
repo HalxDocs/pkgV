@@ -50,3 +50,16 @@ keywords:
 file_types:
   - "py"
 
+---
+id: "python/yaml-unsafe-load"
+title: "Unsafe yaml.load"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "yaml\\.load\\s*\\("
+keywords:
+  - "yaml.load"
+file_types:
+  - "py"
+
