@@ -31,3 +31,15 @@ pattern: "api\\.telegram\\.org/bot"
 keywords:
   - "telegram"
 
+---
+id: "network/env-exfil"
+title: "Environment exfiltration pattern"
+severity: high
+category: "malware"
+confidence: high
+type: regex
+pattern: "(process\\.env|os\\.environ)[^;]*\\b(fetch|axios|requests\\.post|XMLHttpRequest)\\b"
+keywords:
+  - "process.env"
+  - "os.environ"
+
