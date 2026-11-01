@@ -37,3 +37,16 @@ keywords:
 file_types:
   - "py"
 
+---
+id: "python/pickle-load"
+title: "Unsafe pickle loading"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "pickle\\.loads?\\s*\\("
+keywords:
+  - "pickle"
+file_types:
+  - "py"
+
