@@ -172,3 +172,13 @@ pattern: "authorized_keys"
 keywords:
   - "authorized_keys"
 
+---
+id: "shell/ld-preload"
+title: "LD_PRELOAD injection"
+severity: critical
+category: "persistence"
+confidence: high
+type: regex
+pattern: "LD_PRELOAD\\s*="
+keywords:
+  - "LD_PRELOAD"
