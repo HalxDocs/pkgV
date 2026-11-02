@@ -68,3 +68,7 @@ func (idx *keywordIndex) buildFailLinks() {
 			}
 			queue = append(queue, child)
 		}
+	}
+}
+
+// match returns indexes of rules whose keywords occur in data.
