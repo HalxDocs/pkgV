@@ -1,0 +1,14 @@
+id: "shell/curl-pipe-shell"
+title: "Download piped to shell"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(curl|wget)\\b[^|\\n]*\\|\\s*(ba|z|k|fi)?sh\\b"
+keywords:
+  - "curl"
+  - "wget"
+tags:
+  - "shell"
+  - "download"
+
