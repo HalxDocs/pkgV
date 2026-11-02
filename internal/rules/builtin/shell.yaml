@@ -23,3 +23,22 @@ pattern: "\\beval\\s*\\("
 keywords:
   - "eval("
 
+---
+id: "shell/child-process"
+title: "Dynamic child process execution"
+severity: medium
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(execSync|execFileSync|spawnSync)\\s*\\("
+keywords:
+  - "execSync"
+  - "spawnSync"
+file_types:
+  - "js"
+  - "ts"
+  - "mjs"
+  - "cjs"
+  - "jsx"
+  - "tsx"
+
