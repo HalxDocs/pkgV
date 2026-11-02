@@ -9,3 +9,9 @@ type keywordIndex struct {
 	always []int
 }
 
+type keywordNode struct {
+	next map[byte]*keywordNode
+	fail *keywordNode
+	out  []int
+}
+
