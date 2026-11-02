@@ -27,3 +27,9 @@ func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
 			if keyword == "" {
 				continue
 			}
+			node := index.root
+			for j := 0; j < len(keyword); j++ {
+				b := lowerASCII(keyword[j])
+				next := node.next[b]
+				if next == nil {
+					next = &keywordNode{next: make(map[byte]*keywordNode)}
