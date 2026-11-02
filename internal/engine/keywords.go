@@ -21,3 +21,9 @@ func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
 		if len(cr.Rule.Rule.Keywords) == 0 {
 			index.always = append(index.always, i)
 			continue
+		}
+		for _, keyword := range cr.Rule.Rule.Keywords {
+			keyword = strings.ToLower(strings.TrimSpace(keyword))
+			if keyword == "" {
+				continue
+			}
