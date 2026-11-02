@@ -117,3 +117,14 @@ keywords:
   - "DownloadString"
   - "Invoke-Expression"
 
+---
+id: "shell/rm-rf-root"
+title: "Destructive recursive delete"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\brm\\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\\s+(/|~|\\$HOME|\\*)(\\s|$)"
+keywords:
+  - "rm -"
+
