@@ -50,3 +50,9 @@ func (idx *keywordIndex) buildFailLinks() {
 		child.fail = idx.root
 		queue = append(queue, child)
 	}
+	for len(queue) > 0 {
+		node := queue[0]
+		queue = queue[1:]
+		if node.fail != nil {
+			node.out = append(node.out, node.fail.out...)
+		}
