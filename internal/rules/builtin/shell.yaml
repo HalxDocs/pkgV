@@ -93,3 +93,15 @@ mode: all
 keywords:
   - "socket"
 
+---
+id: "shell/powershell-encoded"
+title: "PowerShell encoded command"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(?i)(powershell|pwsh)[^|\\n]*(-enc|-EncodedCommand|-ec)\\b"
+keywords:
+  - "powershell"
+  - "pwsh"
+
