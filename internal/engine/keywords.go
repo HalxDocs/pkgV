@@ -15,3 +15,9 @@ type keywordNode struct {
 	out  []int
 }
 
+func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
+	index := &keywordIndex{root: &keywordNode{next: make(map[byte]*keywordNode)}}
+	for i, cr := range compiled {
+		if len(cr.Rule.Rule.Keywords) == 0 {
+			index.always = append(index.always, i)
+			continue
