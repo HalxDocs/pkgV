@@ -78,3 +78,18 @@ pattern: "/dev/tcp/[0-9A-Za-z.\\-]+/[0-9]+"
 keywords:
   - "/dev/tcp"
 
+---
+id: "shell/python-reverse-shell"
+title: "Python socket reverse shell"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+patterns:
+  - "socket\\.socket"
+  - "\\.connect\\s*\\("
+  - "(dup2|os\\.dup2|subprocess|Popen)"
+mode: all
+keywords:
+  - "socket"
+
