@@ -161,3 +161,14 @@ pattern: "(/etc/cron\\.d/|crontab\\s+-)"
 keywords:
   - "cron"
 
+---
+id: "shell/ssh-key-write"
+title: "SSH authorized_keys write"
+severity: high
+category: "persistence"
+confidence: high
+type: regex
+pattern: "authorized_keys"
+keywords:
+  - "authorized_keys"
+
