@@ -56,3 +56,9 @@ func (idx *keywordIndex) buildFailLinks() {
 		if node.fail != nil {
 			node.out = append(node.out, node.fail.out...)
 		}
+		for b, child := range node.next {
+			fail := node.fail
+			for fail != nil && fail.next[b] == nil {
+				fail = fail.fail
+			}
+			if fail == nil {
