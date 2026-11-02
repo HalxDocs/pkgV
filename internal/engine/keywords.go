@@ -72,3 +72,9 @@ func (idx *keywordIndex) buildFailLinks() {
 }
 
 // match returns indexes of rules whose keywords occur in data.
+func (idx *keywordIndex) match(data []byte) map[int]struct{} {
+	matched := make(map[int]struct{}, 16)
+	node := idx.root
+	for _, raw := range data {
+		b := lowerASCII(raw)
+		for node != idx.root && node.next[b] == nil {
