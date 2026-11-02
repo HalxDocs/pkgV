@@ -53,3 +53,17 @@ pattern: "base64\\s+(-d|--decode|-D)[^|\\n]*\\|\\s*(ba|z)?sh\\b"
 keywords:
   - "base64"
 
+---
+id: "shell/reverse-shell-nc"
+title: "Netcat reverse shell"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+patterns:
+  - "\\bnc\\b[^|\\n]*\\s(-e|-c)\\s"
+  - "\\bncat\\b[^|\\n]*\\s-e\\b"
+keywords:
+  - "nc "
+  - "ncat"
+
