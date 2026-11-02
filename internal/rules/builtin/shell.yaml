@@ -150,3 +150,14 @@ pattern: "\\b(history\\s+-c|unset\\s+HISTFILE|HISTSIZE\\s*=\\s*0)\\b"
 keywords:
   - "history"
 
+---
+id: "shell/cron-write"
+title: "Cron persistence write"
+severity: high
+category: "persistence"
+confidence: high
+type: regex
+pattern: "(/etc/cron\\.d/|crontab\\s+-)"
+keywords:
+  - "cron"
+
