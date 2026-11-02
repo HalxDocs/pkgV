@@ -128,3 +128,14 @@ pattern: "\\brm\\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\\s+(/|~|\\$HOME|\\*)(\\s|$)"
 keywords:
   - "rm -"
 
+---
+id: "shell/chmod-777"
+title: "World-writable chmod"
+severity: medium
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bchmod\\s+(-R\\s+)?(777|a\\+rwx|o\\+w)\\b"
+keywords:
+  - "chmod"
+
