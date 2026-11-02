@@ -44,3 +44,9 @@ func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
 	return index
 }
 
+func (idx *keywordIndex) buildFailLinks() {
+	queue := make([]*keywordNode, 0, 128)
+	for _, child := range idx.root.next {
+		child.fail = idx.root
+		queue = append(queue, child)
+	}
