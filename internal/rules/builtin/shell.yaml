@@ -105,3 +105,15 @@ keywords:
   - "powershell"
   - "pwsh"
 
+---
+id: "shell/powershell-downloadstring"
+title: "PowerShell remote download"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "(?i)(DownloadString|DownloadFile|Invoke-Expression)"
+keywords:
+  - "DownloadString"
+  - "Invoke-Expression"
+
