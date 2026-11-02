@@ -139,3 +139,14 @@ pattern: "\\bchmod\\s+(-R\\s+)?(777|a\\+rwx|o\\+w)\\b"
 keywords:
   - "chmod"
 
+---
+id: "shell/history-clear"
+title: "Shell history clearing"
+severity: medium
+category: "persistence"
+confidence: high
+type: regex
+pattern: "\\b(history\\s+-c|unset\\s+HISTFILE|HISTSIZE\\s*=\\s*0)\\b"
+keywords:
+  - "history"
+
