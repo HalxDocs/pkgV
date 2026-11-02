@@ -12,3 +12,14 @@ tags:
   - "shell"
   - "download"
 
+---
+id: "shell/eval"
+title: "eval execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\beval\\s*\\("
+keywords:
+  - "eval("
+
