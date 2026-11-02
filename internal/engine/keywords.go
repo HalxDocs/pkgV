@@ -39,3 +39,8 @@ func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
 			}
 			node.out = append(node.out, i)
 		}
+	}
+	index.buildFailLinks()
+	return index
+}
+
