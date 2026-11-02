@@ -33,3 +33,9 @@ func buildKeywordIndex(compiled []*compiledRule) *keywordIndex {
 				next := node.next[b]
 				if next == nil {
 					next = &keywordNode{next: make(map[byte]*keywordNode)}
+					node.next[b] = next
+				}
+				node = next
+			}
+			node.out = append(node.out, i)
+		}
