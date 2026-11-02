@@ -67,3 +67,14 @@ keywords:
   - "nc "
   - "ncat"
 
+---
+id: "shell/bash-dev-tcp"
+title: "Bash /dev/tcp network shell"
+severity: critical
+category: "malware"
+confidence: high
+type: regex
+pattern: "/dev/tcp/[0-9A-Za-z.\\-]+/[0-9]+"
+keywords:
+  - "/dev/tcp"
+
