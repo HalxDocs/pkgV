@@ -122,3 +122,8 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 			e.scanAll(compiled, displayPath, data, lineIndex, &findings, seen)
 			continue
 		}
+		e.scanAny(compiled, displayPath, data, lineIndex, &findings, seen)
+	}
+	return findings
+}
+
