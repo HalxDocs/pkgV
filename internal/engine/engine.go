@@ -15,3 +15,12 @@ import (
 )
 
 // Options controls content scanning behavior.
+type Options struct {
+	Scanner            string
+	MaxFindingsPerFile int
+	RedactSecrets      bool
+	MaxSnippet         int
+	IgnoredRules       []string
+}
+
+// Engine is a compiled, concurrency-safe rule runner.
