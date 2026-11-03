@@ -24,3 +24,9 @@ type Options struct {
 }
 
 // Engine is a compiled, concurrency-safe rule runner.
+type Engine struct {
+	rules []*compiledRule
+	index *keywordIndex
+	opts  Options
+}
+
