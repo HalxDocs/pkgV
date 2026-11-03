@@ -92,3 +92,9 @@ func (idx *keywordIndex) match(data []byte) map[int]struct{} {
 	return matched
 }
 
+func lowerASCII(b byte) byte {
+	if b >= 'A' && b <= 'Z' {
+		return b + ('a' - 'A')
+	}
+	return b
+}
