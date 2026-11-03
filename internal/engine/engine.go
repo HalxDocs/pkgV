@@ -155,3 +155,9 @@ func (e *Engine) scanAny(compiled *compiledRule, displayPath string, data []byte
 	}
 }
 
+func (e *Engine) scanAll(compiled *compiledRule, displayPath string, data []byte, lines *textutil.LineIndex, findings *[]model.Finding, seen map[string]struct{}) {
+	r := compiled.Rule.Rule
+	earliest := -1
+	earliestEnd := -1
+	for _, re := range compiled.Rule.Regexps {
+		match := re.FindIndex(data)
