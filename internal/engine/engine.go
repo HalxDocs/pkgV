@@ -178,3 +178,9 @@ func (e *Engine) scanAll(compiled *compiledRule, displayPath string, data []byte
 	addFinding(findings, seen, finding, e.opts.MaxFindingsPerFile)
 }
 
+func (e *Engine) qualifies(r *rule.Rule, match []byte) bool {
+	if r.MinLength > 0 && len(match) < r.MinLength {
+		return false
+	}
+	if r.MinEntropy > 0 && textutil.ShannonEntropy(string(match)) < r.MinEntropy {
+		return false
