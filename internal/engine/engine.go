@@ -82,3 +82,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 	}
 	displayPath = filepath.ToSlash(displayPath)
 	base := strings.ToLower(filepath.Base(displayPath))
+	text := isText(data)
+	matchedKeywords := map[int]struct{}{}
+	if text {
+		matchedKeywords = e.index.match(data)
+	}
+
