@@ -88,3 +88,7 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 		matchedKeywords = e.index.match(data)
 	}
 
+	var findings []model.Finding
+	seen := make(map[string]struct{})
+	lineIndex := textutil.NewLineIndex(data)
+
