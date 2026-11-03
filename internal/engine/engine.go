@@ -35,3 +35,9 @@ type compiledRule struct {
 }
 
 // New compiles an engine from a rule set.
+func New(set *rules.Set, opts Options) *Engine {
+	if opts.Scanner == "" {
+		opts.Scanner = "repo"
+	}
+	if opts.MaxFindingsPerFile <= 0 {
+		opts.MaxFindingsPerFile = 500
