@@ -200,3 +200,9 @@ func (e *Engine) makeFinding(r *rule.Rule, displayPath string, line, column int,
 		Line:        line,
 		Column:      column,
 		Snippet:     snippet,
+		Message:     r.Message,
+		Remediation: r.Remediation,
+		References:  append([]string(nil), r.References...),
+		Tags:        append([]string(nil), r.Tags...),
+	}
+	if finding.Message == "" {
