@@ -47,3 +47,9 @@ func New(set *rules.Set, opts Options) *Engine {
 	}
 	e := &Engine{opts: opts}
 	if set == nil {
+		e.index = buildKeywordIndex(nil)
+		return e
+	}
+	ignored := make(map[string]struct{}, len(opts.IgnoredRules))
+	for _, id := range opts.IgnoredRules {
+		ignored[id] = struct{}{}
