@@ -184,3 +184,7 @@ func (e *Engine) qualifies(r *rule.Rule, match []byte) bool {
 	}
 	if r.MinEntropy > 0 && textutil.ShannonEntropy(string(match)) < r.MinEntropy {
 		return false
+	}
+	return true
+}
+
