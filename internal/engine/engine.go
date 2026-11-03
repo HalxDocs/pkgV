@@ -188,3 +188,9 @@ func (e *Engine) qualifies(r *rule.Rule, match []byte) bool {
 	return true
 }
 
+func (e *Engine) makeFinding(r *rule.Rule, displayPath string, line, column int, snippet string) model.Finding {
+	finding := model.Finding{
+		RuleID:      r.ID,
+		Title:       r.Title,
+		Severity:    r.Severity,
+		Category:    r.Category,
