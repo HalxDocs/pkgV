@@ -104,3 +104,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 			}
 			continue
 		}
+		if !text {
+			continue
+		}
+		if !alwaysRule(e.index, i) {
+			if _, ok := matchedKeywords[i]; !ok {
+				continue
