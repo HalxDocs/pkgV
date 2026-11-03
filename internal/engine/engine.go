@@ -98,3 +98,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 			continue
 		}
 		if r.Type == rule.TypePath || r.Type == rule.TypeGlob {
+			finding := e.makeFinding(r, displayPath, 0, 0, "")
+			if addFinding(&findings, seen, finding, e.opts.MaxFindingsPerFile) {
+				// Path rules do not consume the per-file content budget.
+			}
+			continue
+		}
