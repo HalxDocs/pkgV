@@ -110,3 +110,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 		if !alwaysRule(e.index, i) {
 			if _, ok := matchedKeywords[i]; !ok {
 				continue
+			}
+		}
+		if r.Type != rule.TypeRegex && r.Type != rule.TypeLiteral {
+			continue
+		}
+		if len(compiled.Rule.Regexps) == 0 {
