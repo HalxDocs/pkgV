@@ -8,3 +8,10 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/rule"
+	"github.com/HalxDocs/pkgV/internal/rules"
+	"github.com/HalxDocs/pkgV/internal/textutil"
+)
+
+// Options controls content scanning behavior.
