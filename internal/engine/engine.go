@@ -161,3 +161,9 @@ func (e *Engine) scanAll(compiled *compiledRule, displayPath string, data []byte
 	earliestEnd := -1
 	for _, re := range compiled.Rule.Regexps {
 		match := re.FindIndex(data)
+		if match == nil {
+			return
+		}
+		if earliest == -1 || match[0] < earliest {
+			earliest, earliestEnd = match[0], match[1]
+		}
