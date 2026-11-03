@@ -206,3 +206,8 @@ func (e *Engine) makeFinding(r *rule.Rule, displayPath string, line, column int,
 		Tags:        append([]string(nil), r.Tags...),
 	}
 	if finding.Message == "" {
+		finding.Message = r.Title
+	}
+	return finding
+}
+
