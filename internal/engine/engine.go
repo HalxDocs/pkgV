@@ -136,3 +136,9 @@ func alwaysRule(index *keywordIndex, ruleIndex int) bool {
 	return false
 }
 
+func (e *Engine) scanAny(compiled *compiledRule, displayPath string, data []byte, lines *textutil.LineIndex, findings *[]model.Finding, seen map[string]struct{}) {
+	r := compiled.Rule.Rule
+	for _, re := range compiled.Rule.Regexps {
+		for _, match := range re.FindAllIndex(data, -1) {
+			start, end := match[0], match[1]
+			if start == end || !e.qualifies(r, data[start:end]) {
