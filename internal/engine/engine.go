@@ -30,3 +30,8 @@ type Engine struct {
 	opts  Options
 }
 
+type compiledRule struct {
+	Rule *rule.Compiled
+}
+
+// New compiles an engine from a rule set.
