@@ -59,3 +59,12 @@ func New(set *rules.Set, opts Options) *Engine {
 			continue
 		}
 		if _, skip := ignored[compiled.Rule.ID]; skip {
+			continue
+		}
+		e.rules = append(e.rules, &compiledRule{Rule: compiled})
+	}
+	e.index = buildKeywordIndex(e.rules)
+	return e
+}
+
+// RuleCount returns the number of active rules.
