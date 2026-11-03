@@ -84,3 +84,11 @@ func (idx *keywordIndex) match(data []byte) map[int]struct{} {
 			node = next
 		} else {
 			node = idx.root
+		}
+		for _, ruleIndex := range node.out {
+			matched[ruleIndex] = struct{}{}
+		}
+	}
+	return matched
+}
+
