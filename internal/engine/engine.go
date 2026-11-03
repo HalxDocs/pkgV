@@ -92,3 +92,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 	seen := make(map[string]struct{})
 	lineIndex := textutil.NewLineIndex(data)
 
+	for i, compiled := range e.rules {
+		r := compiled.Rule.Rule
+		if !r.MatchesPath(displayPath) || !r.MatchesFileType(base) {
+			continue
+		}
+		if r.Type == rule.TypePath || r.Type == rule.TypeGlob {
