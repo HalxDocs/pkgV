@@ -116,3 +116,9 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 			continue
 		}
 		if len(compiled.Rule.Regexps) == 0 {
+			continue
+		}
+		if r.Mode == rule.ModeAll {
+			e.scanAll(compiled, displayPath, data, lineIndex, &findings, seen)
+			continue
+		}
