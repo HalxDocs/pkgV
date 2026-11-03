@@ -76,3 +76,9 @@ func (e *Engine) RuleCount() int {
 }
 
 // ScanFile evaluates every applicable rule against one file.
+func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
+	if e == nil || len(e.rules) == 0 {
+		return nil
+	}
+	displayPath = filepath.ToSlash(displayPath)
+	base := strings.ToLower(filepath.Base(displayPath))
