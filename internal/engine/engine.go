@@ -211,3 +211,9 @@ func (e *Engine) makeFinding(r *rule.Rule, displayPath string, line, column int,
 	return finding
 }
 
+func addFinding(findings *[]model.Finding, seen map[string]struct{}, finding model.Finding, limit int) bool {
+	if len(*findings) >= limit {
+		return false
+	}
+	finding.EnsureFingerprint()
+	if _, ok := seen[finding.Fingerprint]; ok {
