@@ -148,3 +148,10 @@ func (e *Engine) scanAny(compiled *compiledRule, displayPath string, data []byte
 			snippet := e.snippet(data, lines, start, end, r, displayPath)
 			finding := e.makeFinding(r, displayPath, line, column, snippet)
 			finding.Fingerprint = fingerprint(r.ID, displayPath, string(data[start:end]))
+			if !addFinding(findings, seen, finding, e.opts.MaxFindingsPerFile) {
+				return
+			}
+		}
+	}
+}
+
