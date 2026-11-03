@@ -68,3 +68,11 @@ func New(set *rules.Set, opts Options) *Engine {
 }
 
 // RuleCount returns the number of active rules.
+func (e *Engine) RuleCount() int {
+	if e == nil {
+		return 0
+	}
+	return len(e.rules)
+}
+
+// ScanFile evaluates every applicable rule against one file.
