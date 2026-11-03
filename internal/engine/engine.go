@@ -142,3 +142,9 @@ func (e *Engine) scanAny(compiled *compiledRule, displayPath string, data []byte
 		for _, match := range re.FindAllIndex(data, -1) {
 			start, end := match[0], match[1]
 			if start == end || !e.qualifies(r, data[start:end]) {
+				continue
+			}
+			line, column := lines.Position(start)
+			snippet := e.snippet(data, lines, start, end, r, displayPath)
+			finding := e.makeFinding(r, displayPath, line, column, snippet)
+			finding.Fingerprint = fingerprint(r.ID, displayPath, string(data[start:end]))
