@@ -167,3 +167,9 @@ func (e *Engine) scanAll(compiled *compiledRule, displayPath string, data []byte
 		if earliest == -1 || match[0] < earliest {
 			earliest, earliestEnd = match[0], match[1]
 		}
+	}
+	if earliest < 0 || !e.qualifies(r, data[earliest:earliestEnd]) {
+		return
+	}
+	line, column := lines.Position(earliest)
+	snippet := e.snippet(data, lines, earliest, earliestEnd, r, displayPath)
