@@ -53,3 +53,9 @@ func New(set *rules.Set, opts Options) *Engine {
 	ignored := make(map[string]struct{}, len(opts.IgnoredRules))
 	for _, id := range opts.IgnoredRules {
 		ignored[id] = struct{}{}
+	}
+	for _, compiled := range set.Rules {
+		if !compiled.Rule.IsEnabled() {
+			continue
+		}
+		if _, skip := ignored[compiled.Rule.ID]; skip {
