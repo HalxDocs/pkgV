@@ -41,3 +41,9 @@ func New(set *rules.Set, opts Options) *Engine {
 	}
 	if opts.MaxFindingsPerFile <= 0 {
 		opts.MaxFindingsPerFile = 500
+	}
+	if opts.MaxSnippet <= 0 {
+		opts.MaxSnippet = 240
+	}
+	e := &Engine{opts: opts}
+	if set == nil {
