@@ -127,3 +127,12 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 	return findings
 }
 
+func alwaysRule(index *keywordIndex, ruleIndex int) bool {
+	for _, candidate := range index.always {
+		if candidate == ruleIndex {
+			return true
+		}
+	}
+	return false
+}
+
