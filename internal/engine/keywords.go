@@ -78,3 +78,9 @@ func (idx *keywordIndex) match(data []byte) map[int]struct{} {
 	for _, raw := range data {
 		b := lowerASCII(raw)
 		for node != idx.root && node.next[b] == nil {
+			node = node.fail
+		}
+		if next := node.next[b]; next != nil {
+			node = next
+		} else {
+			node = idx.root
