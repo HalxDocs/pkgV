@@ -250,3 +250,9 @@ func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int,
 		lineStart--
 	}
 	lineEnd := end
+	for lineEnd < len(data) && data[lineEnd] != '\n' {
+		lineEnd++
+	}
+	prefix := strings.TrimSpace(string(data[lineStart:start]))
+	matched := string(data[start:end])
+	suffix := strings.TrimSpace(string(data[end:lineEnd]))
