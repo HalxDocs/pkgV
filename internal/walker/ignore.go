@@ -151,3 +151,9 @@ func (p ignorePattern) matches(rel string, isDir bool) bool {
 		if !strings.HasPrefix(rel, p.base+"/") {
 			return false
 		}
+		local = strings.TrimPrefix(rel, p.base+"/")
+	}
+	if local == "" {
+		return false
+	}
+	// A pattern that matches a directory ignores everything below it, so test
