@@ -68,3 +68,10 @@ func (m *Matcher) collect(rel string) []ignorePattern {
 	dir := m.root
 	parts := strings.Split(rel, "/")
 	for i := 0; i < len(parts)-1; i++ {
+		dir = filepath.Join(dir, parts[i])
+		out = append(out, m.load(dir)...)
+	}
+	out = append(out, m.extra...)
+	return out
+}
+
