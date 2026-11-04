@@ -135,3 +135,9 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 		pattern.anchored = true
 		line = strings.TrimPrefix(line, "/")
 	}
+	if strings.Contains(line, "/") {
+		pattern.anchored = true
+	}
+	if line == "" {
+		return ignorePattern{}, false
+	}
