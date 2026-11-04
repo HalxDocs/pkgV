@@ -87,3 +87,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 	names := []string{".pkgvignore"}
 	if m.respectGit {
 		names = append(names, ".gitignore")
+	}
+	for _, name := range names {
+		path := filepath.Join(dir, name)
+		info, err := os.Stat(path)
+		if err != nil || info.IsDir() || info.Size() > 256<<10 {
+			continue
