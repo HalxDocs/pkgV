@@ -20,3 +20,12 @@ type ignorePattern struct {
 }
 
 // Matcher evaluates .gitignore and .pkgvignore rules lazily.
+type Matcher struct {
+	root       string
+	respectGit bool
+	extra      []ignorePattern
+	cache      map[string][]ignorePattern
+	mu         sync.Mutex
+}
+
+// NewMatcher creates a path matcher rooted at root.
