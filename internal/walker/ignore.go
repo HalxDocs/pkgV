@@ -29,3 +29,9 @@ type Matcher struct {
 }
 
 // NewMatcher creates a path matcher rooted at root.
+func NewMatcher(root string, extra []string, respectGit bool) *Matcher {
+	m := &Matcher{
+		root:       root,
+		respectGit: respectGit,
+		cache:      make(map[string][]ignorePattern),
+	}
