@@ -244,3 +244,9 @@ func isText(data []byte) bool {
 	return true
 }
 
+func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int, r *rule.Rule, displayPath string) string {
+	lineStart := start
+	for lineStart > 0 && data[lineStart-1] != '\n' {
+		lineStart--
+	}
+	lineEnd := end
