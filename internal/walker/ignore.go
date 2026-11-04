@@ -111,3 +111,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 	return patterns
 }
 
+func compileIgnore(line, base string) (ignorePattern, bool) {
+	line = strings.TrimSpace(line)
+	if line == "" || strings.HasPrefix(line, "#") {
+		return ignorePattern{}, false
+	}
+	pattern := ignorePattern{base: base}
