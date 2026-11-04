@@ -145,3 +145,9 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 	return pattern, true
 }
 
+func (p ignorePattern) matches(rel string, isDir bool) bool {
+	local := rel
+	if p.base != "" {
+		if !strings.HasPrefix(rel, p.base+"/") {
+			return false
+		}
