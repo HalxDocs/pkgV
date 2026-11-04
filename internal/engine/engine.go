@@ -217,3 +217,10 @@ func addFinding(findings *[]model.Finding, seen map[string]struct{}, finding mod
 	}
 	finding.EnsureFingerprint()
 	if _, ok := seen[finding.Fingerprint]; ok {
+		return true
+	}
+	seen[finding.Fingerprint] = struct{}{}
+	*findings = append(*findings, finding)
+	return true
+}
+
