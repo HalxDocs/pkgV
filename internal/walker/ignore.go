@@ -105,3 +105,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 				patterns = append(patterns, compiled)
 			}
 		}
+		file.Close()
+	}
+	m.cache[dir] = patterns
+	return patterns
+}
+
