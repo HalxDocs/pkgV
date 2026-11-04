@@ -163,3 +163,12 @@ func (p ignorePattern) matches(rel string, isDir bool) bool {
 		candidate := strings.Join(parts[:i], "/")
 		candidateIsDir := i < len(parts) || isDir
 		if p.dirOnly && !candidateIsDir {
+			continue
+		}
+		if p.matchesOne(candidate) {
+			return true
+		}
+	}
+	return false
+}
+
