@@ -56,3 +56,9 @@ func (m *Matcher) Ignored(rel string, isDir bool) bool {
 	ignored := false
 	for _, pattern := range patterns {
 		if pattern.matches(rel, isDir) {
+			ignored = !pattern.negate
+		}
+	}
+	return ignored
+}
+
