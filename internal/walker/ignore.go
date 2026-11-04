@@ -35,3 +35,12 @@ func NewMatcher(root string, extra []string, respectGit bool) *Matcher {
 		respectGit: respectGit,
 		cache:      make(map[string][]ignorePattern),
 	}
+	for _, pattern := range extra {
+		if compiled, ok := compileIgnore(pattern, ""); ok {
+			m.extra = append(m.extra, compiled)
+		}
+	}
+	return m
+}
+
+// Ignored reports whether the root-relative path should be skipped.
