@@ -99,3 +99,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 			continue
 		}
 		scanner := bufio.NewScanner(file)
+		scanner.Buffer(make([]byte, 0, 64<<10), 256<<10)
+		for scanner.Scan() {
+			if compiled, ok := compileIgnore(scanner.Text(), relBase); ok {
+				patterns = append(patterns, compiled)
+			}
+		}
