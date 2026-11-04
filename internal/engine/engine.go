@@ -277,3 +277,9 @@ func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int,
 }
 
 // Describe returns a short human summary of the engine.
+func (e *Engine) Describe() string {
+	if e == nil {
+		return "0 rules"
+	}
+	return fmt.Sprintf("%d rules", len(e.rules))
+}
