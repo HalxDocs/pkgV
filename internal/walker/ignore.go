@@ -75,3 +75,9 @@ func (m *Matcher) collect(rel string) []ignorePattern {
 	return out
 }
 
+func (m *Matcher) load(dir string) []ignorePattern {
+	if cached, ok := m.cache[dir]; ok {
+		return cached
+	}
+	var patterns []ignorePattern
+	relBase := ""
