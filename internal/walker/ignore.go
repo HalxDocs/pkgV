@@ -81,3 +81,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 	}
 	var patterns []ignorePattern
 	relBase := ""
+	if rel, err := filepath.Rel(m.root, dir); err == nil && rel != "." {
+		relBase = filepath.ToSlash(rel)
+	}
+	names := []string{".pkgvignore"}
+	if m.respectGit {
+		names = append(names, ".gitignore")
