@@ -117,3 +117,9 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 		return ignorePattern{}, false
 	}
 	pattern := ignorePattern{base: base}
+	if strings.HasPrefix(line, "!") {
+		pattern.negate = true
+		line = strings.TrimSpace(line[1:])
+	}
+	if strings.HasPrefix(line, `\#`) {
+		line = line[1:]
