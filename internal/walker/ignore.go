@@ -50,3 +50,9 @@ func (m *Matcher) Ignored(rel string, isDir bool) bool {
 		return false
 	}
 	m.mu.Lock()
+	patterns := m.collect(rel)
+	m.mu.Unlock()
+
+	ignored := false
+	for _, pattern := range patterns {
+		if pattern.matches(rel, isDir) {
