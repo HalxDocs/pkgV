@@ -129,3 +129,9 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 	}
 	if strings.HasSuffix(line, "/") {
 		pattern.dirOnly = true
+		line = strings.TrimSuffix(line, "/")
+	}
+	if strings.HasPrefix(line, "/") {
+		pattern.anchored = true
+		line = strings.TrimPrefix(line, "/")
+	}
