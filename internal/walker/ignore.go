@@ -157,3 +157,9 @@ func (p ignorePattern) matches(rel string, isDir bool) bool {
 		return false
 	}
 	// A pattern that matches a directory ignores everything below it, so test
+	// the path and every ancestor prefix.
+	parts := strings.Split(local, "/")
+	for i := 1; i <= len(parts); i++ {
+		candidate := strings.Join(parts[:i], "/")
+		candidateIsDir := i < len(parts) || isDir
+		if p.dirOnly && !candidateIsDir {
