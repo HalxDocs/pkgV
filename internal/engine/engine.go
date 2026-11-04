@@ -256,3 +256,9 @@ func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int,
 	prefix := strings.TrimSpace(string(data[lineStart:start]))
 	matched := string(data[start:end])
 	suffix := strings.TrimSpace(string(data[end:lineEnd]))
+	if r.Category == "secrets" && e.opts.RedactSecrets {
+		matched = "[REDACTED]"
+	}
+	var b strings.Builder
+	if prefix != "" {
+		b.WriteString(prefix)
