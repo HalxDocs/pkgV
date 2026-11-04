@@ -141,3 +141,7 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 	if line == "" {
 		return ignorePattern{}, false
 	}
+	pattern.glob = line
+	return pattern, true
+}
+
