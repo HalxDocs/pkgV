@@ -44,3 +44,9 @@ func NewMatcher(root string, extra []string, respectGit bool) *Matcher {
 }
 
 // Ignored reports whether the root-relative path should be skipped.
+func (m *Matcher) Ignored(rel string, isDir bool) bool {
+	rel = strings.TrimPrefix(glob.Normalize(rel), "./")
+	if rel == "." || rel == "" {
+		return false
+	}
+	m.mu.Lock()
