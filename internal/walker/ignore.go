@@ -62,3 +62,9 @@ func (m *Matcher) Ignored(rel string, isDir bool) bool {
 	return ignored
 }
 
+func (m *Matcher) collect(rel string) []ignorePattern {
+	var out []ignorePattern
+	out = append(out, m.load(m.root)...)
+	dir := m.root
+	parts := strings.Split(rel, "/")
+	for i := 0; i < len(parts)-1; i++ {
