@@ -236,3 +236,11 @@ func isText(data []byte) bool {
 	if limit > probe {
 		limit = probe
 	}
+	for i := 0; i < limit; i++ {
+		if data[i] == 0 {
+			return false
+		}
+	}
+	return true
+}
+
