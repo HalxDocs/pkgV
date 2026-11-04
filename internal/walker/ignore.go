@@ -172,3 +172,9 @@ func (p ignorePattern) matches(rel string, isDir bool) bool {
 	return false
 }
 
+func (p ignorePattern) matchesOne(candidate string) bool {
+	if p.anchored {
+		ok, err := glob.Match(p.glob, candidate)
+		return err == nil && ok
+	}
+	base := candidate
