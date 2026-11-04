@@ -123,3 +123,9 @@ func compileIgnore(line, base string) (ignorePattern, bool) {
 	}
 	if strings.HasPrefix(line, `\#`) {
 		line = line[1:]
+	}
+	if line == "" {
+		return ignorePattern{}, false
+	}
+	if strings.HasSuffix(line, "/") {
+		pattern.dirOnly = true
