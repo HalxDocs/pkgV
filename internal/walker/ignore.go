@@ -93,3 +93,9 @@ func (m *Matcher) load(dir string) []ignorePattern {
 		info, err := os.Stat(path)
 		if err != nil || info.IsDir() || info.Size() > 256<<10 {
 			continue
+		}
+		file, err := os.Open(path)
+		if err != nil {
+			continue
+		}
+		scanner := bufio.NewScanner(file)
