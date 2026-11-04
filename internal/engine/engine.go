@@ -224,3 +224,9 @@ func addFinding(findings *[]model.Finding, seen map[string]struct{}, finding mod
 	return true
 }
 
+func fingerprint(ruleID, path, match string) string {
+	sum := sha256.Sum256([]byte(strings.Join([]string{ruleID, filepath.ToSlash(path), strings.TrimSpace(match)}, "\x00")))
+	return hex.EncodeToString(sum[:])
+}
+
+// isText applies a conservative binary check to avoid scanning opaque blobs.
