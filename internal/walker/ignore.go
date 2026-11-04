@@ -178,3 +178,9 @@ func (p ignorePattern) matchesOne(candidate string) bool {
 		return err == nil && ok
 	}
 	base := candidate
+	if i := strings.LastIndex(candidate, "/"); i >= 0 {
+		base = candidate[i+1:]
+	}
+	ok, err := glob.Match(p.glob, base)
+	return err == nil && ok
+}
