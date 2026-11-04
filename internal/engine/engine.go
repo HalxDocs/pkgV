@@ -230,3 +230,9 @@ func fingerprint(ruleID, path, match string) string {
 }
 
 // isText applies a conservative binary check to avoid scanning opaque blobs.
+func isText(data []byte) bool {
+	const probe = 8192
+	limit := len(data)
+	if limit > probe {
+		limit = probe
+	}
