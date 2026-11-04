@@ -268,3 +268,12 @@ func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int,
 	if suffix != "" {
 		b.WriteString(" ")
 		b.WriteString(suffix)
+	}
+	text := strings.TrimSpace(b.String())
+	if e.opts.MaxSnippet > 0 && len(text) > e.opts.MaxSnippet {
+		text = text[:e.opts.MaxSnippet] + "..."
+	}
+	return text
+}
+
+// Describe returns a short human summary of the engine.
