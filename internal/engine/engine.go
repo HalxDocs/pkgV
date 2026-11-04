@@ -262,3 +262,9 @@ func (e *Engine) snippet(data []byte, lines *textutil.LineIndex, start, end int,
 	var b strings.Builder
 	if prefix != "" {
 		b.WriteString(prefix)
+		b.WriteString(" ")
+	}
+	b.WriteString(matched)
+	if suffix != "" {
+		b.WriteString(" ")
+		b.WriteString(suffix)
