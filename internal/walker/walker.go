@@ -65,3 +65,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 	}
 	if !info.IsDir() {
 		return stats, fmt.Errorf("%s is not a directory", opts.Root)
+	}
+	matcher := NewMatcher(root, append(append([]string(nil), opts.Exclude...), opts.IgnorePaths...), opts.RespectGitignore)
+
+	err = filepath.WalkDir(root, func(path string, entry fs.DirEntry, walkErr error) error {
+		if ctxErr := ctx.Err(); ctxErr != nil {
+			return ctxErr
