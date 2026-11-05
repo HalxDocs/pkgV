@@ -59,3 +59,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 	if err != nil {
 		return stats, err
 	}
+	info, err := os.Stat(root)
+	if err != nil {
+		return stats, err
+	}
+	if !info.IsDir() {
+		return stats, fmt.Errorf("%s is not a directory", opts.Root)
