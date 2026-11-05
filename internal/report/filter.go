@@ -20,3 +20,9 @@ func Apply(findings []model.Finding, opts Options) []model.Finding {
 		ignoreRules[id] = struct{}{}
 	}
 	seen := make(map[string]struct{}, len(findings))
+	out := findings[:0]
+	for _, finding := range findings {
+		if finding.Severity < opts.MinSeverity {
+			continue
+		}
+		if _, ignored := ignoreRules[finding.RuleID]; ignored {
