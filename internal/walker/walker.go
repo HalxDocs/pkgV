@@ -38,3 +38,11 @@ type Options struct {
 }
 
 // File describes a regular file selected for scanning.
+type File struct {
+	Path string // absolute or root-joined path
+	Rel  string // slash-separated path relative to root
+	Size int64
+	Mode fs.FileMode
+}
+
+// Stats summarizes a traversal.
