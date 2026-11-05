@@ -27,3 +27,9 @@ var DefaultDirs = map[string]struct{}{
 }
 
 // Options controls traversal.
+type Options struct {
+	Root             string
+	IncludeHidden    bool
+	RespectGitignore bool
+	FollowSymlinks   bool
+	Exclude          []string
