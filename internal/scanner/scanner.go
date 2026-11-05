@@ -18,3 +18,9 @@ type Options struct {
 	IgnorePaths        []string
 	IgnoreRules        []string
 	Jobs               int
+	MaxFileSize        int64
+	MaxFindingsPerFile int
+	IncludeHidden      bool
+	RespectGitignore   bool
+	RedactSecrets      bool
+	RuleSet            *rules.Set
