@@ -77,3 +77,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 			if errors.Is(walkErr, fs.ErrPermission) {
 				return nil
 			}
+			return nil
+		}
+		rel, relErr := filepath.Rel(root, path)
+		if relErr != nil {
+			stats.Errors++
+			return nil
