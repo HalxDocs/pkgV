@@ -7,3 +7,10 @@ import (
 )
 
 // Options controls finding post-processing.
+type Options struct {
+	MinSeverity model.Severity
+	IgnoreRules []string
+	IgnorePaths []string
+}
+
+// Apply de-duplicates and filters findings in place.
