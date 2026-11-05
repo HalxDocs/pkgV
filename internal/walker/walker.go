@@ -113,3 +113,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 			if statErr != nil || !target.Mode().IsRegular() {
 				stats.Skipped++
 				return nil
+			}
+		} else if !entry.Type().IsRegular() {
+			stats.Skipped++
+			return nil
+		}
+		if base == ".DS_Store" {
