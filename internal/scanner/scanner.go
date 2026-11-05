@@ -45,3 +45,9 @@ type Scanner interface {
 }
 
 // AddError appends a non-fatal scanning error.
+func (r *Result) AddError(scanner, path string, err error) {
+	if err == nil {
+		return
+	}
+	r.Errors = append(r.Errors, model.ScanError{Scanner: scanner, Path: path, Message: err.Error()})
+}
