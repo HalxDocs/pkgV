@@ -143,3 +143,7 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		return visit(File{Path: path, Rel: rel, Size: info.Size(), Mode: info.Mode()})
 	})
 	if err != nil {
+		return stats, err
+	}
+	return stats, nil
+}
