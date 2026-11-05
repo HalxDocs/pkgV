@@ -53,3 +53,9 @@ type Stats struct {
 }
 
 // Walk calls visit for every regular file under opts.Root.
+func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, error) {
+	var stats Stats
+	root, err := filepath.Abs(opts.Root)
+	if err != nil {
+		return stats, err
+	}
