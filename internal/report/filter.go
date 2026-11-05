@@ -26,3 +26,9 @@ func Apply(findings []model.Finding, opts Options) []model.Finding {
 			continue
 		}
 		if _, ignored := ignoreRules[finding.RuleID]; ignored {
+			continue
+		}
+		if len(opts.IgnorePaths) > 0 && glob.MatchAny(opts.IgnorePaths, finding.File) {
+			continue
+		}
+		finding.EnsureFingerprint()
