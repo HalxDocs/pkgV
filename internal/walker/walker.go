@@ -95,3 +95,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 				return fs.SkipDir
 			}
 			if !opts.IncludeHidden && strings.HasPrefix(base, ".") {
+				stats.Skipped++
+				return fs.SkipDir
+			}
+			if matcher.Ignored(rel, true) {
+				stats.Skipped++
+				return fs.SkipDir
