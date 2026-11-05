@@ -89,3 +89,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 			return nil
 		}
 		base := entry.Name()
+		if entry.IsDir() {
+			if _, skip := DefaultDirs[base]; skip {
+				stats.Skipped++
+				return fs.SkipDir
+			}
+			if !opts.IncludeHidden && strings.HasPrefix(base, ".") {
