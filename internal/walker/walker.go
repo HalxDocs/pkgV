@@ -131,3 +131,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 			return nil
 		}
 		info, statErr := entry.Info()
+		if statErr != nil {
+			stats.Errors++
+			return nil
+		}
+		if opts.MaxFileSize > 0 && info.Size() > opts.MaxFileSize {
+			stats.Skipped++
