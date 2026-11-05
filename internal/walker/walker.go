@@ -13,3 +13,9 @@ import (
 
 // DefaultDirs are never traversed by the repository scanner. They are build
 // output, caches, or vendored dependency trees rather than first-party code.
+var DefaultDirs = map[string]struct{}{
+	".git": {}, ".hg": {}, ".svn": {},
+	"node_modules": {}, "bower_components": {}, "jspm_packages": {},
+	"vendor": {}, "third_party": {},
+	".venv": {}, "venv": {}, "env": {}, "__pycache__": {},
+	".tox": {}, ".nox": {}, ".mypy_cache": {}, ".pytest_cache": {}, ".ruff_cache": {},
