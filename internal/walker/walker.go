@@ -107,3 +107,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		if entry.Type()&fs.ModeSymlink != 0 {
 			if !opts.FollowSymlinks {
 				stats.Skipped++
+				return nil
+			}
+			target, statErr := os.Stat(path)
+			if statErr != nil || !target.Mode().IsRegular() {
+				stats.Skipped++
+				return nil
