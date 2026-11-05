@@ -125,3 +125,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		if !opts.IncludeHidden && strings.HasPrefix(base, ".") {
 			stats.Skipped++
 			return nil
+		}
+		if matcher.Ignored(rel, false) {
+			stats.Skipped++
+			return nil
+		}
+		info, statErr := entry.Info()
