@@ -12,3 +12,9 @@ import (
 var Names = []string{"repo", "npm", "tools", "system"}
 
 // Options is the shared configuration handed to every scanner.
+type Options struct {
+	Roots              []string
+	Exclude            []string
+	IgnorePaths        []string
+	IgnoreRules        []string
+	Jobs               int
