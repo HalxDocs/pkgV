@@ -31,3 +31,10 @@ type Options struct {
 }
 
 // Result is the output of one scanner run.
+type Result struct {
+	Findings []model.Finding
+	Stats    model.Stats
+	Errors   []model.ScanError
+}
+
+// Scanner is implemented by every detection module.
