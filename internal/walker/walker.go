@@ -33,3 +33,8 @@ type Options struct {
 	RespectGitignore bool
 	FollowSymlinks   bool
 	Exclude          []string
+	IgnorePaths      []string
+	MaxFileSize      int64
+}
+
+// File describes a regular file selected for scanning.
