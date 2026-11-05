@@ -4,3 +4,11 @@ package scanner
 import (
 	"context"
 
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/rules"
+)
+
+// Names lists the scanners that ship with pkgV.
+var Names = []string{"repo", "npm", "tools", "system"}
+
+// Options is the shared configuration handed to every scanner.
