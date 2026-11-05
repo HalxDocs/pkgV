@@ -24,3 +24,10 @@ type Options struct {
 	RespectGitignore   bool
 	RedactSecrets      bool
 	RuleSet            *rules.Set
+	Home               string
+	NpmGlobal          bool
+	Verbose            bool
+	Debug              bool
+}
+
+// Result is the output of one scanner run.
