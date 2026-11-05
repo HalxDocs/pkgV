@@ -14,3 +14,9 @@ type Options struct {
 }
 
 // Apply de-duplicates and filters findings in place.
+func Apply(findings []model.Finding, opts Options) []model.Finding {
+	ignoreRules := make(map[string]struct{}, len(opts.IgnoreRules))
+	for _, id := range opts.IgnoreRules {
+		ignoreRules[id] = struct{}{}
+	}
+	seen := make(map[string]struct{}, len(findings))
