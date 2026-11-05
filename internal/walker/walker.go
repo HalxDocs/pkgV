@@ -119,3 +119,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 			return nil
 		}
 		if base == ".DS_Store" {
+			stats.Skipped++
+			return nil
+		}
+		if !opts.IncludeHidden && strings.HasPrefix(base, ".") {
+			stats.Skipped++
+			return nil
