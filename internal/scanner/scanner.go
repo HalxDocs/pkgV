@@ -38,3 +38,10 @@ type Result struct {
 }
 
 // Scanner is implemented by every detection module.
+type Scanner interface {
+	Name() string
+	Description() string
+	Scan(ctx context.Context, opts Options) (Result, error)
+}
+
+// AddError appends a non-fatal scanning error.
