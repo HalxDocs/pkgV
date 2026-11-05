@@ -46,3 +46,10 @@ type File struct {
 }
 
 // Stats summarizes a traversal.
+type Stats struct {
+	Visited int
+	Skipped int
+	Errors  int
+}
+
+// Walk calls visit for every regular file under opts.Root.
