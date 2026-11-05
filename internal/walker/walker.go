@@ -83,3 +83,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		if relErr != nil {
 			stats.Errors++
 			return nil
+		}
+		rel = filepath.ToSlash(rel)
+		if rel == "." {
+			return nil
+		}
+		base := entry.Name()
