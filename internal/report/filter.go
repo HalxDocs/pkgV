@@ -32,3 +32,11 @@ func Apply(findings []model.Finding, opts Options) []model.Finding {
 			continue
 		}
 		finding.EnsureFingerprint()
+		if _, duplicate := seen[finding.Fingerprint]; duplicate {
+			continue
+		}
+		seen[finding.Fingerprint] = struct{}{}
+		out = append(out, finding)
+	}
+	return out
+}
