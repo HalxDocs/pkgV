@@ -19,3 +19,11 @@ var DefaultDirs = map[string]struct{}{
 	"vendor": {}, "third_party": {},
 	".venv": {}, "venv": {}, "env": {}, "__pycache__": {},
 	".tox": {}, ".nox": {}, ".mypy_cache": {}, ".pytest_cache": {}, ".ruff_cache": {},
+	".next": {}, ".nuxt": {}, ".svelte-kit": {}, ".astro": {},
+	".cache": {}, ".parcel-cache": {}, ".turbo": {}, ".nx": {},
+	"dist": {}, "build": {}, "out": {}, "target": {}, "coverage": {},
+	".idea": {}, ".vscode-test": {}, ".terraform": {},
+	"Pods": {}, "DerivedData": {}, ".gradle": {}, ".m2": {},
+}
+
+// Options controls traversal.
