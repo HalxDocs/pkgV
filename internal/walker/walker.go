@@ -71,3 +71,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 	err = filepath.WalkDir(root, func(path string, entry fs.DirEntry, walkErr error) error {
 		if ctxErr := ctx.Err(); ctxErr != nil {
 			return ctxErr
+		}
+		if walkErr != nil {
+			stats.Errors++
+			if errors.Is(walkErr, fs.ErrPermission) {
+				return nil
+			}
