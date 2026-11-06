@@ -86,3 +86,9 @@ func (b *Baseline) Contains(fingerprint string) bool {
 }
 
 // Filter removes accepted findings from a report in place.
+func (b *Baseline) Filter(report *model.Report) int {
+	if b == nil {
+		return 0
+	}
+	kept := report.Findings[:0]
+	removed := 0
