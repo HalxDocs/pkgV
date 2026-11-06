@@ -72,3 +72,9 @@ func paint(enabled bool, color, text string) string {
 	return color + text + "\x1b[0m"
 }
 
+func writeTable(report *model.Report, opts Options) error {
+	out := opts.Writer
+	if !opts.Quiet {
+		fmt.Fprintf(out, "pkgV %s — scan of %s\n", report.Version, strings.Join(report.Roots, ", "))
+		fmt.Fprintln(out)
+	}
