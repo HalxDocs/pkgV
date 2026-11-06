@@ -16,3 +16,15 @@ import (
 )
 
 // Options controls report rendering.
+type Options struct {
+	Format    string
+	Writer    io.Writer
+	Color     bool
+	NoSummary bool
+	Quiet     bool
+}
+
+// Formats lists supported output formats.
+var Formats = []string{"table", "json", "jsonl", "sarif", "markdown", "csv"}
+
+// Write renders a report.
