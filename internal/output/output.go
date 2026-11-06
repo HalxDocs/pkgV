@@ -96,3 +96,9 @@ func writeTable(report *model.Report, opts Options) error {
 		}
 		if err := writer.Flush(); err != nil {
 			return err
+		}
+	}
+	if opts.NoSummary || opts.Quiet {
+		return nil
+	}
+	fmt.Fprintln(out)
