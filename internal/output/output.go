@@ -28,3 +28,9 @@ type Options struct {
 var Formats = []string{"table", "json", "jsonl", "sarif", "markdown", "csv"}
 
 // Write renders a report.
+func Write(report *model.Report, opts Options) error {
+	if opts.Writer == nil {
+		opts.Writer = os.Stdout
+	}
+	switch strings.ToLower(opts.Format) {
+	case "", "table":
