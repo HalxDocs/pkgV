@@ -116,3 +116,9 @@ func Save(path string, baseline *Baseline) error {
 		return err
 	}
 	data = append(data, '\n')
+	temp, err := os.CreateTemp(filepath.Dir(path), ".pkgv-baseline-*")
+	if err != nil {
+		return err
+	}
+	tempName := temp.Name()
+	defer os.Remove(tempName)
