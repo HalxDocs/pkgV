@@ -32,3 +32,9 @@ func New(report *model.Report) *Baseline {
 		if finding.Fingerprint != "" {
 			set[finding.Fingerprint] = struct{}{}
 		}
+	}
+	fingerprints := make([]string, 0, len(set))
+	for fingerprint := range set {
+		fingerprints = append(fingerprints, fingerprint)
+	}
+	sort.Strings(fingerprints)
