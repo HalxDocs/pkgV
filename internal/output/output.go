@@ -106,3 +106,9 @@ func writeTable(report *model.Report, opts Options) error {
 	return nil
 }
 
+func writeSummary(out io.Writer, report *model.Report, color bool) {
+	counts := report.Counts()
+	parts := make([]string, 0, 5)
+	for _, severity := range []model.Severity{model.SeverityCritical, model.SeverityHigh, model.SeverityMedium, model.SeverityLow, model.SeverityInfo} {
+		if counts[severity] == 0 {
+			continue
