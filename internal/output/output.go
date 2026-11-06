@@ -78,3 +78,9 @@ func writeTable(report *model.Report, opts Options) error {
 		fmt.Fprintf(out, "pkgV %s — scan of %s\n", report.Version, strings.Join(report.Roots, ", "))
 		fmt.Fprintln(out)
 	}
+	if len(report.Findings) == 0 {
+		if !opts.Quiet {
+			fmt.Fprintln(out, paint(opts.Color, "\x1b[32m", "No findings."))
+		}
+	} else {
+		writer := tabwriter.NewWriter(out, 0, 4, 2, ' ', 0)
