@@ -2,3 +2,9 @@
 // focus on new regressions.
 package baseline
 
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
