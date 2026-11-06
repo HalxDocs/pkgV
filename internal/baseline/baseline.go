@@ -65,3 +65,9 @@ func Load(path string) (*Baseline, error) {
 	var baseline Baseline
 	if err := json.Unmarshal(data, &baseline); err != nil {
 		return nil, fmt.Errorf("parse baseline: %w", err)
+	}
+	if baseline.Version != Version {
+		return nil, fmt.Errorf("unsupported baseline version %q", baseline.Version)
+	}
+	baseline.index = make(map[string]struct{}, len(baseline.Fingerprints))
+	for _, fingerprint := range baseline.Fingerprints {
