@@ -98,3 +98,9 @@ func (b *Baseline) Filter(report *model.Report) int {
 			continue
 		}
 		kept = append(kept, finding)
+	}
+	report.Findings = kept
+	return removed
+}
+
+// Save writes a baseline atomically with owner-only permissions.
