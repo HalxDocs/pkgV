@@ -110,3 +110,9 @@ func Save(path string, baseline *Baseline) error {
 	}
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return err
+	}
+	data, err := json.MarshalIndent(baseline, "", "  ")
+	if err != nil {
+		return err
+	}
+	data = append(data, '\n')
