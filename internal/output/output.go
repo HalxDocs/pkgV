@@ -112,3 +112,9 @@ func writeSummary(out io.Writer, report *model.Report, color bool) {
 	for _, severity := range []model.Severity{model.SeverityCritical, model.SeverityHigh, model.SeverityMedium, model.SeverityLow, model.SeverityInfo} {
 		if counts[severity] == 0 {
 			continue
+		}
+		label := fmt.Sprintf("%d %s", counts[severity], severity)
+		parts = append(parts, paint(color, severityColor(severity), label))
+	}
+	summary := "No findings"
+	if len(parts) > 0 {
