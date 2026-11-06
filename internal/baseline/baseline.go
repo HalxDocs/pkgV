@@ -18,3 +18,11 @@ import (
 const Version = "1"
 
 // Baseline is a set of accepted finding fingerprints.
+type Baseline struct {
+	Version      string    `json:"version"`
+	GeneratedAt  time.Time `json:"generated_at"`
+	Fingerprints []string  `json:"fingerprints"`
+	index        map[string]struct{}
+}
+
+// New creates a baseline from a report.
