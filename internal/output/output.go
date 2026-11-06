@@ -84,3 +84,9 @@ func writeTable(report *model.Report, opts Options) error {
 		}
 	} else {
 		writer := tabwriter.NewWriter(out, 0, 4, 2, ' ', 0)
+		fmt.Fprintln(writer, "SEVERITY\tRULE\tLOCATION\tMESSAGE")
+		for _, finding := range report.Findings {
+			severity := strings.ToUpper(finding.Severity.String())
+			severity = paint(opts.Color, severityColor(finding.Severity), severity)
+			message := finding.Message
+			if finding.Snippet != "" {
