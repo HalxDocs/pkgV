@@ -104,3 +104,9 @@ func (b *Baseline) Filter(report *model.Report) int {
 }
 
 // Save writes a baseline atomically with owner-only permissions.
+func Save(path string, baseline *Baseline) error {
+	if baseline == nil {
+		return errors.New("nil baseline")
+	}
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
