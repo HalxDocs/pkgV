@@ -10,3 +10,9 @@ import (
 	"sort"
 	"strings"
 	"text/tabwriter"
+	"time"
+
+	"github.com/HalxDocs/pkgV/internal/model"
+)
+
+// Options controls report rendering.
