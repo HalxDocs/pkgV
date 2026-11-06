@@ -26,3 +26,9 @@ type Baseline struct {
 }
 
 // New creates a baseline from a report.
+func New(report *model.Report) *Baseline {
+	set := make(map[string]struct{}, len(report.Findings))
+	for _, finding := range report.Findings {
+		if finding.Fingerprint != "" {
+			set[finding.Fingerprint] = struct{}{}
+		}
