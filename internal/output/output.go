@@ -50,3 +50,9 @@ func Write(report *model.Report, opts Options) error {
 	}
 }
 
+func severityColor(severity model.Severity) string {
+	switch severity {
+	case model.SeverityCritical:
+		return "\x1b[1;35m"
+	case model.SeverityHigh:
+		return "\x1b[1;31m"
