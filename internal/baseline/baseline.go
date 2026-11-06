@@ -38,3 +38,12 @@ func New(report *model.Report) *Baseline {
 		fingerprints = append(fingerprints, fingerprint)
 	}
 	sort.Strings(fingerprints)
+	return &Baseline{
+		Version:      Version,
+		GeneratedAt:  time.Now().UTC(),
+		Fingerprints: fingerprints,
+		index:        set,
+	}
+}
+
+// Load reads a baseline file.
