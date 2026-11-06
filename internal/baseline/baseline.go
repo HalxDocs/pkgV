@@ -77,3 +77,12 @@ func Load(path string) (*Baseline, error) {
 }
 
 // Contains reports whether a fingerprint is accepted.
+func (b *Baseline) Contains(fingerprint string) bool {
+	if b == nil {
+		return false
+	}
+	_, ok := b.index[fingerprint]
+	return ok
+}
+
+// Filter removes accepted findings from a report in place.
