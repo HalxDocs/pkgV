@@ -65,3 +65,10 @@ func severityColor(severity model.Severity) string {
 	}
 }
 
+func paint(enabled bool, color, text string) string {
+	if !enabled {
+		return text
+	}
+	return color + text + "\x1b[0m"
+}
+
