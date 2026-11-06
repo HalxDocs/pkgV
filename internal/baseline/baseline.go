@@ -59,3 +59,9 @@ func Load(path string) (*Baseline, error) {
 		return nil, errors.New("baseline file is unreasonably large")
 	}
 	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	var baseline Baseline
+	if err := json.Unmarshal(data, &baseline); err != nil {
+		return nil, fmt.Errorf("parse baseline: %w", err)
