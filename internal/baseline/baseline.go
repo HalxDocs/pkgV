@@ -122,3 +122,9 @@ func Save(path string, baseline *Baseline) error {
 	}
 	tempName := temp.Name()
 	defer os.Remove(tempName)
+	if err := temp.Chmod(0o600); err != nil {
+		temp.Close()
+		return err
+	}
+	if _, err := temp.Write(data); err != nil {
+		temp.Close()
