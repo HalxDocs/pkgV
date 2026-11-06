@@ -53,3 +53,9 @@ func Load(path string) (*Baseline, error) {
 		return nil, err
 	}
 	if info.IsDir() {
+		return nil, fmt.Errorf("%s is a directory", path)
+	}
+	if info.Size() > 32<<20 {
+		return nil, errors.New("baseline file is unreasonably large")
+	}
+	data, err := os.ReadFile(path)
