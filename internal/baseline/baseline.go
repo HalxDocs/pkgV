@@ -47,3 +47,9 @@ func New(report *model.Report) *Baseline {
 }
 
 // Load reads a baseline file.
+func Load(path string) (*Baseline, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return nil, err
+	}
+	if info.IsDir() {
