@@ -128,3 +128,10 @@ func Save(path string, baseline *Baseline) error {
 	}
 	if _, err := temp.Write(data); err != nil {
 		temp.Close()
+		return err
+	}
+	if err := temp.Close(); err != nil {
+		return err
+	}
+	return os.Rename(tempName, path)
+}
