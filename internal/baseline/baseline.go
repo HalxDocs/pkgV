@@ -71,3 +71,9 @@ func Load(path string) (*Baseline, error) {
 	}
 	baseline.index = make(map[string]struct{}, len(baseline.Fingerprints))
 	for _, fingerprint := range baseline.Fingerprints {
+		baseline.index[fingerprint] = struct{}{}
+	}
+	return &baseline, nil
+}
+
+// Contains reports whether a fingerprint is accepted.
