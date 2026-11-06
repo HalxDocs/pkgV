@@ -40,3 +40,9 @@ func Write(report *model.Report, opts Options) error {
 	case "jsonl":
 		return writeJSONL(report, opts)
 	case "sarif":
+		return writeSARIF(report, opts)
+	case "markdown", "md":
+		return writeMarkdown(report, opts)
+	case "csv":
+		return writeCSV(report, opts)
+	default:
