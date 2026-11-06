@@ -92,3 +92,9 @@ func (b *Baseline) Filter(report *model.Report) int {
 	}
 	kept := report.Findings[:0]
 	removed := 0
+	for _, finding := range report.Findings {
+		if b.Contains(finding.Fingerprint) {
+			removed++
+			continue
+		}
+		kept = append(kept, finding)
