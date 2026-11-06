@@ -102,3 +102,7 @@ func writeTable(report *model.Report, opts Options) error {
 		return nil
 	}
 	fmt.Fprintln(out)
+	writeSummary(out, report, opts.Color)
+	return nil
+}
+
