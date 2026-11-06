@@ -46,3 +46,7 @@ func Write(report *model.Report, opts Options) error {
 	case "csv":
 		return writeCSV(report, opts)
 	default:
+		return fmt.Errorf("unsupported output format %q", opts.Format)
+	}
+}
+
