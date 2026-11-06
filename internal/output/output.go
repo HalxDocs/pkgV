@@ -56,3 +56,12 @@ func severityColor(severity model.Severity) string {
 		return "\x1b[1;35m"
 	case model.SeverityHigh:
 		return "\x1b[1;31m"
+	case model.SeverityMedium:
+		return "\x1b[1;33m"
+	case model.SeverityLow:
+		return "\x1b[36m"
+	default:
+		return "\x1b[2m"
+	}
+}
+
