@@ -90,3 +90,9 @@ func writeTable(report *model.Report, opts Options) error {
 			severity = paint(opts.Color, severityColor(finding.Severity), severity)
 			message := finding.Message
 			if finding.Snippet != "" {
+				message += "  |  " + finding.Snippet
+			}
+			fmt.Fprintf(writer, "%s\t%s\t%s\t%s\n", severity, finding.RuleID, finding.Location(), truncate(message, 180))
+		}
+		if err := writer.Flush(); err != nil {
+			return err
