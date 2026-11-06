@@ -34,3 +34,9 @@ func Write(report *model.Report, opts Options) error {
 	}
 	switch strings.ToLower(opts.Format) {
 	case "", "table":
+		return writeTable(report, opts)
+	case "json":
+		return writeJSON(report, opts)
+	case "jsonl":
+		return writeJSONL(report, opts)
+	case "sarif":
