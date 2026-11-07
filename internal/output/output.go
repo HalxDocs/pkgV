@@ -152,3 +152,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 	fmt.Fprintf(out, "- **Version:** %s\n", report.Version)
 	fmt.Fprintf(out, "- **Roots:** %s\n", strings.Join(report.Roots, ", "))
 	fmt.Fprintf(out, "- **Scanners:** %s\n", strings.Join(report.Scanners, ", "))
+	fmt.Fprintf(out, "- **Files:** %d scanned, %d skipped\n", report.Stats.FilesScanned, report.Stats.FilesSkipped)
+	fmt.Fprintf(out, "- **Findings:** %d\n\n", len(report.Findings))
+	if len(report.Findings) == 0 {
+		fmt.Fprintln(out, "No findings.")
+		return nil
+	}
