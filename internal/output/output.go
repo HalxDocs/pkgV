@@ -261,3 +261,9 @@ func SortedRuleIDs(report *model.Report) []string {
 		seen[finding.RuleID] = struct{}{}
 	}
 	ids := make([]string, 0, len(seen))
+	for id := range seen {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	return ids
+}
