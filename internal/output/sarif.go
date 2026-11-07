@@ -64,3 +64,7 @@ type sarifResult struct {
 	Properties          map[string]any    `json:"properties,omitempty"`
 }
 
+type sarifLocation struct {
+	PhysicalLocation sarifPhysicalLocation `json:"physicalLocation"`
+}
+
