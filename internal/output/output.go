@@ -158,3 +158,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 		fmt.Fprintln(out, "No findings.")
 		return nil
 	}
+	for _, severity := range []model.Severity{model.SeverityCritical, model.SeverityHigh, model.SeverityMedium, model.SeverityLow, model.SeverityInfo} {
+		var group []model.Finding
+		for _, finding := range report.Findings {
+			if finding.Severity == severity {
+				group = append(group, finding)
+			}
