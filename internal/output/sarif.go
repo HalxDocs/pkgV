@@ -15,3 +15,9 @@ type sarifLog struct {
 	Runs    []sarifRun `json:"runs"`
 }
 
+type sarifRun struct {
+	Tool        sarifTool         `json:"tool"`
+	Invocations []sarifInvocation `json:"invocations,omitempty"`
+	Results     []sarifResult     `json:"results"`
+}
+
