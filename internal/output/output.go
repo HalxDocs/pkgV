@@ -212,3 +212,9 @@ func writeCSV(report *model.Report, opts Options) error {
 	return writer.Error()
 }
 
+func humanBytes(value int64) string {
+	const unit = 1024
+	if value < unit {
+		return fmt.Sprintf("%d B", value)
+	}
+	div, exp := int64(unit), 0
