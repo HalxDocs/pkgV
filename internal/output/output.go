@@ -170,3 +170,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 		}
 		fmt.Fprintf(out, "## %s (%d)\n\n", strings.Title(severity.String()), len(group))
 		for _, finding := range group {
+			fmt.Fprintf(out, "### `%s` — %s\n\n", finding.RuleID, finding.Title)
+			fmt.Fprintf(out, "- **Location:** `%s`\n", finding.Location())
+			fmt.Fprintf(out, "- **Scanner:** %s\n", finding.Scanner)
+			fmt.Fprintf(out, "- **Message:** %s\n", finding.Message)
+			if finding.Snippet != "" {
+				fmt.Fprintf(out, "- **Snippet:** `%s`\n", strings.ReplaceAll(finding.Snippet, "`", "'"))
