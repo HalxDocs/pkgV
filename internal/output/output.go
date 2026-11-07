@@ -218,3 +218,10 @@ func humanBytes(value int64) string {
 		return fmt.Sprintf("%d B", value)
 	}
 	div, exp := int64(unit), 0
+	for n := value / unit; n >= unit; n /= unit {
+		div *= unit
+		exp++
+	}
+	return fmt.Sprintf("%.1f %cB", float64(value)/float64(div), "KMGTPE"[exp])
+}
+
