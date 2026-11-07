@@ -195,3 +195,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 	return nil
 }
 
+func writeCSV(report *model.Report, opts Options) error {
+	writer := csv.NewWriter(opts.Writer)
+	defer writer.Flush()
+	if err := writer.Write([]string{"severity", "rule_id", "title", "scanner", "category", "file", "line", "column", "message", "fingerprint"}); err != nil {
+		return err
+	}
