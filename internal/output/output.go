@@ -255,3 +255,9 @@ func IsTerminal(w io.Writer) bool {
 }
 
 // SortedRuleIDs returns unique rule IDs from a report.
+func SortedRuleIDs(report *model.Report) []string {
+	seen := make(map[string]struct{})
+	for _, finding := range report.Findings {
+		seen[finding.RuleID] = struct{}{}
+	}
+	ids := make([]string, 0, len(seen))
