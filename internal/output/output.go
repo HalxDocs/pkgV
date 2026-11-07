@@ -124,3 +124,7 @@ func writeSummary(out io.Writer, report *model.Report, color bool) {
 	fmt.Fprintf(out, "Files: %d scanned, %d skipped; %s in %s\n",
 		report.Stats.FilesScanned, report.Stats.FilesSkipped, humanBytes(report.Stats.BytesScanned), humanDuration(time.Duration(report.DurationMS)*time.Millisecond))
 	if len(report.Errors) > 0 {
+		fmt.Fprintf(out, "Errors: %d (rerun with --verbose for details)\n", len(report.Errors))
+	}
+}
+
