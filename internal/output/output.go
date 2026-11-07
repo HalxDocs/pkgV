@@ -248,3 +248,10 @@ func IsTerminal(w io.Writer) bool {
 		return false
 	}
 	info, err := file.Stat()
+	if err != nil {
+		return false
+	}
+	return info.Mode()&os.ModeCharDevice != 0
+}
+
+// SortedRuleIDs returns unique rule IDs from a report.
