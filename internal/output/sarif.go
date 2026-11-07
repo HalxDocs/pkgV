@@ -21,3 +21,7 @@ type sarifRun struct {
 	Results     []sarifResult     `json:"results"`
 }
 
+type sarifTool struct {
+	Driver sarifDriver `json:"driver"`
+}
+
