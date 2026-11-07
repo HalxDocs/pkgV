@@ -146,3 +146,9 @@ func writeJSONL(report *model.Report, opts Options) error {
 	return nil
 }
 
+func writeMarkdown(report *model.Report, opts Options) error {
+	out := opts.Writer
+	fmt.Fprintf(out, "# pkgV scan report\n\n")
+	fmt.Fprintf(out, "- **Version:** %s\n", report.Version)
+	fmt.Fprintf(out, "- **Roots:** %s\n", strings.Join(report.Roots, ", "))
+	fmt.Fprintf(out, "- **Scanners:** %s\n", strings.Join(report.Scanners, ", "))
