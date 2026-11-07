@@ -32,3 +32,9 @@ type sarifDriver struct {
 	Rules          []sarifRule `json:"rules,omitempty"`
 }
 
+type sarifRule struct {
+	ID                   string         `json:"id"`
+	Name                 string         `json:"name,omitempty"`
+	ShortDescription     sarifText      `json:"shortDescription"`
+	FullDescription      sarifText      `json:"fullDescription,omitempty"`
+	HelpURI              string         `json:"helpUri,omitempty"`
