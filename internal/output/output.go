@@ -242,3 +242,9 @@ func truncate(value string, max int) string {
 }
 
 // IsTerminal reports whether w is a character device.
+func IsTerminal(w io.Writer) bool {
+	file, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	info, err := file.Stat()
