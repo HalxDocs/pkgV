@@ -118,3 +118,9 @@ func writeSummary(out io.Writer, report *model.Report, color bool) {
 	}
 	summary := "No findings"
 	if len(parts) > 0 {
+		summary = strings.Join(parts, ", ")
+	}
+	fmt.Fprintf(out, "Findings: %s\n", summary)
+	fmt.Fprintf(out, "Files: %d scanned, %d skipped; %s in %s\n",
+		report.Stats.FilesScanned, report.Stats.FilesSkipped, humanBytes(report.Stats.BytesScanned), humanDuration(time.Duration(report.DurationMS)*time.Millisecond))
+	if len(report.Errors) > 0 {
