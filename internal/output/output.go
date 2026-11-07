@@ -182,3 +182,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 			}
 			if len(finding.References) > 0 {
 				fmt.Fprintf(out, "- **References:** %s\n", strings.Join(finding.References, ", "))
+			}
+			fmt.Fprintln(out)
+		}
+	}
+	if len(report.Errors) > 0 {
+		fmt.Fprintf(out, "## Scan errors (%d)\n\n", len(report.Errors))
