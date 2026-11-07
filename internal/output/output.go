@@ -164,3 +164,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 			if finding.Severity == severity {
 				group = append(group, finding)
 			}
+		}
+		if len(group) == 0 {
+			continue
+		}
+		fmt.Fprintf(out, "## %s (%d)\n\n", strings.Title(severity.String()), len(group))
+		for _, finding := range group {
