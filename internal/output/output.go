@@ -141,3 +141,8 @@ func writeJSONL(report *model.Report, opts Options) error {
 	for _, finding := range report.Findings {
 		if err := encoder.Encode(finding); err != nil {
 			return err
+		}
+	}
+	return nil
+}
+
