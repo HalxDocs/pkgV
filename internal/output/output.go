@@ -128,3 +128,10 @@ func writeSummary(out io.Writer, report *model.Report, color bool) {
 	}
 }
 
+func writeJSON(report *model.Report, opts Options) error {
+	encoder := json.NewEncoder(opts.Writer)
+	encoder.SetIndent("", "  ")
+	encoder.SetEscapeHTML(false)
+	return encoder.Encode(report)
+}
+
