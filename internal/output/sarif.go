@@ -46,3 +46,7 @@ type sarifText struct {
 	Text string `json:"text"`
 }
 
+type sarifConfig struct {
+	Level string `json:"level"`
+}
+
