@@ -42,3 +42,7 @@ type sarifRule struct {
 	Properties           map[string]any `json:"properties,omitempty"`
 }
 
+type sarifText struct {
+	Text string `json:"text"`
+}
+
