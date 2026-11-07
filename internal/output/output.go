@@ -176,3 +176,9 @@ func writeMarkdown(report *model.Report, opts Options) error {
 			fmt.Fprintf(out, "- **Message:** %s\n", finding.Message)
 			if finding.Snippet != "" {
 				fmt.Fprintf(out, "- **Snippet:** `%s`\n", strings.ReplaceAll(finding.Snippet, "`", "'"))
+			}
+			if finding.Remediation != "" {
+				fmt.Fprintf(out, "- **Remediation:** %s\n", finding.Remediation)
+			}
+			if len(finding.References) > 0 {
+				fmt.Fprintf(out, "- **References:** %s\n", strings.Join(finding.References, ", "))
