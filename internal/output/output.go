@@ -188,3 +188,10 @@ func writeMarkdown(report *model.Report, opts Options) error {
 	}
 	if len(report.Errors) > 0 {
 		fmt.Fprintf(out, "## Scan errors (%d)\n\n", len(report.Errors))
+		for _, scanErr := range report.Errors {
+			fmt.Fprintf(out, "- `%s` %s: %s\n", scanErr.Scanner, scanErr.Path, scanErr.Message)
+		}
+	}
+	return nil
+}
+
