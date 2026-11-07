@@ -207,3 +207,8 @@ func writeCSV(report *model.Report, opts Options) error {
 			finding.File, fmt.Sprint(finding.Line), fmt.Sprint(finding.Column), finding.Message, finding.Fingerprint,
 		}); err != nil {
 			return err
+		}
+	}
+	return writer.Error()
+}
+
