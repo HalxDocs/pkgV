@@ -238,3 +238,7 @@ func truncate(value string, max int) string {
 	if len(value) <= max {
 		return value
 	}
+	return value[:max] + "..."
+}
+
+// IsTerminal reports whether w is a character device.
