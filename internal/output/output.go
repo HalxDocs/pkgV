@@ -201,3 +201,9 @@ func writeCSV(report *model.Report, opts Options) error {
 	if err := writer.Write([]string{"severity", "rule_id", "title", "scanner", "category", "file", "line", "column", "message", "fingerprint"}); err != nil {
 		return err
 	}
+	for _, finding := range report.Findings {
+		if err := writer.Write([]string{
+			finding.Severity.String(), finding.RuleID, finding.Title, finding.Scanner, finding.Category,
+			finding.File, fmt.Sprint(finding.Line), fmt.Sprint(finding.Column), finding.Message, finding.Fingerprint,
+		}); err != nil {
+			return err
