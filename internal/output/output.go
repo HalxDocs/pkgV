@@ -232,3 +232,9 @@ func humanDuration(d time.Duration) string {
 	return fmt.Sprintf("%.2fs", d.Seconds())
 }
 
+func truncate(value string, max int) string {
+	value = strings.ReplaceAll(value, "\n", " ")
+	value = strings.TrimSpace(value)
+	if len(value) <= max {
+		return value
+	}
