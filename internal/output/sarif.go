@@ -50,3 +50,7 @@ type sarifConfig struct {
 	Level string `json:"level"`
 }
 
+type sarifInvocation struct {
+	ExecutionSuccessful bool `json:"executionSuccessful"`
+}
+
