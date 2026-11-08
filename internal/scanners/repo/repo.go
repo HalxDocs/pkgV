@@ -120,3 +120,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 			Exclude:          opts.Exclude,
 			IgnorePaths:      opts.IgnorePaths,
 		}, func(file walker.File) error {
+			display := displayPath(file.Path)
+			select {
+			case work <- workItem{path: file.Path, display: display, rel: file.Rel, size: file.Size}:
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
