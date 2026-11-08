@@ -96,3 +96,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 			for item := range work {
 				if ctx.Err() != nil {
 					return
+				}
+				data, err := readLimited(item.path, opts.MaxFileSize)
+				if err != nil {
+					outcomes <- outcome{path: item.path, err: err}
+					continue
+				}
