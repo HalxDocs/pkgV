@@ -28,3 +28,9 @@ func (Scanner) Name() string { return "repo" }
 func (Scanner) Description() string { return "source trees, secrets, scripts, and suspicious code" }
 
 // Scan implements scanner.Scanner.
+func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result, error) {
+	result := scanner.Result{}
+	eng := engine.New(opts.RuleSet, engine.Options{
+		Scanner:            s.Name(),
+		MaxFindingsPerFile: opts.MaxFindingsPerFile,
+		RedactSecrets:      opts.RedactSecrets,
