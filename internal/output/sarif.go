@@ -118,3 +118,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 			location.PhysicalLocation.Region = &sarifRegion{
 				StartLine:   finding.Line,
 				StartColumn: finding.Column,
+			}
+		}
+		result := sarifResult{
+			RuleID:    finding.RuleID,
+			RuleIndex: ruleIndex[finding.RuleID],
+			Level:     sarifLevel(finding.Severity),
