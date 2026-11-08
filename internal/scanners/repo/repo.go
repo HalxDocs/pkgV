@@ -102,3 +102,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 					outcomes <- outcome{path: item.path, err: err}
 					continue
 				}
+				findings := eng.ScanFile(item.display, data)
+				outcomes <- outcome{findings: findings, bytes: int64(len(data)), path: item.path}
+			}
+		}()
+	}
+
