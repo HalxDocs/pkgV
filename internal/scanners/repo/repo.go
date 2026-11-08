@@ -40,3 +40,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		return result, errors.New("no rules loaded")
 	}
 	jobs := opts.Jobs
+	if jobs <= 0 {
+		jobs = runtime.NumCPU()
+	}
+	if jobs > 32 {
+		jobs = 32
+	}
