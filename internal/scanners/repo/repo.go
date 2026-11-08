@@ -72,3 +72,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	return result, nil
 }
 
+func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner.Options, jobs int, result *scanner.Result) error {
+	type workItem struct {
+		path    string
+		display string
+		rel     string
+		size    int64
