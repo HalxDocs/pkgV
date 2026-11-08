@@ -148,3 +148,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 			}},
 			Invocations: []sarifInvocation{{ExecutionSuccessful: true}},
 			Results:     results,
+		}},
+	}
+	encoder := json.NewEncoder(opts.Writer)
+	encoder.SetIndent("", "  ")
+	encoder.SetEscapeHTML(false)
+	if err := encoder.Encode(log); err != nil {
