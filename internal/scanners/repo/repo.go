@@ -108,3 +108,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		}()
 	}
 
+	walkStats := make(chan walker.Stats, 1)
+	walkErr := make(chan error, 1)
+	go func() {
+		defer close(work)
+		stats, err := walker.Walk(ctx, walker.Options{
+			Root:             root,
