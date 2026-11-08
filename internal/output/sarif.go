@@ -82,3 +82,9 @@ type sarifRegion struct {
 	StartColumn int `json:"startColumn,omitempty"`
 }
 
+func writeSARIF(report *model.Report, opts Options) error {
+	rules := make([]sarifRule, 0)
+	ruleIndex := make(map[string]int)
+	resources := make(map[string]model.Finding)
+	for _, finding := range report.Findings {
+		if _, ok := ruleIndex[finding.RuleID]; ok {
