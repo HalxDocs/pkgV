@@ -94,3 +94,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 		resources[finding.RuleID] = finding
 		rule := sarifRule{
 			ID:                   finding.RuleID,
+			Name:                 finding.RuleID,
+			ShortDescription:     sarifText{Text: finding.Title},
+			FullDescription:      sarifText{Text: finding.Title},
+			DefaultConfiguration: sarifConfig{Level: sarifLevel(finding.Severity)},
+			Properties: map[string]any{
+				"tags":     finding.Tags,
