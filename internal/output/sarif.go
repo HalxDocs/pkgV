@@ -136,3 +136,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 		}
 		results = append(results, result)
 	}
+	log := sarifLog{
+		Schema:  "https://json.schemastore.org/sarif-2.1.0.json",
+		Version: "2.1.0",
+		Runs: []sarifRun{{
+			Tool: sarifTool{Driver: sarifDriver{
+				Name:           "pkgV",
