@@ -130,3 +130,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 				"pkgv/v1": finding.Fingerprint,
 			},
 			Properties: map[string]any{
+				"scanner":    finding.Scanner,
+				"confidence": finding.Confidence,
+			},
+		}
+		results = append(results, result)
+	}
