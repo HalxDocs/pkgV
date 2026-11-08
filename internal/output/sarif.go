@@ -142,3 +142,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 		Runs: []sarifRun{{
 			Tool: sarifTool{Driver: sarifDriver{
 				Name:           "pkgV",
+				Version:        report.Version,
+				InformationURI: "https://github.com/HalxDocs/pkgV",
+				Rules:          rules,
+			}},
+			Invocations: []sarifInvocation{{ExecutionSuccessful: true}},
+			Results:     results,
