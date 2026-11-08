@@ -126,3 +126,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 				return nil
 			case <-ctx.Done():
 				return ctx.Err()
+			}
+		})
+		walkStats <- stats
+		walkErr <- err
+	}()
+
