@@ -46,3 +46,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	if jobs > 32 {
 		jobs = 32
 	}
+
+	for _, root := range opts.Roots {
+		if err := ctx.Err(); err != nil {
+			return result, err
+		}
+		info, err := os.Stat(root)
