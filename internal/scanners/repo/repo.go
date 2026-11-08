@@ -90,3 +90,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 	outcomes := make(chan outcome, jobs*2)
 	var workers sync.WaitGroup
 	for i := 0; i < jobs; i++ {
+		workers.Add(1)
+		go func() {
+			defer workers.Done()
+			for item := range work {
+				if ctx.Err() != nil {
+					return
