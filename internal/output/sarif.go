@@ -112,3 +112,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 	results := make([]sarifResult, 0, len(report.Findings))
 	for _, finding := range report.Findings {
 		location := sarifLocation{PhysicalLocation: sarifPhysicalLocation{
+			ArtifactLocation: sarifArtifactLocation{URI: filepath.ToSlash(finding.File)},
+		}}
+		if finding.Line > 0 {
+			location.PhysicalLocation.Region = &sarifRegion{
+				StartLine:   finding.Line,
+				StartColumn: finding.Column,
