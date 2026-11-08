@@ -78,3 +78,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		display string
 		rel     string
 		size    int64
+	}
+	type outcome struct {
+		findings []model.Finding
+		bytes    int64
+		err      error
+		path     string
