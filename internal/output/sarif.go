@@ -77,3 +77,8 @@ type sarifArtifactLocation struct {
 	URI string `json:"uri"`
 }
 
+type sarifRegion struct {
+	StartLine   int `json:"startLine"`
+	StartColumn int `json:"startColumn,omitempty"`
+}
+
