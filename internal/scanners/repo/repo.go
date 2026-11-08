@@ -34,3 +34,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		Scanner:            s.Name(),
 		MaxFindingsPerFile: opts.MaxFindingsPerFile,
 		RedactSecrets:      opts.RedactSecrets,
+		IgnoredRules:       opts.IgnoreRules,
+	})
+	if eng.RuleCount() == 0 {
+		return result, errors.New("no rules loaded")
+	}
+	jobs := opts.Jobs
