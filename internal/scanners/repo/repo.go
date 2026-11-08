@@ -10,3 +10,21 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
+
+	"github.com/HalxDocs/pkgV/internal/engine"
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/walker"
+)
+
+// Scanner walks repositories and evaluates content rules.
+type Scanner struct{}
+
+// Name implements scanner.Scanner.
+func (Scanner) Name() string { return "repo" }
+
+// Description implements scanner.Scanner.
+func (Scanner) Description() string { return "source trees, secrets, scripts, and suspicious code" }
+
+// Scan implements scanner.Scanner.
