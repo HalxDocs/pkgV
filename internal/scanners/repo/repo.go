@@ -84,3 +84,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		bytes    int64
 		err      error
 		path     string
+	}
+
+	work := make(chan workItem, jobs*2)
+	outcomes := make(chan outcome, jobs*2)
+	var workers sync.WaitGroup
+	for i := 0; i < jobs; i++ {
