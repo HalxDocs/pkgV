@@ -114,3 +114,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		defer close(work)
 		stats, err := walker.Walk(ctx, walker.Options{
 			Root:             root,
+			IncludeHidden:    opts.IncludeHidden,
+			RespectGitignore: opts.RespectGitignore,
+			MaxFileSize:      opts.MaxFileSize,
+			Exclude:          opts.Exclude,
+			IgnorePaths:      opts.IgnorePaths,
+		}, func(file walker.File) error {
