@@ -64,3 +64,11 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 				result.AddError(s.Name(), root, err)
 			}
 			continue
+		}
+		if info.Mode().IsRegular() {
+			scanFile(ctx, root, info.Size(), eng, opts, &result)
+		}
+	}
+	return result, nil
+}
+
