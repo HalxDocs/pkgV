@@ -132,3 +132,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		walkErr <- err
 	}()
 
+	collected := make(chan []outcome, 1)
+	go func() {
+		var all []outcome
+		for item := range outcomes {
+			all = append(all, item)
+		}
