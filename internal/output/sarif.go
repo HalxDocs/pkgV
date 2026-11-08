@@ -159,3 +159,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 	return nil
 }
 
+func sarifLevel(severity model.Severity) string {
+	switch severity {
+	case model.SeverityCritical, model.SeverityHigh:
+		return "error"
+	case model.SeverityMedium:
+		return "warning"
