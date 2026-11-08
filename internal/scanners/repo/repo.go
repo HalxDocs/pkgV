@@ -58,3 +58,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		}
 		if info.IsDir() {
 			if err := walkRoot(ctx, root, eng, opts, jobs, &result); err != nil {
+				if errors.Is(err, context.Canceled) {
+					return result, err
+				}
+				result.AddError(s.Name(), root, err)
+			}
+			continue
