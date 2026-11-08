@@ -106,3 +106,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 		}
 		if len(finding.References) > 0 && strings.HasPrefix(finding.References[0], "http") {
 			rule.HelpURI = finding.References[0]
+		}
+		rules = append(rules, rule)
+	}
+	results := make([]sarifResult, 0, len(report.Findings))
+	for _, finding := range report.Findings {
+		location := sarifLocation{PhysicalLocation: sarifPhysicalLocation{
