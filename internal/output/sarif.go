@@ -124,3 +124,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 			RuleID:    finding.RuleID,
 			RuleIndex: ruleIndex[finding.RuleID],
 			Level:     sarifLevel(finding.Severity),
+			Message:   sarifText{Text: finding.Message},
+			Locations: []sarifLocation{location},
+			PartialFingerprints: map[string]string{
+				"pkgv/v1": finding.Fingerprint,
+			},
+			Properties: map[string]any{
