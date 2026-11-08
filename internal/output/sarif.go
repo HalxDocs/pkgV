@@ -73,3 +73,7 @@ type sarifPhysicalLocation struct {
 	Region           *sarifRegion          `json:"region,omitempty"`
 }
 
+type sarifArtifactLocation struct {
+	URI string `json:"uri"`
+}
+
