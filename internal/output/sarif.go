@@ -100,3 +100,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 			DefaultConfiguration: sarifConfig{Level: sarifLevel(finding.Severity)},
 			Properties: map[string]any{
 				"tags":     finding.Tags,
+				"category": finding.Category,
+				"scanner":  finding.Scanner,
+			},
+		}
+		if len(finding.References) > 0 && strings.HasPrefix(finding.References[0], "http") {
+			rule.HelpURI = finding.References[0]
