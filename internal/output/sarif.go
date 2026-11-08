@@ -165,3 +165,7 @@ func sarifLevel(severity model.Severity) string {
 		return "error"
 	case model.SeverityMedium:
 		return "warning"
+	default:
+		return "note"
+	}
+}
