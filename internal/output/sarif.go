@@ -88,3 +88,9 @@ func writeSARIF(report *model.Report, opts Options) error {
 	resources := make(map[string]model.Finding)
 	for _, finding := range report.Findings {
 		if _, ok := ruleIndex[finding.RuleID]; ok {
+			continue
+		}
+		ruleIndex[finding.RuleID] = len(rules)
+		resources[finding.RuleID] = finding
+		rule := sarifRule{
+			ID:                   finding.RuleID,
