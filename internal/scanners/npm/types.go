@@ -116,3 +116,10 @@ func truncate(value string, max int) string {
 	return value[:max] + "..."
 }
 
+func modTime(path string) time.Time {
+	info, err := os.Stat(path)
+	if err != nil {
+		return time.Time{}
+	}
+	return info.ModTime()
+}
