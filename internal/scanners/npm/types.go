@@ -15,3 +15,9 @@ import (
 
 const maxManifestSize = 4 << 20
 
+type manifest struct {
+	Path                 string
+	Dir                  string
+	Name                 string            `json:"name"`
+	Version              string            `json:"version"`
+	Private              bool              `json:"private"`
