@@ -144,3 +144,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 	workers.Wait()
 	close(outcomes)
 	all := <-collected
+	stats := <-walkStats
+	err := <-walkErr
+
+	for _, item := range all {
+		if item.err != nil {
+			result.AddError("repo", item.path, item.err)
