@@ -68,3 +68,9 @@ func (m *manifest) allDependencies() map[string]string {
 	return out
 }
 
+func (m *manifest) productionDependencies() map[string]string {
+	out := make(map[string]string, len(m.Dependencies)+len(m.OptionalDependencies))
+	for name, version := range m.Dependencies {
+		out[name] = version
+	}
+	for name, version := range m.OptionalDependencies {
