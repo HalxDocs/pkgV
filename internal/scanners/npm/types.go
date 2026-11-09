@@ -43,3 +43,9 @@ func readManifest(path string) (*manifest, error) {
 		return nil, err
 	}
 	if info.Size() > maxManifestSize {
+		return nil, fmt.Errorf("manifest exceeds %d bytes", maxManifestSize)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
