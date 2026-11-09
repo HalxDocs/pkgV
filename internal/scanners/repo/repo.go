@@ -138,3 +138,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		for item := range outcomes {
 			all = append(all, item)
 		}
+		collected <- all
+	}()
+
+	workers.Wait()
+	close(outcomes)
+	all := <-collected
