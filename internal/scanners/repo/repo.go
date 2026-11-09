@@ -170,3 +170,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 	return nil
 }
 
+func scanFile(ctx context.Context, path string, size int64, eng *engine.Engine, opts scanner.Options, result *scanner.Result) {
+	_ = ctx
+	data, err := readLimited(path, opts.MaxFileSize)
+	if err != nil {
+		result.AddError("repo", path, err)
+		return
