@@ -99,3 +99,12 @@ func lineOfKey(data []byte, key string) int {
 	if offset < 0 {
 		return 0
 	}
+	line := 1
+	for i := 0; i < offset; i++ {
+		if data[i] == '\n' {
+			line++
+		}
+	}
+	return line
+}
+
