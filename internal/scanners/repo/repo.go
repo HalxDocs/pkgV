@@ -150,3 +150,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 	for _, item := range all {
 		if item.err != nil {
 			result.AddError("repo", item.path, item.err)
+			continue
+		}
+		result.Findings = append(result.Findings, item.findings...)
+		result.Stats.BytesScanned += item.bytes
+	}
+	result.Stats.FilesScanned += stats.Visited
