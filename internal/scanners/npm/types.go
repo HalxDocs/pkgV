@@ -8,3 +8,10 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
+
+	"github.com/HalxDocs/pkgV/internal/model"
+)
+
+const maxManifestSize = 4 << 20
+
