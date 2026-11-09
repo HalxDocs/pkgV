@@ -21,3 +21,9 @@ type manifest struct {
 	Name                 string            `json:"name"`
 	Version              string            `json:"version"`
 	Private              bool              `json:"private"`
+	Scripts              map[string]string `json:"scripts"`
+	Dependencies         map[string]string `json:"dependencies"`
+	DevDependencies      map[string]string `json:"devDependencies"`
+	OptionalDependencies map[string]string `json:"optionalDependencies"`
+	PeerDependencies     map[string]string `json:"peerDependencies"`
+	BundledDependencies  []string          `json:"bundledDependencies"`
