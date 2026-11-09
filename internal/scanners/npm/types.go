@@ -33,3 +33,7 @@ type manifest struct {
 	PackageManager       string            `json:"packageManager"`
 }
 
+type publishConfig struct {
+	Registry string `json:"registry"`
+}
+
