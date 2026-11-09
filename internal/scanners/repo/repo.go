@@ -189,3 +189,9 @@ func readLimited(path string, max int64) ([]byte, error) {
 		return nil, err
 	}
 	defer file.Close()
+	if max <= 0 {
+		return io.ReadAll(file)
+	}
+	data, err := io.ReadAll(io.LimitReader(file, max+1))
+	if err != nil {
+		return nil, err
