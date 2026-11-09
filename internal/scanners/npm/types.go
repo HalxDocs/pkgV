@@ -27,3 +27,9 @@ type manifest struct {
 	OptionalDependencies map[string]string `json:"optionalDependencies"`
 	PeerDependencies     map[string]string `json:"peerDependencies"`
 	BundledDependencies  []string          `json:"bundledDependencies"`
+	Bin                  json.RawMessage   `json:"bin"`
+	PublishConfig        publishConfig     `json:"publishConfig"`
+	Workspaces           json.RawMessage   `json:"workspaces"`
+	PackageManager       string            `json:"packageManager"`
+}
+
