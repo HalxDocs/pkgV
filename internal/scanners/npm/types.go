@@ -64,3 +64,7 @@ func (m *manifest) allDependencies() map[string]string {
 		for name, version := range deps {
 			out[name] = version
 		}
+	}
+	return out
+}
+
