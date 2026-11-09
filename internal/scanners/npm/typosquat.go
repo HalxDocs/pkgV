@@ -25,3 +25,11 @@ var popularPackages = []string{
 	"hardhat", "truffle", "ganache", "openai", "langchain", "ai",
 }
 
+var popularSet = func() map[string]struct{} {
+	out := make(map[string]struct{}, len(popularPackages))
+	for _, name := range popularPackages {
+		out[name] = struct{}{}
+	}
+	return out
+}()
+
