@@ -58,3 +58,9 @@ func readManifest(path string) (*manifest, error) {
 	return &parsed, nil
 }
 
+func (m *manifest) allDependencies() map[string]string {
+	out := make(map[string]string)
+	for _, deps := range []map[string]string{m.Dependencies, m.DevDependencies, m.OptionalDependencies, m.PeerDependencies} {
+		for name, version := range deps {
+			out[name] = version
+		}
