@@ -16,3 +16,12 @@ var popularPackages = []string{
 	"compression", "cookie-parser", "cors", "cross-env", "crypto-js", "csv-parse",
 	"debug", "dotenv", "electron", "esbuild", "eslint", "event-stream", "express",
 	"fastify", "glob", "helmet", "jest", "jose", "jquery", "jsonwebtoken", "lodash",
+	"minimist", "mkdirp", "moment", "mongoose", "nanoid", "next", "node-fetch",
+	"nodemon", "npm", "nuxt", "passport", "playwright", "prettier", "prisma",
+	"puppeteer", "react", "react-dom", "redis", "rimraf", "rxjs", "semver",
+	"sharp", "socket.io", "tailwindcss", "ts-node", "typescript", "uuid", "vite",
+	"vitest", "vue", "webpack", "yaml", "yargs", "zod", "zustand",
+	"@solana/web3.js", "@supabase/supabase-js", "ethers", "web3", "wagmi", "viem",
+	"hardhat", "truffle", "ganache", "openai", "langchain", "ai",
+}
+
