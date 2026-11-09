@@ -176,3 +176,10 @@ func scanFile(ctx context.Context, path string, size int64, eng *engine.Engine, 
 	if err != nil {
 		result.AddError("repo", path, err)
 		return
+	}
+	_ = size
+	result.Findings = append(result.Findings, eng.ScanFile(displayPath(path), data)...)
+	result.Stats.FilesScanned++
+	result.Stats.BytesScanned += int64(len(data))
+}
+
