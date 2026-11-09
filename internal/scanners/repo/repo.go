@@ -202,3 +202,9 @@ func readLimited(path string, max int64) ([]byte, error) {
 	return data, nil
 }
 
+func displayPath(path string) string {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return filepath.ToSlash(path)
+	}
+	cwd, err := os.Getwd()
