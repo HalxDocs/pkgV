@@ -49,3 +49,12 @@ func readManifest(path string) (*manifest, error) {
 	if err != nil {
 		return nil, err
 	}
+	var parsed manifest
+	if err := json.Unmarshal(data, &parsed); err != nil {
+		return nil, fmt.Errorf("parse package.json: %w", err)
+	}
+	parsed.Path = path
+	parsed.Dir = filepath.Dir(path)
+	return &parsed, nil
+}
+
