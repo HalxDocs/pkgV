@@ -162,3 +162,11 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 	}
 	if stats.Errors > 0 {
 		result.Errors = append(result.Errors, model.ScanError{
+			Scanner: "repo",
+			Path:    root,
+			Message: fmt.Sprintf("%d paths could not be read", stats.Errors),
+		})
+	}
+	return nil
+}
+
