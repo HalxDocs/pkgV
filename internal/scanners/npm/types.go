@@ -74,3 +74,8 @@ func (m *manifest) productionDependencies() map[string]string {
 		out[name] = version
 	}
 	for name, version := range m.OptionalDependencies {
+		out[name] = version
+	}
+	return out
+}
+
