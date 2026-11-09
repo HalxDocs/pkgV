@@ -183,3 +183,9 @@ func scanFile(ctx context.Context, path string, size int64, eng *engine.Engine, 
 	result.Stats.BytesScanned += int64(len(data))
 }
 
+func readLimited(path string, max int64) ([]byte, error) {
+	file, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
