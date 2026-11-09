@@ -85,3 +85,11 @@ func newFinding(ruleID, title string, severity model.Severity, file string, line
 		Title:      title,
 		Severity:   severity,
 		Category:   "npm",
+		Confidence: "high",
+		Scanner:    "npm",
+		File:       filepath.ToSlash(file),
+		Line:       line,
+		Message:    message,
+	}
+}
+
