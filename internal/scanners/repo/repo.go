@@ -156,3 +156,9 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		result.Stats.BytesScanned += item.bytes
 	}
 	result.Stats.FilesScanned += stats.Visited
+	result.Stats.FilesSkipped += stats.Skipped
+	if err != nil {
+		return err
+	}
+	if stats.Errors > 0 {
+		result.Errors = append(result.Errors, model.ScanError{
