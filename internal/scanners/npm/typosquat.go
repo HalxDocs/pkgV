@@ -39,3 +39,9 @@ func analyzeTyposquatting(pkg *manifest, data []byte, result *scanner.Result) {
 		if match == "" {
 			continue
 		}
+		line := lineOfKey(data, name)
+		confidence := "medium"
+		if distance > 1 {
+			confidence = "low"
+		}
+		finding := newFinding(
