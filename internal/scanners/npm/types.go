@@ -37,3 +37,9 @@ type publishConfig struct {
 	Registry string `json:"registry"`
 }
 
+func readManifest(path string) (*manifest, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return nil, err
+	}
+	if info.Size() > maxManifestSize {
