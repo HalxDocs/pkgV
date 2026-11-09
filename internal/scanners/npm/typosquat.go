@@ -33,3 +33,9 @@ var popularSet = func() map[string]struct{} {
 	return out
 }()
 
+func analyzeTyposquatting(pkg *manifest, data []byte, result *scanner.Result) {
+	for name := range pkg.allDependencies() {
+		match, distance := closestPopular(name)
+		if match == "" {
+			continue
+		}
