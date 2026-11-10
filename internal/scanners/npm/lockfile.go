@@ -17,3 +17,11 @@ type npmLockfile struct {
 	Packages        map[string]struct {
 		Name             string `json:"name"`
 		Version          string `json:"version"`
+		Resolved         string `json:"resolved"`
+		Integrity        string `json:"integrity"`
+		Link             bool   `json:"link"`
+		HasInstallScript bool   `json:"hasInstallScript"`
+		Dev              bool   `json:"dev"`
+	} `json:"packages"`
+}
+
