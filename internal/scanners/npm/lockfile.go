@@ -93,3 +93,9 @@ func analyzeYarnLock(path string, result *scanner.Result) error {
 		return err
 	}
 	lines := strings.Split(string(data), "\n")
+	count := 0
+	for i, line := range lines {
+		if count >= 100 {
+			break
+		}
+		trimmed := strings.TrimSpace(line)
