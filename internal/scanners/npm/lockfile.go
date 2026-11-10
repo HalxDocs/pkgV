@@ -49,3 +49,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 	if err := json.Unmarshal(data, &lock); err != nil {
 		return fmt.Errorf("parse lockfile: %w", err)
 	}
+	if lock.LockfileVersion < 2 || len(lock.Packages) == 0 {
+		return nil
+	}
+	count := 0
+	for key, pkg := range lock.Packages {
+		if key == "" || pkg.Link {
