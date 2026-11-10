@@ -105,3 +105,7 @@ func analyzeYarnLock(path string, result *scanner.Result) error {
 				path, i+1, "Yarn lockfile contains a plaintext HTTP tarball."))
 			count++
 		}
+	}
+	return nil
+}
+
