@@ -45,3 +45,9 @@ func analyzeTyposquatting(pkg *manifest, data []byte, result *scanner.Result) {
 			confidence = "low"
 		}
 		finding := newFinding(
+			"npm/typosquat-dependency",
+			"dependency resembles a popular package",
+			model.SeverityHigh,
+			pkg.Path,
+			line,
+			"Dependency "+name+" is one edit away from the popular package "+match+". Confirm this is intentional and not a typosquat.",
