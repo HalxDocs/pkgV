@@ -133,3 +133,9 @@ func levenshtein(a, b string) int {
 	return previous[len(b)]
 }
 
+func abs(value int) int {
+	if value < 0 {
+		return -value
+	}
+	return value
+}
