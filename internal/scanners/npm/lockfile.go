@@ -127,3 +127,12 @@ func analyzePnpmLock(path string, result *scanner.Result) error {
 				path, i+1, "pnpm lockfile contains a plaintext HTTP tarball."))
 			count++
 		}
+		if trimmed == "requiresBuild: true" {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/pnpm-requires-build", "pnpm dependency builds native code", model.SeverityLow,
+				path, i+1, "A dependency requires a build step. Verify the package before installing."))
+			count++
+		}
+	}
+	return nil
+}
