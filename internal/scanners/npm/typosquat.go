@@ -104,3 +104,9 @@ func normalizeLookalike(value string) string {
 	return replacer.Replace(strings.ToLower(value))
 }
 
+func levenshtein(a, b string) int {
+	if a == b {
+		return 0
+	}
+	if len(a) == 0 {
+		return len(b)
