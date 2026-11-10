@@ -99,3 +99,9 @@ func analyzeYarnLock(path string, result *scanner.Result) error {
 			break
 		}
 		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "resolved ") && strings.Contains(trimmed, "http://") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/yarn-insecure-resolved", "yarn lockfile resolves package over HTTP", model.SeverityHigh,
+				path, i+1, "Yarn lockfile contains a plaintext HTTP tarball."))
+			count++
+		}
