@@ -63,3 +63,9 @@ func closestPopular(name string) (string, int) {
 		unscoped = name[i+1:]
 	}
 	if _, ok := popularSet[name]; ok {
+		return "", 0
+	}
+	if _, ok := popularSet[unscoped]; ok {
+		return "", 0
+	}
+	normalized := normalizeLookalike(unscoped)
