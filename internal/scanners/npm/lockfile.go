@@ -37,3 +37,9 @@ func analyzeLockfile(path string, opts scanner.Options, result *scanner.Result) 
 	return nil
 }
 
+func analyzeNpmLock(path string, result *scanner.Result) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if len(data) > 32<<20 {
