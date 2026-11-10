@@ -75,3 +75,9 @@ func closestPopular(name string) (string, int) {
 		if i := strings.LastIndex(popular, "/"); i >= 0 && strings.HasPrefix(popular, "@") {
 			popularBase = popular[i+1:]
 		}
+		candidates = append(candidates, popularBase)
+	}
+	sort.Strings(candidates)
+	for _, candidate := range candidates {
+		if candidate == unscoped || len(candidate) < 4 || len(unscoped) < 4 {
+			continue
