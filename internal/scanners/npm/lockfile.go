@@ -55,3 +55,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 	count := 0
 	for key, pkg := range lock.Packages {
 		if key == "" || pkg.Link {
+			continue
+		}
+		if count >= 100 {
+			break
+		}
+		name := strings.TrimPrefix(key, "node_modules/")
