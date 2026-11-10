@@ -110,3 +110,9 @@ func levenshtein(a, b string) int {
 	}
 	if len(a) == 0 {
 		return len(b)
+	}
+	if len(b) == 0 {
+		return len(a)
+	}
+	previous := make([]int, len(b)+1)
+	current := make([]int, len(b)+1)
