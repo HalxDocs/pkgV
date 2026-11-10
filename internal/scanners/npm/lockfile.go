@@ -61,3 +61,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 			break
 		}
 		name := strings.TrimPrefix(key, "node_modules/")
+		line := lineOfKey(data, key)
+		if pkg.Resolved != "" && strings.HasPrefix(strings.ToLower(pkg.Resolved), "http://") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/lockfile-insecure-resolved", "lockfile resolves package over HTTP", model.SeverityHigh,
+				path, line, "Package "+name+" is pinned to a plaintext HTTP URL: "+truncate(pkg.Resolved, 140)))
+			count++
