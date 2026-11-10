@@ -87,3 +87,12 @@ func closestPopular(name string) (string, int) {
 		}
 		if abs(len(candidate)-len(unscoped)) <= 1 {
 			if distance := levenshtein(candidate, unscoped); distance == 1 {
+				return candidate, 1
+			} else if distance == 2 && len(candidate) >= 8 {
+				return candidate, 2
+			}
+		}
+	}
+	return "", 0
+}
+
