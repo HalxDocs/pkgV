@@ -51,3 +51,9 @@ func analyzeTyposquatting(pkg *manifest, data []byte, result *scanner.Result) {
 			pkg.Path,
 			line,
 			"Dependency "+name+" is one edit away from the popular package "+match+". Confirm this is intentional and not a typosquat.",
+		)
+		finding.Confidence = confidence
+		result.Findings = append(result.Findings, finding)
+	}
+}
+
