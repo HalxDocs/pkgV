@@ -73,3 +73,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 				"npm/transitive-install-script", "transitive dependency has an install script", model.SeverityMedium,
 				path, line, "Package "+name+" runs an install script during npm install. Review its lifecycle scripts."))
 			count++
+		}
+		if pkg.Resolved == "" {
+			continue
+		}
+		if pkg.Integrity == "" && !strings.HasPrefix(pkg.Resolved, "file:") && !strings.HasPrefix(pkg.Resolved, "link:") {
+			result.Findings = append(result.Findings, newFinding(
