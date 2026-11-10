@@ -116,3 +116,9 @@ func levenshtein(a, b string) int {
 	}
 	previous := make([]int, len(b)+1)
 	current := make([]int, len(b)+1)
+	for j := 0; j <= len(b); j++ {
+		previous[j] = j
+	}
+	for i := 1; i <= len(a); i++ {
+		current[0] = i
+		for j := 1; j <= len(b); j++ {
