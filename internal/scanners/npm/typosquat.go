@@ -96,3 +96,11 @@ func closestPopular(name string) (string, int) {
 	return "", 0
 }
 
+func normalizeLookalike(value string) string {
+	replacer := strings.NewReplacer(
+		"0", "o", "1", "l", "3", "e", "5", "s", "7", "t", "@", "a",
+		"rn", "m", "vv", "w", "cl", "d",
+	)
+	return replacer.Replace(strings.ToLower(value))
+}
+
