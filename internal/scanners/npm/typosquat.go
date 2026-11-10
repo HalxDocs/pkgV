@@ -81,3 +81,9 @@ func closestPopular(name string) (string, int) {
 	for _, candidate := range candidates {
 		if candidate == unscoped || len(candidate) < 4 || len(unscoped) < 4 {
 			continue
+		}
+		if normalizeLookalike(candidate) == normalized && candidate != unscoped {
+			return candidate, 1
+		}
+		if abs(len(candidate)-len(unscoped)) <= 1 {
+			if distance := levenshtein(candidate, unscoped); distance == 1 {
