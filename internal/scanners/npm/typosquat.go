@@ -57,3 +57,9 @@ func analyzeTyposquatting(pkg *manifest, data []byte, result *scanner.Result) {
 	}
 }
 
+func closestPopular(name string) (string, int) {
+	unscoped := name
+	if i := strings.LastIndex(name, "/"); i >= 0 && strings.HasPrefix(name, "@") {
+		unscoped = name[i+1:]
+	}
+	if _, ok := popularSet[name]; ok {
