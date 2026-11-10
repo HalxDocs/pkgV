@@ -87,3 +87,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 	return nil
 }
 
+func analyzeYarnLock(path string, result *scanner.Result) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	lines := strings.Split(string(data), "\n")
