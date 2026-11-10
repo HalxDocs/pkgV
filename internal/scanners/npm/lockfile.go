@@ -121,3 +121,9 @@ func analyzePnpmLock(path string, result *scanner.Result) error {
 			break
 		}
 		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "tarball:") && strings.Contains(trimmed, "http://") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/pnpm-insecure-tarball", "pnpm lockfile uses HTTP tarball", model.SeverityHigh,
+				path, i+1, "pnpm lockfile contains a plaintext HTTP tarball."))
+			count++
+		}
