@@ -69,3 +69,9 @@ func closestPopular(name string) (string, int) {
 		return "", 0
 	}
 	normalized := normalizeLookalike(unscoped)
+	candidates := make([]string, 0, len(popularPackages))
+	for _, popular := range popularPackages {
+		popularBase := popular
+		if i := strings.LastIndex(popular, "/"); i >= 0 && strings.HasPrefix(popular, "@") {
+			popularBase = popular[i+1:]
+		}
