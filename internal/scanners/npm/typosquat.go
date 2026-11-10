@@ -128,3 +128,8 @@ func levenshtein(a, b string) int {
 			}
 			current[j] = min(current[j-1]+1, previous[j]+1, previous[j-1]+cost)
 		}
+		previous, current = current, previous
+	}
+	return previous[len(b)]
+}
+
