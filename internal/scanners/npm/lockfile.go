@@ -43,3 +43,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 		return err
 	}
 	if len(data) > 32<<20 {
+		return fmt.Errorf("lockfile exceeds 32 MiB")
+	}
+	var lock npmLockfile
+	if err := json.Unmarshal(data, &lock); err != nil {
+		return fmt.Errorf("parse lockfile: %w", err)
+	}
