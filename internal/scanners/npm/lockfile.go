@@ -67,3 +67,9 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 				"npm/lockfile-insecure-resolved", "lockfile resolves package over HTTP", model.SeverityHigh,
 				path, line, "Package "+name+" is pinned to a plaintext HTTP URL: "+truncate(pkg.Resolved, 140)))
 			count++
+		}
+		if pkg.HasInstallScript {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/transitive-install-script", "transitive dependency has an install script", model.SeverityMedium,
+				path, line, "Package "+name+" runs an install script during npm install. Review its lifecycle scripts."))
+			count++
