@@ -79,3 +79,11 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 		}
 		if pkg.Integrity == "" && !strings.HasPrefix(pkg.Resolved, "file:") && !strings.HasPrefix(pkg.Resolved, "link:") {
 			result.Findings = append(result.Findings, newFinding(
+				"npm/lockfile-missing-integrity", "lockfile entry has no integrity hash", model.SeverityMedium,
+				path, line, "Package "+name+" has a resolved URL but no integrity hash, so the tarball cannot be verified."))
+			count++
+		}
+	}
+	return nil
+}
+
