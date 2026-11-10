@@ -31,3 +31,9 @@ func analyzeLockfile(path string, opts scanner.Options, result *scanner.Result) 
 		return analyzeNpmLock(path, result)
 	case "yarn.lock":
 		return analyzeYarnLock(path, result)
+	case "pnpm-lock.yaml":
+		return analyzePnpmLock(path, result)
+	}
+	return nil
+}
+
