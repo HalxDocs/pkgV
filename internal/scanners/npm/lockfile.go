@@ -25,3 +25,9 @@ type npmLockfile struct {
 	} `json:"packages"`
 }
 
+func analyzeLockfile(path string, opts scanner.Options, result *scanner.Result) error {
+	switch filepath.Base(path) {
+	case "package-lock.json", "npm-shrinkwrap.json":
+		return analyzeNpmLock(path, result)
+	case "yarn.lock":
+		return analyzeYarnLock(path, result)
