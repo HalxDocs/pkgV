@@ -81,3 +81,9 @@ func analyzeYarnrc(path string, result *scanner.Result) error {
 			result.Findings = append(result.Findings, newFinding(
 				"npm/yarn-insecure-registry", "yarn registry uses plaintext HTTP", model.SeverityHigh,
 				path, i+1, "Yarn is configured with a plaintext HTTP registry."))
+		}
+		if strings.Contains(lower, "unsafehttpwhitelist") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/yarn-unsafe-http-whitelist", "yarn allows unsafe HTTP hosts", model.SeverityHigh,
+				path, i+1, "unsafeHttpWhitelist permits plaintext package downloads."))
+		}
