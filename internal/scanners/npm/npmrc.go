@@ -87,3 +87,9 @@ func analyzeYarnrc(path string, result *scanner.Result) error {
 				"npm/yarn-unsafe-http-whitelist", "yarn allows unsafe HTTP hosts", model.SeverityHigh,
 				path, i+1, "unsafeHttpWhitelist permits plaintext package downloads."))
 		}
+		if strings.Contains(lower, "enablescripts: false") {
+			continue
+		}
+		if strings.Contains(lower, "enablescripts: true") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/yarn-scripts-enabled", "yarn install scripts enabled", model.SeverityLow,
