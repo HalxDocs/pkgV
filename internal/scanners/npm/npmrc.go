@@ -39,3 +39,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 			result.Findings = append(result.Findings, newFinding(
 				"npm/strict-ssl-disabled", "npm TLS verification disabled", model.SeverityCritical,
 				path, i+1, "strict-ssl=false disables TLS certificate verification for package downloads."))
+		case lowerKey == "registry" && strings.HasPrefix(lowerValue, "http://"):
+			result.Findings = append(result.Findings, newFinding(
+				"npm/insecure-registry", "npm registry uses plaintext HTTP", model.SeverityHigh,
+				path, i+1, "Registry "+truncate(value, 120)+" is configured over plaintext HTTP."))
+		case strings.Contains(lowerKey, "_authtoken") || strings.Contains(lowerKey, "_auth"):
+			severity := model.SeverityMedium
