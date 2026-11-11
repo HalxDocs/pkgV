@@ -51,3 +51,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 				message = "npm auth token is stored in a world-readable file."
 			}
 			result.Findings = append(result.Findings, newFinding(
+				"npm/auth-token-file", "npm auth token on disk", severity, path, i+1, message))
+		case lowerKey == "always-auth" && lowerValue == "true":
+			result.Findings = append(result.Findings, newFinding(
+				"npm/always-auth", "npm always sends authentication", model.SeverityLow,
+				path, i+1, "always-auth=true sends credentials to every registry request."))
+		case lowerKey == "ignore-scripts" && lowerValue == "false":
