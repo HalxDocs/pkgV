@@ -45,3 +45,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 				path, i+1, "Registry "+truncate(value, 120)+" is configured over plaintext HTTP."))
 		case strings.Contains(lowerKey, "_authtoken") || strings.Contains(lowerKey, "_auth"):
 			severity := model.SeverityMedium
+			message := "npm auth token is stored in this file. Prefer an environment variable or credential helper."
+			if worldReadable {
+				severity = model.SeverityHigh
+				message = "npm auth token is stored in a world-readable file."
+			}
+			result.Findings = append(result.Findings, newFinding(
