@@ -8,3 +8,15 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/walker"
+)
+
+// Scanner audits npm manifests, lockfiles, configuration, and global packages.
+type Scanner struct{}
+
+// Name implements scanner.Scanner.
+func (Scanner) Name() string { return "npm" }
+
+// Description implements scanner.Scanner.
