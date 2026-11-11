@@ -45,3 +45,9 @@ func globalRoots(ctx context.Context, home string) []string {
 	}
 	if prefix := os.Getenv("NPM_CONFIG_PREFIX"); prefix != "" {
 		fallbacks = append([]string{filepath.Join(prefix, "lib", "node_modules")}, fallbacks...)
+	}
+	for _, path := range fallbacks {
+		add(path)
+	}
+	return roots
+}
