@@ -57,3 +57,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 				"npm/always-auth", "npm always sends authentication", model.SeverityLow,
 				path, i+1, "always-auth=true sends credentials to every registry request."))
 		case lowerKey == "ignore-scripts" && lowerValue == "false":
+			result.Findings = append(result.Findings, newFinding(
+				"npm/scripts-enabled", "npm install scripts explicitly enabled", model.SeverityLow,
+				path, i+1, "ignore-scripts=false allows dependency lifecycle scripts to run during install."))
+		case (lowerKey == "prefix" || lowerKey == "cache") && isTemporaryPath(lowerValue):
+			result.Findings = append(result.Findings, newFinding(
+				"npm/temp-install-path", "npm writes to a temporary directory", model.SeverityMedium,
