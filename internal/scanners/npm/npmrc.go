@@ -63,3 +63,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 		case (lowerKey == "prefix" || lowerKey == "cache") && isTemporaryPath(lowerValue):
 			result.Findings = append(result.Findings, newFinding(
 				"npm/temp-install-path", "npm writes to a temporary directory", model.SeverityMedium,
+				path, i+1, key+" points into a temporary or shared directory: "+truncate(value, 120)))
+		}
+	}
+	return nil
+}
+
