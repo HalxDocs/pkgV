@@ -21,3 +21,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 	info, _ := os.Stat(path)
 	worldReadable := info != nil && info.Mode().Perm()&0o044 != 0
 
+	for i, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") || strings.HasPrefix(line, ";") {
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")
