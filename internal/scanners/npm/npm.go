@@ -70,3 +70,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	for _, path := range files.pnpmfiles {
 		result.Findings = append(result.Findings, model.Finding{
 			RuleID:      "npm/pnpmfile-exec",
+			Title:       "pnpm hook file executes code during install",
+			Severity:    model.SeverityMedium,
+			Category:    "npm",
+			Confidence:  "high",
+			Scanner:     s.Name(),
+			File:        filepath.ToSlash(path),
