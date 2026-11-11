@@ -46,3 +46,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		}
 		if err := analyzeManifest(path, opts, &result); err != nil {
 			result.AddError(s.Name(), path, err)
+		}
+		result.Stats.FilesScanned++
+	}
+	for _, path := range files.lockfiles {
+		if err := analyzeLockfile(path, opts, &result); err != nil {
+			result.AddError(s.Name(), path, err)
