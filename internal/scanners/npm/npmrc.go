@@ -16,3 +16,8 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 		return err
 	}
 	if len(data) > 1<<20 {
+		return fmt.Errorf(".npmrc exceeds 1 MiB")
+	}
+	info, _ := os.Stat(path)
+	worldReadable := info != nil && info.Mode().Perm()&0o044 != 0
+
