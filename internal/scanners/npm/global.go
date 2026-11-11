@@ -33,3 +33,9 @@ func globalRoots(ctx context.Context, home string) []string {
 		if output, err := cmd.Output(); err == nil {
 			add(strings.TrimSpace(string(output)))
 		}
+	}
+	if home == "" {
+		home, _ = os.UserHomeDir()
+	}
+	fallbacks := []string{
+		filepath.Join(home, ".npm-global", "lib", "node_modules"),
