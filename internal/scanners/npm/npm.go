@@ -34,3 +34,9 @@ type projectFiles struct {
 }
 
 // Scan implements scanner.Scanner.
+func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result, error) {
+	result := scanner.Result{}
+	files, err := discover(ctx, opts)
+	if err != nil {
+		result.AddError(s.Name(), "", err)
+	}
