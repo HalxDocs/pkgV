@@ -27,3 +27,9 @@ func globalRoots(ctx context.Context, home string) []string {
 	}
 	if path, err := exec.LookPath("npm"); err == nil {
 		ctx, cancel := context.WithTimeout(ctx, 8*time.Second)
+		defer cancel()
+		cmd := exec.CommandContext(ctx, path, "root", "-g")
+		cmd.Env = append(os.Environ(), "NO_COLOR=1", "npm_config_update_notifier=false")
+		if output, err := cmd.Output(); err == nil {
+			add(strings.TrimSpace(string(output)))
+		}
