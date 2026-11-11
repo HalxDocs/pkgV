@@ -24,3 +24,9 @@ func (Scanner) Description() string {
 	return "npm manifests, lifecycle scripts, lockfiles, config, and global packages"
 }
 
+type projectFiles struct {
+	manifests  []string
+	lockfiles  []string
+	npmrcs     []string
+	yarnrcs    []string
+	pnpmfiles  []string
