@@ -27,3 +27,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 			continue
 		}
 		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		key = strings.TrimSpace(key)
+		value = strings.Trim(strings.TrimSpace(value), `"'`)
+		lowerKey := strings.ToLower(key)
