@@ -15,3 +15,9 @@ func globalRoots(ctx context.Context, home string) []string {
 	add := func(path string) {
 		if path == "" {
 			return
+		}
+		path = filepath.Clean(path)
+		if _, ok := seen[path]; ok {
+			return
+		}
+		seen[path] = struct{}{}
