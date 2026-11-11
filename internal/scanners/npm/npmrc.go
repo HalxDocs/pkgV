@@ -75,3 +75,9 @@ func analyzeYarnrc(path string, result *scanner.Result) error {
 		return err
 	}
 	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		lower := strings.ToLower(trimmed)
+		if strings.Contains(lower, "registry") && strings.Contains(lower, "http://") {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/yarn-insecure-registry", "yarn registry uses plaintext HTTP", model.SeverityHigh,
+				path, i+1, "Yarn is configured with a plaintext HTTP registry."))
