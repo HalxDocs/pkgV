@@ -99,3 +99,8 @@ func analyzeYarnrc(path string, result *scanner.Result) error {
 	return nil
 }
 
+func isTemporaryPath(value string) bool {
+	value = filepath.ToSlash(strings.ToLower(value))
+	return strings.HasPrefix(value, "/tmp/") || strings.HasPrefix(value, "/var/tmp/") ||
+		strings.HasPrefix(value, "/dev/shm/") || strings.HasPrefix(value, "c:/windows/temp")
+}
