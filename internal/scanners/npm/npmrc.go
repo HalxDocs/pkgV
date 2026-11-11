@@ -33,3 +33,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 		key = strings.TrimSpace(key)
 		value = strings.Trim(strings.TrimSpace(value), `"'`)
 		lowerKey := strings.ToLower(key)
+		lowerValue := strings.ToLower(value)
+		switch {
+		case lowerKey == "strict-ssl" && lowerValue == "false":
+			result.Findings = append(result.Findings, newFinding(
+				"npm/strict-ssl-disabled", "npm TLS verification disabled", model.SeverityCritical,
+				path, i+1, "strict-ssl=false disables TLS certificate verification for package downloads."))
