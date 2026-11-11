@@ -93,3 +93,9 @@ func analyzeYarnrc(path string, result *scanner.Result) error {
 		if strings.Contains(lower, "enablescripts: true") {
 			result.Findings = append(result.Findings, newFinding(
 				"npm/yarn-scripts-enabled", "yarn install scripts enabled", model.SeverityLow,
+				path, i+1, "enableScripts: true allows dependency lifecycle scripts to run."))
+		}
+	}
+	return nil
+}
+
