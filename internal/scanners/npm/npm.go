@@ -76,3 +76,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 			Confidence:  "high",
 			Scanner:     s.Name(),
 			File:        filepath.ToSlash(path),
+			Message:     "A .pnpmfile.cjs hook runs arbitrary JavaScript during dependency resolution. Review every hook before installing.",
+			Remediation: "Remove the hook, pin the pnpm version, and review the file in version control.",
+			Tags:        []string{"npm", "install-hook"},
+		})
+		result.Stats.FilesScanned++
+	}
