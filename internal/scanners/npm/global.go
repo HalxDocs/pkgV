@@ -39,3 +39,9 @@ func globalRoots(ctx context.Context, home string) []string {
 	}
 	fallbacks := []string{
 		filepath.Join(home, ".npm-global", "lib", "node_modules"),
+		"/usr/local/lib/node_modules",
+		"/usr/lib/node_modules",
+		"/opt/homebrew/lib/node_modules",
+	}
+	if prefix := os.Getenv("NPM_CONFIG_PREFIX"); prefix != "" {
+		fallbacks = append([]string{filepath.Join(prefix, "lib", "node_modules")}, fallbacks...)
