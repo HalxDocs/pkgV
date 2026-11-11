@@ -40,3 +40,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	if err != nil {
 		result.AddError(s.Name(), "", err)
 	}
+	for _, path := range files.manifests {
+		if ctx.Err() != nil {
+			return result, ctx.Err()
+		}
+		if err := analyzeManifest(path, opts, &result); err != nil {
+			result.AddError(s.Name(), path, err)
