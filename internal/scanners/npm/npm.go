@@ -30,3 +30,7 @@ type projectFiles struct {
 	npmrcs     []string
 	yarnrcs    []string
 	pnpmfiles  []string
+	walkErrors []error
+}
+
+// Scan implements scanner.Scanner.
