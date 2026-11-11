@@ -69,3 +69,9 @@ func analyzeNpmrc(path string, result *scanner.Result) error {
 	return nil
 }
 
+func analyzeYarnrc(path string, result *scanner.Result) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	for i, line := range strings.Split(string(data), "\n") {
