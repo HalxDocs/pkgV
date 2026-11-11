@@ -20,3 +20,7 @@ type Scanner struct{}
 func (Scanner) Name() string { return "npm" }
 
 // Description implements scanner.Scanner.
+func (Scanner) Description() string {
+	return "npm manifests, lifecycle scripts, lockfiles, config, and global packages"
+}
+
