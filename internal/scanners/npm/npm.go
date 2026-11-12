@@ -169,3 +169,10 @@ func analyzeScripts(pkg *manifest, data []byte, result *scanner.Result) {
 		ruleID := "npm/lifecycle-script"
 		if reason := suspiciousCommand(command); reason != "" {
 			severity = model.SeverityHigh
+			ruleID = "npm/suspicious-lifecycle-script"
+			message = "Lifecycle script " + name + " " + reason + ": " + truncate(command, 160)
+		}
+		result.Findings = append(result.Findings, newFinding(ruleID, "npm lifecycle script", severity, pkg.Path, line, message))
+	}
+}
+
