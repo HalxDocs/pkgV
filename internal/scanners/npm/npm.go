@@ -257,3 +257,9 @@ func analyzeBin(pkg *manifest, data []byte, result *scanner.Result) {
 	}
 	var entries map[string]string
 	if err := jsonUnmarshal(pkg.Bin, &entries); err != nil {
+		var single string
+		if jsonUnmarshal(pkg.Bin, &single) != nil {
+			return
+		}
+		entries = map[string]string{pkg.Name: single}
+	}
