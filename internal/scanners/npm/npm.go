@@ -176,3 +176,9 @@ func analyzeScripts(pkg *manifest, data []byte, result *scanner.Result) {
 	}
 }
 
+func suspiciousCommand(command string) string {
+	lower := strings.ToLower(command)
+	checks := []struct {
+		needle string
+		reason string
+	}{
