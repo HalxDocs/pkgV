@@ -126,3 +126,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 			IncludeHidden:    opts.IncludeHidden,
 			RespectGitignore: opts.RespectGitignore,
 			MaxFileSize:      opts.MaxFileSize,
+			Exclude:          opts.Exclude,
+			IgnorePaths:      opts.IgnorePaths,
+		}, func(file walker.File) error {
+			add(file.Path)
+			return nil
+		})
