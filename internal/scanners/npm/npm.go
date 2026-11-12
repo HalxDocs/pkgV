@@ -206,3 +206,7 @@ func suspiciousCommand(command string) string {
 		if strings.Contains(lower, check.needle) {
 			return check.reason
 		}
+	}
+	return ""
+}
+
