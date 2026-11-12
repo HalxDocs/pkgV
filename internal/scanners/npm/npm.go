@@ -139,3 +139,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 	return out, errors.Join(out.walkErrors...)
 }
 
+func analyzeManifest(path string, opts scanner.Options, result *scanner.Result) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	parsed, err := readManifest(path)
