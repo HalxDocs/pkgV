@@ -222,3 +222,9 @@ func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) 
 		case strings.HasPrefix(spec, "git+"):
 			ruleID, severity, message = "npm/git-dependency", model.SeverityMedium, "Dependency "+name+" is fetched directly from git rather than the npm registry."
 		case strings.HasPrefix(spec, "github:"):
+			ruleID, severity, message = "npm/github-dependency", model.SeverityMedium, "Dependency "+name+" is fetched directly from GitHub."
+		case strings.HasPrefix(spec, "http://"):
+			ruleID, severity, message = "npm/insecure-tarball", model.SeverityHigh, "Dependency "+name+" uses a plaintext HTTP tarball."
+		case strings.HasPrefix(spec, "https://"):
+			ruleID, severity, message = "npm/remote-tarball", model.SeverityMedium, "Dependency "+name+" uses a remote tarball URL instead of a registry version."
+		case strings.HasPrefix(spec, "file:") || strings.HasPrefix(spec, "link:"):
