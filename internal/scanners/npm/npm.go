@@ -82,3 +82,11 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		})
 		result.Stats.FilesScanned++
 	}
+	if opts.NpmGlobal {
+		if _, err := scanGlobal(ctx, opts, &result); err != nil {
+			result.AddError(s.Name(), "global", err)
+		}
+	}
+	return result, nil
+}
+
