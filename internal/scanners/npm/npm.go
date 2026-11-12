@@ -210,3 +210,9 @@ func suspiciousCommand(command string) string {
 	return ""
 }
 
+func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) {
+	for name, spec := range pkg.allDependencies() {
+		line := lineOfKey(data, name)
+		ruleID := ""
+		severity := model.SeverityLow
+		message := ""
