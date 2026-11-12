@@ -251,3 +251,9 @@ func analyzePublishConfig(pkg *manifest, data []byte, result *scanner.Result) {
 	}
 }
 
+func analyzeBin(pkg *manifest, data []byte, result *scanner.Result) {
+	if len(pkg.Bin) == 0 {
+		return
+	}
+	var entries map[string]string
+	if err := jsonUnmarshal(pkg.Bin, &entries); err != nil {
