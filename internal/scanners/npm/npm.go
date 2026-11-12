@@ -294,3 +294,9 @@ func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Resul
 			paths := []string{filepath.Join(root, entry.Name())}
 			if strings.HasPrefix(entry.Name(), "@") {
 				scoped, err := os.ReadDir(filepath.Join(root, entry.Name()))
+				if err != nil {
+					continue
+				}
+				paths = paths[:0]
+				for _, child := range scoped {
+					if child.IsDir() {
