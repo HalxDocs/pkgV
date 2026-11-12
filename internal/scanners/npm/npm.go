@@ -163,3 +163,9 @@ func analyzeScripts(pkg *manifest, data []byte, result *scanner.Result) {
 		if !ok || strings.TrimSpace(command) == "" {
 			continue
 		}
+		line := lineOfKey(data, name)
+		severity := model.SeverityLow
+		message := "Package defines a " + name + " lifecycle script: " + truncate(command, 160)
+		ruleID := "npm/lifecycle-script"
+		if reason := suspiciousCommand(command); reason != "" {
+			severity = model.SeverityHigh
