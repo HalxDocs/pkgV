@@ -244,3 +244,10 @@ func analyzePublishConfig(pkg *manifest, data []byte, result *scanner.Result) {
 		return
 	}
 	line := lineOfKey(data, "registry")
+	if strings.HasPrefix(strings.ToLower(registry), "http://") {
+		result.Findings = append(result.Findings, newFinding(
+			"npm/insecure-publish-registry", "package publishes over HTTP", model.SeverityHigh,
+			pkg.Path, line, "publishConfig.registry uses plaintext HTTP: "+truncate(registry, 120)))
+	}
+}
+
