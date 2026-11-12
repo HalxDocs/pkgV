@@ -306,3 +306,9 @@ func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Resul
 			}
 			for _, dir := range paths {
 				manifestPath := filepath.Join(dir, "package.json")
+				if _, err := os.Stat(manifestPath); err != nil {
+					continue
+				}
+				if err := analyzeManifest(manifestPath, opts, result); err != nil {
+					result.AddError("npm", manifestPath, err)
+					continue
