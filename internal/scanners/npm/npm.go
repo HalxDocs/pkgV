@@ -238,3 +238,9 @@ func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) 
 	}
 }
 
+func analyzePublishConfig(pkg *manifest, data []byte, result *scanner.Result) {
+	registry := strings.TrimSpace(pkg.PublishConfig.Registry)
+	if registry == "" {
+		return
+	}
+	line := lineOfKey(data, "registry")
