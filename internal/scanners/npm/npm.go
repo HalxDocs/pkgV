@@ -151,3 +151,9 @@ func analyzeManifest(path string, opts scanner.Options, result *scanner.Result) 
 	_ = data
 	analyzeScripts(parsed, data, result)
 	analyzeDependencySpecs(parsed, data, result)
+	analyzeTyposquatting(parsed, data, result)
+	analyzePublishConfig(parsed, data, result)
+	analyzeBin(parsed, data, result)
+	return nil
+}
+
