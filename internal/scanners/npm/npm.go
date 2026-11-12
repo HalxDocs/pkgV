@@ -300,3 +300,9 @@ func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Resul
 				paths = paths[:0]
 				for _, child := range scoped {
 					if child.IsDir() {
+						paths = append(paths, filepath.Join(root, entry.Name(), child.Name()))
+					}
+				}
+			}
+			for _, dir := range paths {
+				manifestPath := filepath.Join(dir, "package.json")
