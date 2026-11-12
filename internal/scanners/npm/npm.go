@@ -263,3 +263,9 @@ func analyzeBin(pkg *manifest, data []byte, result *scanner.Result) {
 		}
 		entries = map[string]string{pkg.Name: single}
 	}
+	for name, target := range entries {
+		if target == "" {
+			continue
+		}
+		clean := filepath.Clean(target)
+		if strings.HasPrefix(clean, "..") || filepath.IsAbs(clean) {
