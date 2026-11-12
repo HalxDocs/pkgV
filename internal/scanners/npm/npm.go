@@ -120,3 +120,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 		if info.Mode().IsRegular() {
 			add(root)
 			continue
+		}
+		_, err = walker.Walk(ctx, walker.Options{
+			Root:             root,
+			IncludeHidden:    opts.IncludeHidden,
+			RespectGitignore: opts.RespectGitignore,
+			MaxFileSize:      opts.MaxFileSize,
