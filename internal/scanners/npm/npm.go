@@ -182,3 +182,9 @@ func suspiciousCommand(command string) string {
 		needle string
 		reason string
 	}{
+		{"curl", "downloads remote content"},
+		{"wget", "downloads remote content"},
+		{"http://", "uses plaintext HTTP"},
+		{"https://", "fetches remote content"},
+		{"node -e", "executes inline JavaScript"},
+		{"node --eval", "executes inline JavaScript"},
