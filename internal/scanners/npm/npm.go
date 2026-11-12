@@ -108,3 +108,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 			out.npmrcs = append(out.npmrcs, path)
 		case ".yarnrc", ".yarnrc.yml":
 			out.yarnrcs = append(out.yarnrcs, path)
+		case ".pnpmfile.cjs":
+			out.pnpmfiles = append(out.pnpmfiles, path)
+		}
+	}
+	for _, root := range opts.Roots {
+		info, err := os.Stat(root)
