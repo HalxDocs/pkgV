@@ -276,3 +276,9 @@ func analyzeBin(pkg *manifest, data []byte, result *scanner.Result) {
 	}
 }
 
+func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Result) (int, error) {
+	roots := globalRoots(ctx, opts.Home)
+	count := 0
+	for _, root := range roots {
+		if ctx.Err() != nil {
+			return count, ctx.Err()
