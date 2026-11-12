@@ -234,3 +234,7 @@ func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) 
 		}
 		if ruleID != "" {
 			result.Findings = append(result.Findings, newFinding(ruleID, "risky npm dependency source", severity, pkg.Path, line, message))
+		}
+	}
+}
+
