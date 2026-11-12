@@ -200,3 +200,9 @@ func suspiciousCommand(command string) string {
 		{"nc ", "invokes netcat"},
 		{"chmod +x", "makes a downloaded file executable"},
 		{"rm -rf", "deletes files recursively"},
+		{"process.env", "reads process environment variables"},
+	}
+	for _, check := range checks {
+		if strings.Contains(lower, check.needle) {
+			return check.reason
+		}
