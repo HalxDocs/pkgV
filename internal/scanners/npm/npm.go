@@ -216,3 +216,9 @@ func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) 
 		ruleID := ""
 		severity := model.SeverityLow
 		message := ""
+		switch {
+		case strings.HasPrefix(spec, "git+http://"), strings.HasPrefix(spec, "git://"):
+			ruleID, severity, message = "npm/insecure-git-dependency", model.SeverityHigh, "Dependency "+name+" is fetched over an unauthenticated git transport."
+		case strings.HasPrefix(spec, "git+"):
+			ruleID, severity, message = "npm/git-dependency", model.SeverityMedium, "Dependency "+name+" is fetched directly from git rather than the npm registry."
+		case strings.HasPrefix(spec, "github:"):
