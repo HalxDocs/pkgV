@@ -228,3 +228,9 @@ func analyzeDependencySpecs(pkg *manifest, data []byte, result *scanner.Result) 
 		case strings.HasPrefix(spec, "https://"):
 			ruleID, severity, message = "npm/remote-tarball", model.SeverityMedium, "Dependency "+name+" uses a remote tarball URL instead of a registry version."
 		case strings.HasPrefix(spec, "file:") || strings.HasPrefix(spec, "link:"):
+			ruleID, severity, message = "npm/local-dependency", model.SeverityLow, "Dependency "+name+" points at a local path, which may not exist on another machine."
+		case spec == "*" || spec == "latest" || spec == "":
+			ruleID, severity, message = "npm/unpinned-dependency", model.SeverityLow, "Dependency "+name+" is not pinned to a reviewable version."
+		}
+		if ruleID != "" {
+			result.Findings = append(result.Findings, newFinding(ruleID, "risky npm dependency source", severity, pkg.Path, line, message))
