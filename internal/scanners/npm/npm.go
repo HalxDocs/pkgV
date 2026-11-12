@@ -132,3 +132,10 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 			add(file.Path)
 			return nil
 		})
+		if err != nil && !errors.Is(err, context.Canceled) {
+			out.walkErrors = append(out.walkErrors, err)
+		}
+	}
+	return out, errors.Join(out.walkErrors...)
+}
+
