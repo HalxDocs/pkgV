@@ -269,3 +269,10 @@ func analyzeBin(pkg *manifest, data []byte, result *scanner.Result) {
 		}
 		clean := filepath.Clean(target)
 		if strings.HasPrefix(clean, "..") || filepath.IsAbs(clean) {
+			result.Findings = append(result.Findings, newFinding(
+				"npm/bin-outside-package", "package bin points outside package", model.SeverityHigh,
+				pkg.Path, lineOfKey(data, "bin"), "Bin entry "+name+" resolves outside the package: "+target))
+		}
+	}
+}
+
