@@ -157,3 +157,9 @@ func analyzeManifest(path string, opts scanner.Options, result *scanner.Result) 
 	return nil
 }
 
+func analyzeScripts(pkg *manifest, data []byte, result *scanner.Result) {
+	for _, name := range []string{"preinstall", "install", "postinstall", "prepare", "prepublish", "prepublishOnly"} {
+		command, ok := pkg.Scripts[name]
+		if !ok || strings.TrimSpace(command) == "" {
+			continue
+		}
