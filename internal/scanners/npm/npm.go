@@ -96,3 +96,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 	add := func(path string) {
 		path = filepath.Clean(path)
 		if _, ok := seen[path]; ok {
+			return
+		}
+		seen[path] = struct{}{}
+		switch filepath.Base(path) {
+		case "package.json":
+			out.manifests = append(out.manifests, path)
