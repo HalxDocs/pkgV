@@ -102,3 +102,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 		switch filepath.Base(path) {
 		case "package.json":
 			out.manifests = append(out.manifests, path)
+		case "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml":
+			out.lockfiles = append(out.lockfiles, path)
+		case ".npmrc":
+			out.npmrcs = append(out.npmrcs, path)
+		case ".yarnrc", ".yarnrc.yml":
+			out.yarnrcs = append(out.yarnrcs, path)
