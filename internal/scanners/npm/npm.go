@@ -145,3 +145,9 @@ func analyzeManifest(path string, opts scanner.Options, result *scanner.Result) 
 		return err
 	}
 	parsed, err := readManifest(path)
+	if err != nil {
+		return err
+	}
+	_ = data
+	analyzeScripts(parsed, data, result)
+	analyzeDependencySpecs(parsed, data, result)
