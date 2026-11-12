@@ -90,3 +90,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	return result, nil
 }
 
+func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
+	var out projectFiles
+	seen := make(map[string]struct{})
+	add := func(path string) {
+		path = filepath.Clean(path)
+		if _, ok := seen[path]; ok {
