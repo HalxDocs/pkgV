@@ -282,3 +282,9 @@ func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Resul
 	for _, root := range roots {
 		if ctx.Err() != nil {
 			return count, ctx.Err()
+		}
+		entries, err := os.ReadDir(root)
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
