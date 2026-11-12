@@ -114,3 +114,9 @@ func discover(ctx context.Context, opts scanner.Options) (projectFiles, error) {
 	}
 	for _, root := range opts.Roots {
 		info, err := os.Stat(root)
+		if err != nil {
+			continue
+		}
+		if info.Mode().IsRegular() {
+			add(root)
+			continue
