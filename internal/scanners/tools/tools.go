@@ -107,3 +107,9 @@ func discover(opts scanner.Options) []string {
 	for _, root := range opts.Roots {
 		info, err := os.Stat(root)
 		if err != nil {
+			continue
+		}
+		if info.Mode().IsRegular() {
+			add(root)
+			continue
+		}
