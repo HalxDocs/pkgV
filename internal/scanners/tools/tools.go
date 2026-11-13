@@ -95,3 +95,9 @@ func discover(opts scanner.Options) []string {
 	homeRel := []string{
 		".claude.json", ".claude/settings.json", ".claude/CLAUDE.md",
 		".cursor/mcp.json", ".cursorrules",
+		".codeium/windsurf/mcp_config.json", ".windsurf/mcp.json",
+		".config/Claude/claude_desktop_config.json",
+		"Library/Application Support/Claude/claude_desktop_config.json",
+		".config/Code/User/settings.json", ".config/Code/User/tasks.json",
+		".config/Code - OSS/User/settings.json", ".config/Code - OSS/User/tasks.json",
+		".config/opencode/opencode.json", ".config/opencode/config.json",
