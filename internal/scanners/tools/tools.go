@@ -162,3 +162,11 @@ func analyzeFile(path string, data []byte) []model.Finding {
 	}
 	if strings.HasSuffix(base, ".md") || strings.HasSuffix(base, ".mdc") ||
 		base == ".cursorrules" || base == ".windsurfrules" || base == "copilot-instructions.md" {
+		findings = append(findings, analyzePrompt(path, data)...)
+	}
+	if strings.HasSuffix(base, ".toml") {
+		findings = append(findings, analyzeTOML(path, data)...)
+	}
+	return findings
+}
+
