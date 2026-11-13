@@ -89,3 +89,9 @@ func discover(opts scanner.Options) []string {
 		".vscode/settings.json", ".vscode/tasks.json",
 		".gemini/settings.json", ".codex/config.toml",
 		".aider.conf.yml", ".continue/config.json",
+		"opencode.json", "opencode.jsonc", ".opencode/opencode.json",
+		"CLAUDE.md", "AGENTS.md", "GEMINI.md", ".github/copilot-instructions.md",
+	}
+	homeRel := []string{
+		".claude.json", ".claude/settings.json", ".claude/CLAUDE.md",
+		".cursor/mcp.json", ".cursorrules",
