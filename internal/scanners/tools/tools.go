@@ -54,3 +54,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	return result, nil
 }
 
+func discover(opts scanner.Options) []string {
+	seen := make(map[string]struct{})
+	var out []string
+	add := func(path string) {
+		if path == "" {
+			return
