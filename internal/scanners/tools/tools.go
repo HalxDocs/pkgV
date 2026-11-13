@@ -34,3 +34,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		Scanner:            s.Name(),
 		MaxFindingsPerFile: opts.MaxFindingsPerFile,
 		RedactSecrets:      opts.RedactSecrets,
+		IgnoredRules:       opts.IgnoreRules,
+	})
+	files := discover(opts)
+	for _, path := range files {
+		if ctx.Err() != nil {
+			return result, ctx.Err()
