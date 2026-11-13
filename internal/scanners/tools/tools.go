@@ -78,3 +78,8 @@ func discover(opts scanner.Options) []string {
 			home, _ = os.UserHomeDir()
 		}
 		if home == "" {
+			return
+		}
+		add(filepath.Join(append([]string{home}, parts...)...))
+	}
+
