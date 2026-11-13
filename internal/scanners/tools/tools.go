@@ -83,3 +83,9 @@ func discover(opts scanner.Options) []string {
 		add(filepath.Join(append([]string{home}, parts...)...))
 	}
 
+	projectRel := []string{
+		".mcp.json", ".claude/settings.json", ".claude/settings.local.json",
+		".cursor/mcp.json", ".cursorrules", ".windsurfrules",
+		".vscode/settings.json", ".vscode/tasks.json",
+		".gemini/settings.json", ".codex/config.toml",
+		".aider.conf.yml", ".continue/config.json",
