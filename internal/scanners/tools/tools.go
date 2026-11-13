@@ -212,3 +212,7 @@ func lineOfSubstring(data []byte, needle string) int {
 		return 0
 	}
 	index := textutil.NewLineIndex(data)
+	line, _ := index.Position(offset)
+	return line
+}
+
