@@ -222,3 +222,8 @@ func readLimited(path string, max int64) ([]byte, error) {
 		return nil, err
 	}
 	if max > 0 && info.Size() > max {
+		return nil, fmt.Errorf("file exceeds %d bytes", max)
+	}
+	return os.ReadFile(path)
+}
+
