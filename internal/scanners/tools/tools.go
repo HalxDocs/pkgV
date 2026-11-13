@@ -119,3 +119,9 @@ func discover(opts scanner.Options) []string {
 	}
 	for _, rel := range homeRel {
 		addHome(filepath.FromSlash(rel))
+	}
+	// Cursor rules are stored as one file per rule.
+	for _, root := range opts.Roots {
+		dir := filepath.Join(root, ".cursor", "rules")
+		entries, err := os.ReadDir(dir)
+		if err != nil {
