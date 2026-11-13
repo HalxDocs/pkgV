@@ -113,3 +113,9 @@ func discover(opts scanner.Options) []string {
 			add(root)
 			continue
 		}
+		for _, rel := range projectRel {
+			add(filepath.Join(root, filepath.FromSlash(rel)))
+		}
+	}
+	for _, rel := range homeRel {
+		addHome(filepath.FromSlash(rel))
