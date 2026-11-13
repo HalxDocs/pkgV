@@ -125,3 +125,9 @@ func discover(opts scanner.Options) []string {
 		dir := filepath.Join(root, ".cursor", "rules")
 		entries, err := os.ReadDir(dir)
 		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".mdc") {
+				add(filepath.Join(dir, entry.Name()))
+			}
