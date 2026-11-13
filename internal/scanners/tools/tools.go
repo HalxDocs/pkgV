@@ -72,3 +72,9 @@ func discover(opts scanner.Options) []string {
 		seen[path] = struct{}{}
 		out = append(out, path)
 	}
+	addHome := func(parts ...string) {
+		home := opts.Home
+		if home == "" {
+			home, _ = os.UserHomeDir()
+		}
+		if home == "" {
