@@ -312,3 +312,15 @@ func scanGlobal(ctx context.Context, opts scanner.Options, result *scanner.Resul
 				if err := analyzeManifest(manifestPath, opts, result); err != nil {
 					result.AddError("npm", manifestPath, err)
 					continue
+				}
+				count++
+				result.Stats.FilesScanned++
+			}
+		}
+	}
+	return count, nil
+}
+
+func jsonUnmarshal(data []byte, target any) error {
+	return json.Unmarshal(data, target)
+}
