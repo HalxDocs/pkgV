@@ -46,3 +46,11 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 			result.AddError(s.Name(), path, err)
 			continue
 		}
+		result.Stats.FilesScanned++
+		result.Stats.BytesScanned += int64(len(data))
+		result.Findings = append(result.Findings, eng.ScanFile(displayPath(path), data)...)
+		result.Findings = append(result.Findings, analyzeFile(path, data)...)
+	}
+	return result, nil
+}
+
