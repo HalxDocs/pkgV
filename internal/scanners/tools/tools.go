@@ -40,3 +40,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	for _, path := range files {
 		if ctx.Err() != nil {
 			return result, ctx.Err()
+		}
+		data, err := readLimited(path, opts.MaxFileSize)
+		if err != nil {
+			result.AddError(s.Name(), path, err)
+			continue
+		}
