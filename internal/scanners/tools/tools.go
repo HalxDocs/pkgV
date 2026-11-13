@@ -156,3 +156,9 @@ func analyzeFile(path string, data []byte) []model.Finding {
 	if strings.HasSuffix(base, ".json") || strings.HasSuffix(base, ".jsonc") {
 		if parsed, err := parseJSON(data); err == nil {
 			findings = append(findings, analyzeMCP(path, data, parsed)...)
+			findings = append(findings, analyzeJSONSettings(path, data, parsed, base)...)
+			findings = append(findings, analyzeVSCodeTasks(path, data, parsed, base)...)
+		}
+	}
+	if strings.HasSuffix(base, ".md") || strings.HasSuffix(base, ".mdc") ||
+		base == ".cursorrules" || base == ".windsurfrules" || base == "copilot-instructions.md" {
