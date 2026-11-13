@@ -143,3 +143,10 @@ func discover(opts scanner.Options) []string {
 			for _, entry := range entries {
 				if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".mdc") {
 					add(filepath.Join(home, ".cursor", "rules", entry.Name()))
+				}
+			}
+		}
+	}
+	return out
+}
+
