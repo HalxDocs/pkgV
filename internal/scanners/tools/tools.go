@@ -131,3 +131,9 @@ func discover(opts scanner.Options) []string {
 			if !entry.IsDir() && strings.HasSuffix(entry.Name(), ".mdc") {
 				add(filepath.Join(dir, entry.Name()))
 			}
+		}
+	}
+	home := opts.Home
+	if home == "" {
+		home, _ = os.UserHomeDir()
+	}
