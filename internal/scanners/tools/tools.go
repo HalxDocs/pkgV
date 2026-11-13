@@ -170,3 +170,9 @@ func analyzeFile(path string, data []byte) []model.Finding {
 	return findings
 }
 
+func parseJSON(data []byte) (any, error) {
+	trimmed := strings.TrimSpace(string(data))
+	if trimmed == "" {
+		return nil, fmt.Errorf("empty")
+	}
+	var parsed any
