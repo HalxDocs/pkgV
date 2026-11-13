@@ -101,3 +101,9 @@ func discover(opts scanner.Options) []string {
 		".config/Code/User/settings.json", ".config/Code/User/tasks.json",
 		".config/Code - OSS/User/settings.json", ".config/Code - OSS/User/tasks.json",
 		".config/opencode/opencode.json", ".config/opencode/config.json",
+		".gemini/settings.json", ".codex/config.toml",
+		".config/zed/settings.json", ".continue/config.json", ".aider.conf.yml",
+	}
+	for _, root := range opts.Roots {
+		info, err := os.Stat(root)
+		if err != nil {
