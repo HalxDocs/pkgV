@@ -206,3 +206,9 @@ func lineOfKey(data []byte, key string) int {
 	return line
 }
 
+func lineOfSubstring(data []byte, needle string) int {
+	offset := strings.Index(string(data), needle)
+	if offset < 0 {
+		return 0
+	}
+	index := textutil.NewLineIndex(data)
