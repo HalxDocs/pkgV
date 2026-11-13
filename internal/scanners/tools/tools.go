@@ -176,3 +176,9 @@ func parseJSON(data []byte) (any, error) {
 		return nil, fmt.Errorf("empty")
 	}
 	var parsed any
+	if err := json.Unmarshal(data, &parsed); err != nil {
+		return nil, err
+	}
+	return parsed, nil
+}
+
