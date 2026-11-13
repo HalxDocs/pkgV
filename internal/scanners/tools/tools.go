@@ -196,3 +196,9 @@ func finding(ruleID, title string, severity model.Severity, file string, line in
 	}
 }
 
+func lineOfKey(data []byte, key string) int {
+	offset := strings.Index(string(data), `"`+key+`"`)
+	if offset < 0 {
+		return 0
+	}
+	index := textutil.NewLineIndex(data)
