@@ -188,3 +188,11 @@ func finding(ruleID, title string, severity model.Severity, file string, line in
 		Title:      title,
 		Severity:   severity,
 		Category:   "tools",
+		Confidence: "high",
+		Scanner:    "tools",
+		File:       filepath.ToSlash(file),
+		Line:       line,
+		Message:    message,
+	}
+}
+
