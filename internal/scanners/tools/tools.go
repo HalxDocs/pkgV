@@ -216,3 +216,9 @@ func lineOfSubstring(data []byte, needle string) int {
 	return line
 }
 
+func readLimited(path string, max int64) ([]byte, error) {
+	info, err := os.Stat(path)
+	if err != nil {
+		return nil, err
+	}
+	if max > 0 && info.Size() > max {
