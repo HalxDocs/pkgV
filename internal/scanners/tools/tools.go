@@ -8,3 +8,18 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
+
+	"github.com/HalxDocs/pkgV/internal/engine"
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/textutil"
+)
+
+// Scanner inspects AI tool configuration and instruction files.
+type Scanner struct{}
+
+// Name implements scanner.Scanner.
+func (Scanner) Name() string { return "tools" }
+
+// Description implements scanner.Scanner.
