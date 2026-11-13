@@ -150,3 +150,9 @@ func discover(opts scanner.Options) []string {
 	return out
 }
 
+func analyzeFile(path string, data []byte) []model.Finding {
+	base := strings.ToLower(filepath.Base(path))
+	var findings []model.Finding
+	if strings.HasSuffix(base, ".json") || strings.HasSuffix(base, ".jsonc") {
+		if parsed, err := parseJSON(data); err == nil {
+			findings = append(findings, analyzeMCP(path, data, parsed)...)
