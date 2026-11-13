@@ -23,3 +23,8 @@ type Scanner struct{}
 func (Scanner) Name() string { return "tools" }
 
 // Description implements scanner.Scanner.
+func (Scanner) Description() string {
+	return "MCP servers, AI coding tool settings, editor tasks, and prompt injection"
+}
+
+// Scan implements scanner.Scanner.
