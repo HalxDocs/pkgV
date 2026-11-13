@@ -182,3 +182,9 @@ func parseJSON(data []byte) (any, error) {
 	return parsed, nil
 }
 
+func finding(ruleID, title string, severity model.Severity, file string, line int, message string) model.Finding {
+	return model.Finding{
+		RuleID:     ruleID,
+		Title:      title,
+		Severity:   severity,
+		Category:   "tools",
