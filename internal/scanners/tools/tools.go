@@ -60,3 +60,9 @@ func discover(opts scanner.Options) []string {
 	add := func(path string) {
 		if path == "" {
 			return
+		}
+		path = filepath.Clean(path)
+		if _, ok := seen[path]; ok {
+			return
+		}
+		info, err := os.Stat(path)
