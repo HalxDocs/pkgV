@@ -66,3 +66,9 @@ func discover(opts scanner.Options) []string {
 			return
 		}
 		info, err := os.Stat(path)
+		if err != nil || info.IsDir() {
+			return
+		}
+		seen[path] = struct{}{}
+		out = append(out, path)
+	}
