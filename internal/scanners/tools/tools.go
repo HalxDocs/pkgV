@@ -28,3 +28,9 @@ func (Scanner) Description() string {
 }
 
 // Scan implements scanner.Scanner.
+func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result, error) {
+	result := scanner.Result{}
+	eng := engine.New(opts.RuleSet, engine.Options{
+		Scanner:            s.Name(),
+		MaxFindingsPerFile: opts.MaxFindingsPerFile,
+		RedactSecrets:      opts.RedactSecrets,
