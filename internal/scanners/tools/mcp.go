@@ -42,3 +42,9 @@ func collectServers(value any, path []string) []serverEntry {
 	case map[string]any:
 		for key, child := range node {
 			lower := strings.ToLower(key)
+			if lower == "mcpservers" || lower == "servers" || lower == "mcp" || lower == "mcp_servers" {
+				if servers, ok := child.(map[string]any); ok {
+					for name, def := range servers {
+						if raw, ok := def.(map[string]any); ok && looksLikeServer(raw) {
+							entry := serverFromRaw(name, raw)
+							entry.ConfigPath = append(path, key, name)
