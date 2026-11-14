@@ -213,3 +213,8 @@ func hasUnpinnedRunner(server serverEntry) bool {
 		}
 		if base == "uvx" || base == "pipx" {
 			return !strings.Contains(arg, "==") && !strings.Contains(arg, "@")
+		}
+	}
+	return false
+}
+
