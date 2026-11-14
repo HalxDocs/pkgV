@@ -96,3 +96,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	args := strings.Join(server.Args, " ")
 	full := strings.TrimSpace(command + " " + args)
 	lower := strings.ToLower(full)
+
+	if flag := dangerousFlag(full); flag != "" {
+		findings = append(findings, finding(
+			"tools/mcp-dangerous-flag", "MCP server enables a dangerous sandbox flag", model.SeverityCritical,
+			path, line, "MCP server "+server.Name+" uses "+flag+"."))
+	}
