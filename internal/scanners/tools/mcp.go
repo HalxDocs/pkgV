@@ -120,3 +120,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	}
 	if isDownloader(command) || strings.Contains(lower, "curl |") || strings.Contains(lower, "wget |") {
 		findings = append(findings, finding(
+			"tools/mcp-download-exec", "MCP server downloads and executes remote content", model.SeverityCritical,
+			path, line, "MCP server "+server.Name+" launches a downloader or pipes remote content to a shell."))
+	}
+	if hasUnpinnedRunner(server) {
+		findings = append(findings, finding(
+			"tools/mcp-unpinned-runner", "MCP server runs an unpinned remote package", model.SeverityHigh,
