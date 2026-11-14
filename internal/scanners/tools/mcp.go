@@ -84,3 +84,9 @@ func serverFromRaw(name string, raw map[string]any) serverEntry {
 		for key, value := range env {
 			if text, ok := value.(string); ok {
 				entry.Env[key] = text
+			}
+		}
+	}
+	return entry
+}
+
