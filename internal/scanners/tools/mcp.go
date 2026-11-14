@@ -132,3 +132,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 		lowerURL := strings.ToLower(server.URL)
 		switch {
 		case strings.HasPrefix(lowerURL, "http://"):
+			findings = append(findings, finding(
+				"tools/mcp-insecure-url", "MCP server uses plaintext HTTP", model.SeverityHigh,
+				path, line, "MCP server "+server.Name+" connects to an HTTP endpoint."))
+		case strings.HasPrefix(lowerURL, "https://") && !isLocalURL(lowerURL):
+			findings = append(findings, finding(
+				"tools/mcp-remote-server", "MCP server is remote", model.SeverityMedium,
