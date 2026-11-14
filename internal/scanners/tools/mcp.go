@@ -177,3 +177,10 @@ func dangerousFlag(command string) string {
 		"--dangerously-skip-permissions", "--dangerously-bypass-approvals-and-sandbox",
 		"--yolo", "--no-sandbox", "--allow-all", "--full-auto",
 	} {
+		if strings.Contains(lower, flag) {
+			return flag
+		}
+	}
+	return ""
+}
+
