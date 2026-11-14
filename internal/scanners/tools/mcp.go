@@ -102,3 +102,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 			"tools/mcp-dangerous-flag", "MCP server enables a dangerous sandbox flag", model.SeverityCritical,
 			path, line, "MCP server "+server.Name+" uses "+flag+"."))
 	}
+	if strings.Contains(lower, "docker") {
+		switch {
+		case strings.Contains(lower, "--privileged"):
+			findings = append(findings, finding(
+				"tools/mcp-docker-privileged", "MCP server runs a privileged container", model.SeverityCritical,
+				path, line, "MCP server "+server.Name+" starts Docker with --privileged."))
