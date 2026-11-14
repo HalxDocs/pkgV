@@ -201,3 +201,9 @@ func hasUnpinnedRunner(server serverEntry) bool {
 	default:
 		return false
 	}
+	for _, arg := range all[1:] {
+		if strings.HasPrefix(arg, "-") {
+			continue
+		}
+		if base == "npx" {
+			if versionedNPMArg(arg) {
