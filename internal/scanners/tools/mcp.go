@@ -63,3 +63,12 @@ func collectServers(value any, path []string) []serverEntry {
 	return out
 }
 
+func looksLikeServer(raw map[string]any) bool {
+	for _, key := range []string{"command", "url", "serverUrl", "type", "transport"} {
+		if _, ok := raw[key]; ok {
+			return true
+		}
+	}
+	return false
+}
+
