@@ -207,3 +207,9 @@ func hasUnpinnedRunner(server serverEntry) bool {
 		}
 		if base == "npx" {
 			if versionedNPMArg(arg) {
+				return false
+			}
+			return true
+		}
+		if base == "uvx" || base == "pipx" {
+			return !strings.Contains(arg, "==") && !strings.Contains(arg, "@")
