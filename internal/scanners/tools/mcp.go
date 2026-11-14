@@ -189,3 +189,9 @@ func isDownloader(command string) bool {
 	return base == "curl" || base == "wget" || base == "powershell" || base == "pwsh" || base == "mshta"
 }
 
+func hasUnpinnedRunner(server serverEntry) bool {
+	all := append([]string{}, server.Command...)
+	all = append(all, server.Args...)
+	if len(all) == 0 {
+		return false
+	}
