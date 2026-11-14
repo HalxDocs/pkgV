@@ -54,3 +54,12 @@ func collectServers(value any, path []string) []serverEntry {
 				}
 			}
 			out = append(out, collectServers(child, append(path, key))...)
+		}
+	case []any:
+		for _, child := range node {
+			out = append(out, collectServers(child, path)...)
+		}
+	}
+	return out
+}
+
