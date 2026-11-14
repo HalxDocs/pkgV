@@ -78,3 +78,9 @@ func serverFromRaw(name string, raw map[string]any) serverEntry {
 	entry.Args = stringSlice(raw["args"])
 	entry.URL, _ = raw["url"].(string)
 	if entry.URL == "" {
+		entry.URL, _ = raw["serverUrl"].(string)
+	}
+	if env, ok := raw["env"].(map[string]any); ok {
+		for key, value := range env {
+			if text, ok := value.(string); ok {
+				entry.Env[key] = text
