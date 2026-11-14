@@ -90,3 +90,9 @@ func serverFromRaw(name string, raw map[string]any) serverEntry {
 	return entry
 }
 
+func inspectServer(path string, line int, server serverEntry) []model.Finding {
+	var findings []model.Finding
+	command := strings.Join(server.Command, " ")
+	args := strings.Join(server.Args, " ")
+	full := strings.TrimSpace(command + " " + args)
+	lower := strings.ToLower(full)
