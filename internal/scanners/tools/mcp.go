@@ -138,3 +138,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 		case strings.HasPrefix(lowerURL, "https://") && !isLocalURL(lowerURL):
 			findings = append(findings, finding(
 				"tools/mcp-remote-server", "MCP server is remote", model.SeverityMedium,
+				path, line, "MCP server "+server.Name+" sends tool calls to a remote endpoint: "+truncate(server.URL, 120)))
+		}
+	}
+	for key, value := range server.Env {
+		if looksSecretName(key) && value != "" && !looksLikePlaceholder(value) {
+			findings = append(findings, finding(
