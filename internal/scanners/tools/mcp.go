@@ -218,3 +218,9 @@ func hasUnpinnedRunner(server serverEntry) bool {
 	return false
 }
 
+func versionedNPMArg(arg string) bool {
+	if strings.HasPrefix(arg, "@") {
+		if i := strings.Index(arg[1:], "@"); i >= 0 {
+			return true
+		}
+		return false
