@@ -156,3 +156,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	if tools := stringSlice(server.Raw["allowedTools"]); len(tools) > 0 {
 		for _, tool := range tools {
 			if tool == "*" || strings.HasPrefix(tool, "Bash") {
+				findings = append(findings, finding(
+					"tools/mcp-broad-tool-allow", "MCP client grants broad shell access", model.SeverityHigh,
+					path, line, "MCP server "+server.Name+" is allowed to run arbitrary shell tools ("+truncate(tool, 60)+")."))
+				break
+			}
+		}
