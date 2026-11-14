@@ -48,3 +48,9 @@ func collectServers(value any, path []string) []serverEntry {
 						if raw, ok := def.(map[string]any); ok && looksLikeServer(raw) {
 							entry := serverFromRaw(name, raw)
 							entry.ConfigPath = append(path, key, name)
+							out = append(out, entry)
+						}
+					}
+				}
+			}
+			out = append(out, collectServers(child, append(path, key))...)
