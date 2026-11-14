@@ -162,3 +162,12 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 				break
 			}
 		}
+	}
+	if strings.HasPrefix(command, "/tmp/") || strings.HasPrefix(command, "/dev/shm/") {
+		findings = append(findings, finding(
+			"tools/mcp-temp-binary", "MCP server runs a binary from a temporary path", model.SeverityHigh,
+			path, line, "MCP server "+server.Name+" runs "+truncate(command, 100)+"."))
+	}
+	return findings
+}
+
