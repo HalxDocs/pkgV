@@ -23,3 +23,9 @@ func analyzeMCP(path string, data []byte, parsed any) []model.Finding {
 	var findings []model.Finding
 	for _, server := range servers {
 		key := server.Name + "\x00" + strings.Join(server.Command, " ") + "\x00" + server.URL
+		if _, ok := seen[key]; ok {
+			continue
+		}
+		seen[key] = struct{}{}
+		line := lineOfKey(data, server.Name)
+		if line == 0 {
