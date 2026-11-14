@@ -36,3 +36,9 @@ func analyzeMCP(path string, data []byte, parsed any) []model.Finding {
 	return findings
 }
 
+func collectServers(value any, path []string) []serverEntry {
+	var out []serverEntry
+	switch node := value.(type) {
+	case map[string]any:
+		for key, child := range node {
+			lower := strings.ToLower(key)
