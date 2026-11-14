@@ -195,3 +195,9 @@ func hasUnpinnedRunner(server serverEntry) bool {
 	if len(all) == 0 {
 		return false
 	}
+	base := strings.ToLower(filepath.Base(all[0]))
+	switch base {
+	case "npx", "uvx", "pipx":
+	default:
+		return false
+	}
