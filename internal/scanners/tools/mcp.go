@@ -150,3 +150,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	}
 	if truthy(server.Raw["dangerouslySkipPermissions"]) || truthy(server.Raw["autoApprove"]) || truthy(server.Raw["alwaysAllow"]) {
 		findings = append(findings, finding(
+			"tools/mcp-auto-approve", "MCP server auto-approves tool calls", model.SeverityHigh,
+			path, line, "MCP server "+server.Name+" is configured to approve tool calls without confirmation."))
+	}
+	if tools := stringSlice(server.Raw["allowedTools"]); len(tools) > 0 {
+		for _, tool := range tools {
+			if tool == "*" || strings.HasPrefix(tool, "Bash") {
