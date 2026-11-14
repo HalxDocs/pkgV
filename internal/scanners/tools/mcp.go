@@ -108,3 +108,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 			findings = append(findings, finding(
 				"tools/mcp-docker-privileged", "MCP server runs a privileged container", model.SeverityCritical,
 				path, line, "MCP server "+server.Name+" starts Docker with --privileged."))
+		case strings.Contains(lower, "/var/run/docker.sock"):
+			findings = append(findings, finding(
+				"tools/mcp-docker-socket", "MCP server mounts the Docker socket", model.SeverityHigh,
+				path, line, "MCP server "+server.Name+" gives the container control of the host Docker daemon."))
+		case strings.Contains(lower, "--pid=host") || strings.Contains(lower, "--network=host"):
+			findings = append(findings, finding(
