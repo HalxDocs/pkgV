@@ -29,3 +29,10 @@ func analyzeMCP(path string, data []byte, parsed any) []model.Finding {
 		seen[key] = struct{}{}
 		line := lineOfKey(data, server.Name)
 		if line == 0 {
+			line = lineOfSubstring(data, "command")
+		}
+		findings = append(findings, inspectServer(path, line, server)...)
+	}
+	return findings
+}
+
