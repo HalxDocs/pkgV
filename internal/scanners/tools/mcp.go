@@ -171,3 +171,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	return findings
 }
 
+func dangerousFlag(command string) string {
+	lower := strings.ToLower(command)
+	for _, flag := range []string{
+		"--dangerously-skip-permissions", "--dangerously-bypass-approvals-and-sandbox",
+		"--yolo", "--no-sandbox", "--allow-all", "--full-auto",
+	} {
