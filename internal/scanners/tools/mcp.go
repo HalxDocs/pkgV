@@ -228,3 +228,12 @@ func versionedNPMArg(arg string) bool {
 	return strings.Contains(arg, "@")
 }
 
+func isLocalURL(value string) bool {
+	for _, prefix := range []string{"http://localhost", "http://127.", "https://localhost", "https://127.", "http://[::1]", "https://[::1]"} {
+		if strings.HasPrefix(value, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
