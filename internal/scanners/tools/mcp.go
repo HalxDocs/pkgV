@@ -114,3 +114,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 				path, line, "MCP server "+server.Name+" gives the container control of the host Docker daemon."))
 		case strings.Contains(lower, "--pid=host") || strings.Contains(lower, "--network=host"):
 			findings = append(findings, finding(
+				"tools/mcp-host-namespace", "MCP server shares a host namespace", model.SeverityHigh,
+				path, line, "MCP server "+server.Name+" uses host PID or network namespaces."))
+		}
+	}
+	if isDownloader(command) || strings.Contains(lower, "curl |") || strings.Contains(lower, "wget |") {
+		findings = append(findings, finding(
