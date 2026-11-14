@@ -72,3 +72,9 @@ func looksLikeServer(raw map[string]any) bool {
 	return false
 }
 
+func serverFromRaw(name string, raw map[string]any) serverEntry {
+	entry := serverEntry{Name: name, Raw: raw, Env: map[string]string{}}
+	entry.Command = stringSlice(raw["command"])
+	entry.Args = stringSlice(raw["args"])
+	entry.URL, _ = raw["url"].(string)
+	if entry.URL == "" {
