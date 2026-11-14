@@ -17,3 +17,9 @@ type serverEntry struct {
 	ConfigPath []string
 }
 
+func analyzeMCP(path string, data []byte, parsed any) []model.Finding {
+	servers := collectServers(parsed, nil)
+	seen := make(map[string]struct{})
+	var findings []model.Finding
+	for _, server := range servers {
+		key := server.Name + "\x00" + strings.Join(server.Command, " ") + "\x00" + server.URL
