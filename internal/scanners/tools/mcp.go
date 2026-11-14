@@ -7,3 +7,9 @@ import (
 	"github.com/HalxDocs/pkgV/internal/model"
 )
 
+type serverEntry struct {
+	Name       string
+	Command    []string
+	Args       []string
+	URL        string
+	Env        map[string]string
