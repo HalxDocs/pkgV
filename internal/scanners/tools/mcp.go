@@ -184,3 +184,8 @@ func dangerousFlag(command string) string {
 	return ""
 }
 
+func isDownloader(command string) bool {
+	base := strings.ToLower(filepath.Base(command))
+	return base == "curl" || base == "wget" || base == "powershell" || base == "pwsh" || base == "mshta"
+}
+
