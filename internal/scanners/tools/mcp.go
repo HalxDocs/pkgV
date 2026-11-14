@@ -13,3 +13,7 @@ type serverEntry struct {
 	Args       []string
 	URL        string
 	Env        map[string]string
+	Raw        map[string]any
+	ConfigPath []string
+}
+
