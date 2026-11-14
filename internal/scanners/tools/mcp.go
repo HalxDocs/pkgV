@@ -224,3 +224,7 @@ func versionedNPMArg(arg string) bool {
 			return true
 		}
 		return false
+	}
+	return strings.Contains(arg, "@")
+}
+
