@@ -126,3 +126,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	if hasUnpinnedRunner(server) {
 		findings = append(findings, finding(
 			"tools/mcp-unpinned-runner", "MCP server runs an unpinned remote package", model.SeverityHigh,
+			path, line, "MCP server "+server.Name+" uses npx/uvx without a pinned version: "+truncate(full, 140)))
+	}
+	if server.URL != "" {
+		lowerURL := strings.ToLower(server.URL)
+		switch {
+		case strings.HasPrefix(lowerURL, "http://"):
