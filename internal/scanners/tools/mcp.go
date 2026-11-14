@@ -144,3 +144,9 @@ func inspectServer(path string, line int, server serverEntry) []model.Finding {
 	for key, value := range server.Env {
 		if looksSecretName(key) && value != "" && !looksLikePlaceholder(value) {
 			findings = append(findings, finding(
+				"tools/mcp-env-secret", "MCP server receives a secret in its environment", model.SeverityHigh,
+				path, line, "MCP server "+server.Name+" receives a credential via env var "+key+"."))
+		}
+	}
+	if truthy(server.Raw["dangerouslySkipPermissions"]) || truthy(server.Raw["autoApprove"]) || truthy(server.Raw["alwaysAllow"]) {
+		findings = append(findings, finding(
