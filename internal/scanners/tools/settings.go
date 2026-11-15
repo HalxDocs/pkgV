@@ -25,3 +25,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	}
 	if enabled, ok := root["chat.tools.autoApprove"]; ok && enabled == true {
 		findings = append(findings, finding(
+			"tools/vscode-chat-auto-approve", "VS Code chat auto-approves tools", model.SeverityHigh,
+			path, lineOfKey(data, "chat.tools.autoApprove"), "Chat tools are approved without user confirmation."))
+	}
+	for _, key := range []string{"terminal.integrated.env.linux", "terminal.integrated.env.osx", "terminal.integrated.env.windows"} {
+		if env, ok := root[key].(map[string]any); ok {
+			for name, raw := range env {
