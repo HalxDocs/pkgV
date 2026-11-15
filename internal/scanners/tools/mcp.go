@@ -237,3 +237,9 @@ func isLocalURL(value string) bool {
 	return false
 }
 
+func looksSecretName(name string) bool {
+	upper := strings.ToUpper(name)
+	for _, token := range []string{"TOKEN", "SECRET", "PASSWORD", "PASSWD", "APIKEY", "API_KEY", "PRIVATE_KEY", "CREDENTIAL"} {
+		if strings.Contains(upper, token) {
+			return true
+		}
