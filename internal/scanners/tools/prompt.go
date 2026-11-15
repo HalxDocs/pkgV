@@ -62,3 +62,11 @@ func analyzePrompt(path string, data []byte) []model.Finding {
 	}
 	commentPattern := regexp.MustCompile(`(?is)<!--.{0,400}?(ignore|instruction|system|secret|curl|exfiltrat|password).{0,400}?-->`)
 	for _, match := range commentPattern.FindAllIndex(data, 10) {
+		line, _ := lines.Position(match[0])
+		findings = append(findings, finding(
+			"tools/prompt-hidden-comment", "prompt injection: hidden HTML comment", model.SeverityHigh,
+			path, line, "HTML comment contains instruction-like text that is invisible in rendered Markdown."))
+	}
+	return findings
+}
+
