@@ -56,3 +56,9 @@ func analyzePrompt(path string, data []byte) []model.Finding {
 		}
 	}
 	if line, ok := findUnicodeControl(data); ok {
+		findings = append(findings, finding(
+			"tools/prompt-hidden-unicode", "prompt injection: hidden Unicode controls", model.SeverityHigh,
+			path, line, "Instruction file contains bidirectional or zero-width control characters that can hide text."))
+	}
+	commentPattern := regexp.MustCompile(`(?is)<!--.{0,400}?(ignore|instruction|system|secret|curl|exfiltrat|password).{0,400}?-->`)
+	for _, match := range commentPattern.FindAllIndex(data, 10) {
