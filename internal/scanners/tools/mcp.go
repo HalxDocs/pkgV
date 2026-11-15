@@ -286,3 +286,7 @@ func stringSlice(value any) []string {
 		}
 		return out
 	default:
+		return nil
+	}
+}
+
