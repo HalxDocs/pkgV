@@ -253,3 +253,9 @@ func looksLikePlaceholder(value string) bool {
 		strings.Contains(lower, "your_") || strings.Contains(lower, "changeme") || strings.Contains(lower, "placeholder")
 }
 
+func truthy(value any) bool {
+	switch v := value.(type) {
+	case bool:
+		return v
+	case string:
+		return strings.EqualFold(v, "true") || strings.EqualFold(v, "yes") || strings.EqualFold(v, "always")
