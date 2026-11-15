@@ -76,3 +76,12 @@ func findUnicodeControl(data []byte) (int, bool) {
 		r, size := utf8.DecodeRune(data)
 		if r == '\n' {
 			line++
+		}
+		if isHiddenControl(r) {
+			return line, true
+		}
+		data = data[size:]
+	}
+	return 0, false
+}
+
