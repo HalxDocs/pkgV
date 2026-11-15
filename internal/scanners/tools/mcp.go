@@ -247,3 +247,9 @@ func looksSecretName(name string) bool {
 	return false
 }
 
+func looksLikePlaceholder(value string) bool {
+	lower := strings.ToLower(value)
+	return strings.Contains(lower, "${") || strings.Contains(lower, "$") || strings.Contains(lower, "<") ||
+		strings.Contains(lower, "your_") || strings.Contains(lower, "changeme") || strings.Contains(lower, "placeholder")
+}
+
