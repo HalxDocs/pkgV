@@ -70,3 +70,9 @@ func analyzePrompt(path string, data []byte) []model.Finding {
 	return findings
 }
 
+func findUnicodeControl(data []byte) (int, bool) {
+	line := 1
+	for len(data) > 0 {
+		r, size := utf8.DecodeRune(data)
+		if r == '\n' {
+			line++
