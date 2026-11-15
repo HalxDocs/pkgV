@@ -9,3 +9,11 @@ import (
 	"github.com/HalxDocs/pkgV/internal/textutil"
 )
 
+type promptRule struct {
+	id       string
+	title    string
+	severity model.Severity
+	re       *regexp.Regexp
+	message  string
+}
+
