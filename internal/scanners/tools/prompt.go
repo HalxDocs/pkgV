@@ -50,3 +50,9 @@ func analyzePrompt(path string, data []byte) []model.Finding {
 	for _, rule := range promptRules {
 		for _, match := range rule.re.FindAllIndex(data, 20) {
 			line, _ := lines.Position(match[0])
+			finding := finding(rule.id, rule.title, rule.severity, path, line, rule.message)
+			finding.Snippet = lines.Snippet(data, match[0], 200)
+			findings = append(findings, finding)
+		}
+	}
+	if line, ok := findUnicodeControl(data); ok {
