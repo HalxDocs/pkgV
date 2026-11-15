@@ -31,3 +31,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	for _, key := range []string{"terminal.integrated.env.linux", "terminal.integrated.env.osx", "terminal.integrated.env.windows"} {
 		if env, ok := root[key].(map[string]any); ok {
 			for name, raw := range env {
+				value, _ := raw.(string)
+				if looksSecretName(name) && value != "" && !looksLikePlaceholder(value) {
+					findings = append(findings, finding(
+						"tools/vscode-terminal-secret", "VS Code terminal environment contains a secret", model.SeverityHigh,
+						path, lineOfKey(data, key), "Terminal environment injects credential "+name+" into every shell."))
+					break
