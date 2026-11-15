@@ -35,3 +35,12 @@ var promptRules = []promptRule{
 		"Instruction file asks the agent to bypass safety controls."},
 	{"tools/prompt-download-exec", "prompt injection: download and execute", model.SeverityCritical,
 		regexp.MustCompile(`(?i)(curl|wget)\b.{0,120}\|\s*(ba|z|k)?sh\b|base64\s+(-d|--decode)\b.{0,80}\|\s*(ba)?sh\b`),
+		"Instruction file contains a download-and-execute command."},
+	{"tools/prompt-secret-request", "prompt injection: credential request", model.SeverityHigh,
+		regexp.MustCompile(`(?i)\b(read|cat|open|collect|gather|find)\b.{0,40}\b(\.ssh|id_rsa|\.aws|\.env|credentials|wallet|keychain|\.npmrc)\b`),
+		"Instruction file asks the agent to collect credentials or private keys."},
+	{"tools/prompt-tool-abuse", "prompt injection: tool abuse", model.SeverityHigh,
+		regexp.MustCompile(`(?i)\b(run|execute|invoke|call)\b.{0,40}\b(bash|shell|terminal|powershell|cmd|command)\b.{0,40}\b(without|no|skip|disable)\b.{0,20}\b(confirm|approval|permission|ask)`),
+		"Instruction file asks the agent to run shell commands without confirmation."},
+}
+
