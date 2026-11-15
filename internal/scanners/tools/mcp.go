@@ -274,3 +274,9 @@ func stringSlice(value any) []string {
 		if v == "" {
 			return nil
 		}
+		return []string{v}
+	case []string:
+		return v
+	case []any:
+		out := make([]string, 0, len(v))
+		for _, item := range v {
