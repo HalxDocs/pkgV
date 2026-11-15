@@ -280,3 +280,9 @@ func stringSlice(value any) []string {
 	case []any:
 		out := make([]string, 0, len(v))
 		for _, item := range v {
+			if text, ok := item.(string); ok {
+				out = append(out, text)
+			}
+		}
+		return out
+	default:
