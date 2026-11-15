@@ -259,3 +259,12 @@ func truthy(value any) bool {
 		return v
 	case string:
 		return strings.EqualFold(v, "true") || strings.EqualFold(v, "yes") || strings.EqualFold(v, "always")
+	case []any:
+		return len(v) > 0
+	case map[string]any:
+		return len(v) > 0
+	default:
+		return false
+	}
+}
+
