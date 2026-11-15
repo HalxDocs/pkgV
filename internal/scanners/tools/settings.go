@@ -43,3 +43,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	}
 	if skip, ok := root["dangerouslySkipPermissions"]; ok && truthy(skip) {
 		findings = append(findings, finding(
+			"tools/claude-skip-permissions", "Claude Code skips permission prompts", model.SeverityCritical,
+			path, lineOfKey(data, "dangerouslySkipPermissions"), "Claude Code is configured to run tools without permission prompts."))
+	}
+	if permissions, ok := root["permissions"].(map[string]any); ok {
+		if mode, _ := permissions["defaultMode"].(string); strings.EqualFold(mode, "bypassPermissions") {
+			findings = append(findings, finding(
