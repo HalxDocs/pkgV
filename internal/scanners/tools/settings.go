@@ -49,3 +49,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	if permissions, ok := root["permissions"].(map[string]any); ok {
 		if mode, _ := permissions["defaultMode"].(string); strings.EqualFold(mode, "bypassPermissions") {
 			findings = append(findings, finding(
+				"tools/claude-bypass-mode", "Claude Code bypasses permission checks", model.SeverityCritical,
+				path, lineOfKey(data, "defaultMode"), "Claude Code defaultMode is bypassPermissions."))
+		}
+		if allowed := stringSlice(permissions["allow"]); len(allowed) > 0 {
+			for _, tool := range allowed {
+				if tool == "*" || strings.HasPrefix(tool, "Bash") {
