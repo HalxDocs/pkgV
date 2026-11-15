@@ -19,3 +19,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 			path, lineOfKey(data, "security.workspace.trust.enabled"), "Workspace trust is disabled, so untrusted repositories can run tasks and extensions."))
 	}
 	if enabled, ok := root["task.allowAutomaticTasks"]; ok && enabled == true {
+		findings = append(findings, finding(
+			"tools/vscode-auto-tasks", "VS Code runs folder tasks automatically", model.SeverityMedium,
+			path, lineOfKey(data, "task.allowAutomaticTasks"), "Automatic tasks can execute repository-controlled commands when the folder opens."))
+	}
+	if enabled, ok := root["chat.tools.autoApprove"]; ok && enabled == true {
+		findings = append(findings, finding(
