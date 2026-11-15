@@ -268,3 +268,9 @@ func truthy(value any) bool {
 	}
 }
 
+func stringSlice(value any) []string {
+	switch v := value.(type) {
+	case string:
+		if v == "" {
+			return nil
+		}
