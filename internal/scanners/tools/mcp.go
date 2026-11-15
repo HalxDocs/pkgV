@@ -243,3 +243,7 @@ func looksSecretName(name string) bool {
 		if strings.Contains(upper, token) {
 			return true
 		}
+	}
+	return false
+}
+
