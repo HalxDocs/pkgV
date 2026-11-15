@@ -61,3 +61,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 					break
 				}
 			}
+		}
+	}
+	if helper, ok := root["apiKeyHelper"].(string); ok && strings.TrimSpace(helper) != "" {
+		findings = append(findings, finding(
+			"tools/claude-api-key-helper", "Claude Code executes a credential helper", model.SeverityMedium,
+			path, lineOfKey(data, "apiKeyHelper"), "apiKeyHelper runs a command to retrieve credentials: "+truncate(helper, 100)))
