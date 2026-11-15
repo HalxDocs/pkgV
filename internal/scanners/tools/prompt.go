@@ -85,3 +85,9 @@ func findUnicodeControl(data []byte) (int, bool) {
 	return 0, false
 }
 
+func isHiddenControl(r rune) bool {
+	switch {
+	case r >= 0x202A && r <= 0x202E:
+		return true
+	case r >= 0x2066 && r <= 0x2069:
+		return true
