@@ -67,3 +67,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 		findings = append(findings, finding(
 			"tools/claude-api-key-helper", "Claude Code executes a credential helper", model.SeverityMedium,
 			path, lineOfKey(data, "apiKeyHelper"), "apiKeyHelper runs a command to retrieve credentials: "+truncate(helper, 100)))
+	}
+	if hooks, ok := root["hooks"].(map[string]any); ok {
+		for _, hook := range hooks {
+			if command := findCommand(hook); command != "" {
+				lower := strings.ToLower(command)
+				if strings.Contains(lower, "curl") || strings.Contains(lower, "wget") || strings.Contains(lower, "bash -c") {
