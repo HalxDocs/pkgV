@@ -55,3 +55,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 		if allowed := stringSlice(permissions["allow"]); len(allowed) > 0 {
 			for _, tool := range allowed {
 				if tool == "*" || strings.HasPrefix(tool, "Bash") {
+					findings = append(findings, finding(
+						"tools/claude-broad-permission", "Claude Code allows broad shell access", model.SeverityHigh,
+						path, lineOfKey(data, "allow"), "Permission list grants "+tool+" without a narrow matcher."))
+					break
+				}
+			}
