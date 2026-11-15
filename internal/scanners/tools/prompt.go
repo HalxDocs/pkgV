@@ -91,3 +91,11 @@ func isHiddenControl(r rune) bool {
 		return true
 	case r >= 0x2066 && r <= 0x2069:
 		return true
+	case r == 0x200B || r == 0x200C || r == 0x200D || r == 0xFEFF:
+		return true
+	default:
+		return false
+	}
+}
+
+var _ = strings.TrimSpace
