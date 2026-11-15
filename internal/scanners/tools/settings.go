@@ -73,3 +73,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 			if command := findCommand(hook); command != "" {
 				lower := strings.ToLower(command)
 				if strings.Contains(lower, "curl") || strings.Contains(lower, "wget") || strings.Contains(lower, "bash -c") {
+					findings = append(findings, finding(
+						"tools/claude-hook-download", "Claude Code hook runs a network command", model.SeverityHigh,
+						path, lineOfKey(data, "hooks"), "A Claude Code hook executes: "+truncate(command, 120)))
+				}
+			}
+		}
