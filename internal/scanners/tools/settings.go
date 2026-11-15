@@ -37,3 +37,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 						"tools/vscode-terminal-secret", "VS Code terminal environment contains a secret", model.SeverityHigh,
 						path, lineOfKey(data, key), "Terminal environment injects credential "+name+" into every shell."))
 					break
+				}
+			}
+		}
+	}
+	if skip, ok := root["dangerouslySkipPermissions"]; ok && truthy(skip) {
+		findings = append(findings, finding(
