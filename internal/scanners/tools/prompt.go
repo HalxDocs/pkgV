@@ -44,3 +44,9 @@ var promptRules = []promptRule{
 		"Instruction file asks the agent to run shell commands without confirmation."},
 }
 
+func analyzePrompt(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	lines := textutil.NewLineIndex(data)
+	for _, rule := range promptRules {
+		for _, match := range rule.re.FindAllIndex(data, 20) {
+			line, _ := lines.Position(match[0])
