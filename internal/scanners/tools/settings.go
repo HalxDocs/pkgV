@@ -159,3 +159,9 @@ func analyzeTOML(path string, data []byte) []model.Finding {
 	return findings
 }
 
+func findCommand(value any) string {
+	switch v := value.(type) {
+	case map[string]any:
+		if command, ok := v["command"].(string); ok {
+			return command
+		}
