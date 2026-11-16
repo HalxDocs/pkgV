@@ -46,3 +46,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 			IgnoredRules:       opts.IgnoreRules,
 		}),
 		home: opts.Home,
+	}
+	if st.home == "" {
+		st.home, _ = os.UserHomeDir()
+	}
+	checks := []func(context.Context) error{
+		st.scanShell,
