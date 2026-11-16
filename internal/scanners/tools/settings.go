@@ -165,3 +165,9 @@ func findCommand(value any) string {
 		if command, ok := v["command"].(string); ok {
 			return command
 		}
+		for _, child := range v {
+			if found := findCommand(child); found != "" {
+				return found
+			}
+		}
+	case []any:
