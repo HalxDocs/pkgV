@@ -58,3 +58,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		st.scanAutostart,
 		st.scanLaunchAgents,
 		st.scanGit,
+		st.scanEnvironment,
+		st.scanPath,
+		st.scanProcesses,
+	}
+	for _, check := range checks {
+		if ctx.Err() != nil {
