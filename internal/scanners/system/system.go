@@ -8,3 +8,17 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/HalxDocs/pkgV/internal/engine"
+	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/textutil"
+)
+
+// Scanner audits the local host configuration.
+type Scanner struct{}
+
+// Name implements scanner.Scanner.
+func (Scanner) Name() string { return "system" }
+
+// Description implements scanner.Scanner.
