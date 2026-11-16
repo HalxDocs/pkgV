@@ -22,3 +22,7 @@ type Scanner struct{}
 func (Scanner) Name() string { return "system" }
 
 // Description implements scanner.Scanner.
+func (Scanner) Description() string {
+	return "host persistence, shell startup, cron, services, SSH access, PATH, and processes"
+}
+
