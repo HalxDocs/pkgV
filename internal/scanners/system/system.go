@@ -126,3 +126,12 @@ func finding(ruleID, title string, severity model.Severity, file string, line in
 	}
 }
 
+func lineOf(data []byte, needle string) int {
+	offset := strings.Index(string(data), needle)
+	if offset < 0 {
+		return 0
+	}
+	line, _ := textutil.NewLineIndex(data).Position(offset)
+	return line
+}
+
