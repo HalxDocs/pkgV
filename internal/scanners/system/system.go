@@ -79,3 +79,9 @@ func (st *state) scanFile(path string, content func(string, []byte) []model.Find
 		return
 	}
 	max := st.opts.MaxFileSize
+	if max <= 0 {
+		max = 2 << 20
+	}
+	if info.Size() > max {
+		return
+	}
