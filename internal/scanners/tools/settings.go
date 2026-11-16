@@ -147,3 +147,9 @@ func analyzeTOML(path string, data []byte) []model.Finding {
 				"tools/codex-no-approval", "Codex approval policy is never", model.SeverityHigh,
 				path, i+1, "Codex is configured to run commands without approval."))
 		case strings.HasPrefix(lower, "sandbox_mode") && strings.Contains(lower, "danger-full-access"):
+			findings = append(findings, finding(
+				"tools/codex-full-access", "Codex sandbox disabled", model.SeverityCritical,
+				path, i+1, "Codex runs with danger-full-access, outside any sandbox."))
+		case strings.Contains(lower, "npx") && strings.Contains(lower, "-y"):
+			findings = append(findings, finding(
+				"tools/codex-unpinned-mcp", "Codex MCP server runs an unpinned npx package", model.SeverityHigh,
