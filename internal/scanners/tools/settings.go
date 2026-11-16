@@ -107,3 +107,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 	if !ok {
 		return nil
 	}
+	var findings []model.Finding
+	for _, item := range tasks {
+		task, ok := item.(map[string]any)
+		if !ok {
+			continue
+		}
