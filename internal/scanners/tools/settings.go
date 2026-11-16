@@ -135,3 +135,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 	return findings
 }
 
+func analyzeTOML(path string, data []byte) []model.Finding {
+	lines := strings.Split(string(data), "\n")
+	var findings []model.Finding
+	for i, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		lower := strings.ToLower(trimmed)
