@@ -64,3 +64,12 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	}
 	for _, check := range checks {
 		if ctx.Err() != nil {
+			return result, ctx.Err()
+		}
+		if err := check(ctx); err != nil {
+			result.AddError(s.Name(), "", err)
+		}
+	}
+	return result, nil
+}
+
