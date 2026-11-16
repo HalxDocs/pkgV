@@ -141,3 +141,9 @@ func analyzeTOML(path string, data []byte) []model.Finding {
 	for i, line := range lines {
 		trimmed := strings.TrimSpace(line)
 		lower := strings.ToLower(trimmed)
+		switch {
+		case strings.HasPrefix(lower, "approval_policy") && strings.Contains(lower, "never"):
+			findings = append(findings, finding(
+				"tools/codex-no-approval", "Codex approval policy is never", model.SeverityHigh,
+				path, i+1, "Codex is configured to run commands without approval."))
+		case strings.HasPrefix(lower, "sandbox_mode") && strings.Contains(lower, "danger-full-access"):
