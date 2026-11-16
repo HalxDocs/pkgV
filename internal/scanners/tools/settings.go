@@ -180,3 +180,9 @@ func findCommand(value any) string {
 	return ""
 }
 
+func suspiciousTaskCommand(command string) bool {
+	lower := strings.ToLower(command)
+	for _, needle := range []string{"curl", "wget", "http://", "https://", "powershell", "bash -c", "sh -c", "node -e", "python -c", "base64"} {
+		if strings.Contains(lower, needle) {
+			return true
+		}
