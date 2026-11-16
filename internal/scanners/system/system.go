@@ -73,3 +73,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	return result, nil
 }
 
+func (st *state) scanFile(path string, content func(string, []byte) []model.Finding) {
+	info, err := os.Stat(path)
+	if err != nil || !info.Mode().IsRegular() {
+		return
+	}
+	max := st.opts.MaxFileSize
