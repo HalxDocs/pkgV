@@ -101,3 +101,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 	}
 	root, ok := parsed.(map[string]any)
 	if !ok {
+		return nil
+	}
+	tasks, ok := root["tasks"].([]any)
+	if !ok {
+		return nil
+	}
