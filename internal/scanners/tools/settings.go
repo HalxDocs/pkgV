@@ -171,3 +171,12 @@ func findCommand(value any) string {
 			}
 		}
 	case []any:
+		for _, child := range v {
+			if found := findCommand(child); found != "" {
+				return found
+			}
+		}
+	}
+	return ""
+}
+
