@@ -118,3 +118,11 @@ func finding(ruleID, title string, severity model.Severity, file string, line in
 		Title:      title,
 		Severity:   severity,
 		Category:   "system",
+		Confidence: "high",
+		Scanner:    "system",
+		File:       display(file),
+		Line:       line,
+		Message:    message,
+	}
+}
+
