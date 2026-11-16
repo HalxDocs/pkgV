@@ -119,3 +119,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 		}
 		if runOn != "folderOpen" {
 			continue
+		}
+		command := strings.TrimSpace(strings.Join(append(stringSlice(task["command"]), stringSlice(task["args"])...), " "))
+		line := lineOfKey(data, "folderOpen")
+		if suspiciousTaskCommand(command) {
+			findings = append(findings, finding(
+				"tools/vscode-task-download", "VS Code task downloads or executes code on folder open", model.SeverityHigh,
