@@ -113,3 +113,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 		if !ok {
 			continue
 		}
+		runOn := ""
+		if options, ok := task["runOptions"].(map[string]any); ok {
+			runOn, _ = options["runOn"].(string)
+		}
+		if runOn != "folderOpen" {
+			continue
