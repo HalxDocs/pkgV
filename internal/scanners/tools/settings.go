@@ -131,3 +131,7 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 				"tools/vscode-task-folder-open", "VS Code task runs automatically on folder open", model.SeverityMedium,
 				path, line, "A task runs automatically when the repository is opened: "+truncate(command, 120)))
 		}
+	}
+	return findings
+}
+
