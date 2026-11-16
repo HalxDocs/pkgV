@@ -26,3 +26,11 @@ func (Scanner) Description() string {
 	return "host persistence, shell startup, cron, services, SSH access, PATH, and processes"
 }
 
+type state struct {
+	opts   scanner.Options
+	result *scanner.Result
+	eng    *engine.Engine
+	home   string
+}
+
+// Scan implements scanner.Scanner.
