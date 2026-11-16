@@ -85,3 +85,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 			if (key == "bash" || key == "*" || key == "edit") && strings.EqualFold(toString(value), "allow") {
 				findings = append(findings, finding(
 					"tools/opencode-broad-permission", "OpenCode permission is set to allow", model.SeverityHigh,
+					path, lineOfKey(data, "permission"), "Permission "+key+" is allowed without prompting."))
+			}
+		}
+	}
+	// Keep the base parameter meaningful for future config-specific checks.
+	_ = base
