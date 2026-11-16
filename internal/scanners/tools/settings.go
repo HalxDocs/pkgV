@@ -125,3 +125,9 @@ func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []mod
 		if suspiciousTaskCommand(command) {
 			findings = append(findings, finding(
 				"tools/vscode-task-download", "VS Code task downloads or executes code on folder open", model.SeverityHigh,
+				path, line, "A folderOpen task runs: "+truncate(command, 140)))
+		} else {
+			findings = append(findings, finding(
+				"tools/vscode-task-folder-open", "VS Code task runs automatically on folder open", model.SeverityMedium,
+				path, line, "A task runs automatically when the repository is opened: "+truncate(command, 120)))
+		}
