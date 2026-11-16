@@ -34,3 +34,9 @@ type state struct {
 }
 
 // Scan implements scanner.Scanner.
+func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result, error) {
+	result := scanner.Result{}
+	st := &state{
+		opts:   opts,
+		result: &result,
+		eng: engine.New(opts.RuleSet, engine.Options{
