@@ -91,3 +91,7 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	}
 	// Keep the base parameter meaningful for future config-specific checks.
 	_ = base
+	_ = filepath.Base
+	return findings
+}
+
