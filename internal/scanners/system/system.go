@@ -52,3 +52,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 	}
 	checks := []func(context.Context) error{
 		st.scanShell,
+		st.scanSSH,
+		st.scanCron,
+		st.scanSystemd,
+		st.scanAutostart,
+		st.scanLaunchAgents,
+		st.scanGit,
