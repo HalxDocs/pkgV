@@ -190,3 +190,7 @@ func suspiciousTaskCommand(command string) bool {
 	return false
 }
 
+func toString(value any) string {
+	text, _ := value.(string)
+	return text
+}
