@@ -85,3 +85,9 @@ func (st *state) scanFile(path string, content func(string, []byte) []model.Find
 	if info.Size() > max {
 		return
 	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		st.result.AddError("system", path, err)
+		return
+	}
+	st.result.Stats.FilesScanned++
