@@ -95,3 +95,9 @@ func analyzeJSONSettings(path string, data []byte, parsed any, base string) []mo
 	return findings
 }
 
+func analyzeVSCodeTasks(path string, data []byte, parsed any, base string) []model.Finding {
+	if !strings.EqualFold(filepath.Base(path), "tasks.json") && base != "tasks.json" {
+		return nil
+	}
+	root, ok := parsed.(map[string]any)
+	if !ok {
