@@ -153,3 +153,9 @@ func analyzeTOML(path string, data []byte) []model.Finding {
 		case strings.Contains(lower, "npx") && strings.Contains(lower, "-y"):
 			findings = append(findings, finding(
 				"tools/codex-unpinned-mcp", "Codex MCP server runs an unpinned npx package", model.SeverityHigh,
+				path, i+1, "Codex launches an MCP server through npx -y."))
+		}
+	}
+	return findings
+}
+
