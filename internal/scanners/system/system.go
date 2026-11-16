@@ -104,3 +104,11 @@ func (st *state) add(ruleID, title string, severity model.Severity, file string,
 		Title:      title,
 		Severity:   severity,
 		Category:   "system",
+		Confidence: "high",
+		Scanner:    "system",
+		File:       display(file),
+		Line:       line,
+		Message:    message,
+	})
+}
+
