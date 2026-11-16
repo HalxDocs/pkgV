@@ -40,3 +40,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		opts:   opts,
 		result: &result,
 		eng: engine.New(opts.RuleSet, engine.Options{
+			Scanner:            s.Name(),
+			MaxFindingsPerFile: opts.MaxFindingsPerFile,
+			RedactSecrets:      opts.RedactSecrets,
+			IgnoredRules:       opts.IgnoreRules,
+		}),
+		home: opts.Home,
