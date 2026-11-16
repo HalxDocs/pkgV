@@ -98,3 +98,9 @@ func (st *state) scanFile(path string, content func(string, []byte) []model.Find
 	}
 }
 
+func (st *state) add(ruleID, title string, severity model.Severity, file string, line int, message string) {
+	st.result.Findings = append(st.result.Findings, model.Finding{
+		RuleID:     ruleID,
+		Title:      title,
+		Severity:   severity,
+		Category:   "system",
