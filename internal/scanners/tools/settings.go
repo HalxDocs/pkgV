@@ -186,3 +186,7 @@ func suspiciousTaskCommand(command string) bool {
 		if strings.Contains(lower, needle) {
 			return true
 		}
+	}
+	return false
+}
+
