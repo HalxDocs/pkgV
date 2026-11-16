@@ -91,3 +91,10 @@ func (st *state) scanFile(path string, content func(string, []byte) []model.Find
 		return
 	}
 	st.result.Stats.FilesScanned++
+	st.result.Stats.BytesScanned += int64(len(data))
+	st.result.Findings = append(st.result.Findings, st.eng.ScanFile(display(path), data)...)
+	if content != nil {
+		st.result.Findings = append(st.result.Findings, content(path, data)...)
+	}
+}
+
