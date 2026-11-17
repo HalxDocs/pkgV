@@ -47,3 +47,9 @@ func (st *state) analyzeSSHConfig(path string, data []byte) []model.Finding {
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
 			continue
+		}
+		lower := strings.ToLower(trimmed)
+		switch {
+		case strings.HasPrefix(lower, "proxycommand") && (strings.Contains(lower, "nc ") || strings.Contains(lower, "curl") || strings.Contains(lower, "socat") || strings.Contains(lower, "bash")):
+			findings = append(findings, finding(
+				"system/ssh-proxy-command", "SSH ProxyCommand runs a network helper", model.SeverityHigh,
