@@ -41,3 +41,9 @@ func (st *state) analyzeAuthorizedKeys(path string, data []byte) []model.Finding
 	return findings
 }
 
+func (st *state) analyzeSSHConfig(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
