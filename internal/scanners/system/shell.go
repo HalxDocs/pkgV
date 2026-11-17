@@ -45,3 +45,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 				"system/shell-ld-preload", "shell startup sets LD_PRELOAD", model.SeverityCritical,
 				path, i+1, "LD_PRELOAD injects a shared library into every process started from this shell."))
 		case strings.HasPrefix(lower, "prompt_command="):
+			findings = append(findings, finding(
+				"system/shell-prompt-command", "shell startup sets PROMPT_COMMAND", model.SeverityMedium,
+				path, i+1, "PROMPT_COMMAND runs a command before every prompt."))
+		case strings.HasPrefix(lower, "node_options=") && (strings.Contains(lower, "--require") || strings.Contains(lower, "--eval")):
+			findings = append(findings, finding(
+				"system/shell-node-options", "shell startup injects NODE_OPTIONS", model.SeverityHigh,
