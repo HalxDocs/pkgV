@@ -149,3 +149,7 @@ func display(path string) string {
 	return filepath.ToSlash(abs)
 }
 
+func homeJoin(home string, parts ...string) string {
+	return filepath.Join(append([]string{home}, parts...)...)
+}
+
