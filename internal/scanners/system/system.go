@@ -166,3 +166,9 @@ func truncate(value string, max int) string {
 	return value[:max] + "..."
 }
 
+func suspiciousLine(line string) string {
+	lower := strings.ToLower(line)
+	checks := []struct {
+		needle string
+		reason string
+	}{
