@@ -21,3 +21,9 @@ func (st *state) scanShell(ctx context.Context) error {
 	return nil
 }
 
+func (st *state) analyzeShell(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	lines := strings.Split(string(data), "\n")
+	for i, line := range lines {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
