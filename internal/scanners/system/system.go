@@ -141,3 +141,11 @@ func display(path string) string {
 		return filepath.ToSlash(path)
 	}
 	cwd, err := os.Getwd()
+	if err == nil {
+		if rel, relErr := filepath.Rel(cwd, abs); relErr == nil && !strings.HasPrefix(rel, "..") {
+			return filepath.ToSlash(rel)
+		}
+	}
+	return filepath.ToSlash(abs)
+}
+
