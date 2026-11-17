@@ -33,3 +33,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 		if reason := suspiciousLine(trimmed); reason != "" {
 			findings = append(findings, finding(
 				"system/shell-download-exec", "shell startup downloads or executes code", model.SeverityHigh,
+				path, i+1, "Shell startup line "+reason+": "+truncate(trimmed, 140)))
+		}
+		switch {
+		case strings.HasPrefix(lower, "bash_env=") || strings.HasPrefix(lower, "env="):
+			findings = append(findings, finding(
+				"system/shell-bash-env", "shell startup sets BASH_ENV", model.SeverityHigh,
