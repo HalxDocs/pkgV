@@ -17,3 +17,9 @@ func (st *state) scanCron(ctx context.Context) error {
 		entries, err := os.ReadDir(dir)
 		if err != nil {
 			continue
+		}
+		for _, entry := range entries {
+			if !entry.IsDir() && !strings.HasPrefix(entry.Name(), ".") {
+				files = append(files, filepath.Join(dir, entry.Name()))
+			}
+		}
