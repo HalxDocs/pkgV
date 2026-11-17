@@ -57,3 +57,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 				findings = append(findings, finding(
 					"system/shell-unsafe-path", "shell startup prepends an unsafe PATH entry", model.SeverityHigh,
 					path, i+1, "PATH contains a temporary or current-directory entry: "+truncate(trimmed, 140)))
+			}
+		}
+		if strings.HasPrefix(lower, "alias ") && (strings.Contains(lower, "curl") || strings.Contains(lower, "wget") || strings.Contains(lower, "base64")) {
+			findings = append(findings, finding(
+				"system/shell-suspicious-alias", "shell alias hides a network command", model.SeverityMedium,
+				path, i+1, "Alias obscures a download or decoding command: "+truncate(trimmed, 140)))
