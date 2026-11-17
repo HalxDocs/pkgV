@@ -27,3 +27,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 	for i, line := range lines {
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
+			continue
+		}
+		lower := strings.ToLower(trimmed)
+		if reason := suspiciousLine(trimmed); reason != "" {
+			findings = append(findings, finding(
+				"system/shell-download-exec", "shell startup downloads or executes code", model.SeverityHigh,
