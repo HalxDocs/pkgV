@@ -39,3 +39,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 		case strings.HasPrefix(lower, "bash_env=") || strings.HasPrefix(lower, "env="):
 			findings = append(findings, finding(
 				"system/shell-bash-env", "shell startup sets BASH_ENV", model.SeverityHigh,
+				path, i+1, "BASH_ENV causes a file to be sourced by every non-interactive shell."))
+		case strings.HasPrefix(lower, "ld_preload="):
+			findings = append(findings, finding(
+				"system/shell-ld-preload", "shell startup sets LD_PRELOAD", model.SeverityCritical,
+				path, i+1, "LD_PRELOAD injects a shared library into every process started from this shell."))
+		case strings.HasPrefix(lower, "prompt_command="):
