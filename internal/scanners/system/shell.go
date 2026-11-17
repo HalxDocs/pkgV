@@ -63,3 +63,7 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 			findings = append(findings, finding(
 				"system/shell-suspicious-alias", "shell alias hides a network command", model.SeverityMedium,
 				path, i+1, "Alias obscures a download or decoding command: "+truncate(trimmed, 140)))
+		}
+	}
+	return findings
+}
