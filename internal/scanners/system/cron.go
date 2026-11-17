@@ -23,3 +23,9 @@ func (st *state) scanCron(ctx context.Context) error {
 				files = append(files, filepath.Join(dir, entry.Name()))
 			}
 		}
+	}
+	for _, path := range files {
+		st.scanFile(path, st.analyzeCron)
+	}
+	if output, ok := userCrontab(ctx); ok {
+		st.result.Stats.FilesScanned++
