@@ -190,3 +190,9 @@ func suspiciousLine(line string) string {
 		{"chmod u+s", "sets a setuid bit"},
 		{"history -c", "clears shell history"},
 		{"xmrig", "starts a cryptocurrency miner"},
+		{"stratum+tcp", "connects to a mining pool"},
+	}
+	for _, check := range checks {
+		if strings.Contains(lower, check.needle) {
+			return check.reason
+		}
