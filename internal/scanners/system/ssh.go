@@ -59,3 +59,9 @@ func (st *state) analyzeSSHConfig(path string, data []byte) []model.Finding {
 				"system/ssh-local-command", "SSH LocalCommand executes a command", model.SeverityMedium,
 				path, i+1, "LocalCommand runs locally after connecting: "+truncate(trimmed, 140)))
 		case strings.HasPrefix(lower, "stricthostkeychecking") && strings.Contains(lower, "no"):
+			findings = append(findings, finding(
+				"system/ssh-host-key-disabled", "SSH host key verification disabled", model.SeverityHigh,
+				path, i+1, "StrictHostKeyChecking=no allows man-in-the-middle attacks."))
+		case strings.HasPrefix(lower, "userknownhostsfile") && strings.Contains(lower, "/dev/null"):
+			findings = append(findings, finding(
+				"system/ssh-known-hosts-disabled", "SSH known_hosts disabled", model.SeverityHigh,
