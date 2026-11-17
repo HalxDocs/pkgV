@@ -11,3 +11,9 @@ import (
 	"github.com/HalxDocs/pkgV/internal/model"
 )
 
+func (st *state) scanCron(ctx context.Context) error {
+	files := []string{"/etc/crontab", "/etc/anacrontab"}
+	for _, dir := range []string{"/etc/cron.d", "/etc/cron.hourly", "/etc/cron.daily", "/etc/cron.weekly", "/etc/cron.monthly"} {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
