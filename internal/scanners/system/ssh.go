@@ -53,3 +53,9 @@ func (st *state) analyzeSSHConfig(path string, data []byte) []model.Finding {
 		case strings.HasPrefix(lower, "proxycommand") && (strings.Contains(lower, "nc ") || strings.Contains(lower, "curl") || strings.Contains(lower, "socat") || strings.Contains(lower, "bash")):
 			findings = append(findings, finding(
 				"system/ssh-proxy-command", "SSH ProxyCommand runs a network helper", model.SeverityHigh,
+				path, i+1, "ProxyCommand executes a helper that can be abused for tunneling: "+truncate(trimmed, 140)))
+		case strings.HasPrefix(lower, "localcommand"):
+			findings = append(findings, finding(
+				"system/ssh-local-command", "SSH LocalCommand executes a command", model.SeverityMedium,
+				path, i+1, "LocalCommand runs locally after connecting: "+truncate(trimmed, 140)))
+		case strings.HasPrefix(lower, "stricthostkeychecking") && strings.Contains(lower, "no"):
