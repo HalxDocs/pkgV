@@ -65,3 +65,10 @@ func (st *state) analyzeSSHConfig(path string, data []byte) []model.Finding {
 		case strings.HasPrefix(lower, "userknownhostsfile") && strings.Contains(lower, "/dev/null"):
 			findings = append(findings, finding(
 				"system/ssh-known-hosts-disabled", "SSH known_hosts disabled", model.SeverityHigh,
+				path, i+1, "UserKnownHostsFile=/dev/null discards host key verification state."))
+		}
+	}
+	return findings
+}
+
+var _ = os.Getenv
