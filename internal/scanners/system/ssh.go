@@ -27,3 +27,9 @@ func (st *state) analyzeAuthorizedKeys(path string, data []byte) []model.Finding
 		case strings.Contains(lower, "command="):
 			findings = append(findings, finding(
 				"system/ssh-forced-command", "authorized_keys entry forces a command", model.SeverityHigh,
+				path, i+1, "An SSH key is restricted to a forced command. Verify the command is expected."))
+		case strings.Contains(lower, "environment="):
+			findings = append(findings, finding(
+				"system/ssh-environment", "authorized_keys entry injects environment variables", model.SeverityMedium,
+				path, i+1, "An SSH key sets environment variables when it logs in."))
+		case strings.Contains(lower, "from=\"*\"") || strings.Contains(lower, "from=\"0.0.0.0/0\""):
