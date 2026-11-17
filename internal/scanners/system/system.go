@@ -196,3 +196,8 @@ func suspiciousLine(line string) string {
 		if strings.Contains(lower, check.needle) {
 			return check.reason
 		}
+	}
+	return ""
+}
+
+var _ = fmt.Sprintf
