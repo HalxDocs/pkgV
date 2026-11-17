@@ -51,3 +51,9 @@ func (st *state) analyzeShell(path string, data []byte) []model.Finding {
 		case strings.HasPrefix(lower, "node_options=") && (strings.Contains(lower, "--require") || strings.Contains(lower, "--eval")):
 			findings = append(findings, finding(
 				"system/shell-node-options", "shell startup injects NODE_OPTIONS", model.SeverityHigh,
+				path, i+1, "NODE_OPTIONS loads code into every Node.js process."))
+		case strings.HasPrefix(lower, "export path=") || strings.HasPrefix(lower, "path="):
+			if strings.Contains(lower, "/tmp") || strings.Contains(lower, "/dev/shm") || strings.Contains(lower, "path=.:") {
+				findings = append(findings, finding(
+					"system/shell-unsafe-path", "shell startup prepends an unsafe PATH entry", model.SeverityHigh,
+					path, i+1, "PATH contains a temporary or current-directory entry: "+truncate(trimmed, 140)))
