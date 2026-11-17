@@ -33,3 +33,11 @@ func (st *state) analyzeAuthorizedKeys(path string, data []byte) []model.Finding
 				"system/ssh-environment", "authorized_keys entry injects environment variables", model.SeverityMedium,
 				path, i+1, "An SSH key sets environment variables when it logs in."))
 		case strings.Contains(lower, "from=\"*\"") || strings.Contains(lower, "from=\"0.0.0.0/0\""):
+			findings = append(findings, finding(
+				"system/ssh-any-source", "authorized_keys entry accepts any source address", model.SeverityMedium,
+				path, i+1, "An SSH key is not restricted by source address."))
+		}
+	}
+	return findings
+}
+
