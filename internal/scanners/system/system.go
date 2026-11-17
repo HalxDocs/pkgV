@@ -158,3 +158,11 @@ func exists(path string) bool {
 	return err == nil && info.Mode().IsRegular()
 }
 
+func truncate(value string, max int) string {
+	value = strings.TrimSpace(value)
+	if len(value) <= max {
+		return value
+	}
+	return value[:max] + "..."
+}
+
