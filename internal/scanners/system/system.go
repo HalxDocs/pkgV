@@ -135,3 +135,9 @@ func lineOf(data []byte, needle string) int {
 	return line
 }
 
+func display(path string) string {
+	abs, err := filepath.Abs(path)
+	if err != nil {
+		return filepath.ToSlash(path)
+	}
+	cwd, err := os.Getwd()
