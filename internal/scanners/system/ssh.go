@@ -21,3 +21,9 @@ func (st *state) analyzeAuthorizedKeys(path string, data []byte) []model.Finding
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" || strings.HasPrefix(trimmed, "#") {
 			continue
+		}
+		lower := strings.ToLower(trimmed)
+		switch {
+		case strings.Contains(lower, "command="):
+			findings = append(findings, finding(
+				"system/ssh-forced-command", "authorized_keys entry forces a command", model.SeverityHigh,
