@@ -172,3 +172,9 @@ func suspiciousLine(line string) string {
 		needle string
 		reason string
 	}{
+		{"curl", "downloads remote content"},
+		{"wget", "downloads remote content"},
+		{"base64 -d", "decodes an embedded payload"},
+		{"base64 --decode", "decodes an embedded payload"},
+		{"/dev/tcp/", "opens a raw TCP connection"},
+		{"nc -e", "spawns a reverse shell with netcat"},
