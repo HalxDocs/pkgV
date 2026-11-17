@@ -153,3 +153,8 @@ func homeJoin(home string, parts ...string) string {
 	return filepath.Join(append([]string{home}, parts...)...)
 }
 
+func exists(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && info.Mode().IsRegular()
+}
+
