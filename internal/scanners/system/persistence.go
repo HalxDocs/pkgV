@@ -104,3 +104,9 @@ func (st *state) scanLaunchAgents(ctx context.Context) error {
 		if err != nil {
 			continue
 		}
+		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".plist") {
+				continue
+			}
+			st.scanFile(filepath.Join(dir, entry.Name()), st.analyzePlist)
+		}
