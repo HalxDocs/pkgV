@@ -98,3 +98,9 @@ func (st *state) scanLaunchAgents(ctx context.Context) error {
 		homeJoin(st.home, "Library", "LaunchAgents"),
 		"/Library/LaunchAgents",
 		"/Library/LaunchDaemons",
+	}
+	for _, dir := range dirs {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
