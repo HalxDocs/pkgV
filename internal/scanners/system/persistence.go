@@ -36,3 +36,9 @@ func (st *state) analyzeUnit(path string, data []byte) []model.Finding {
 		trimmed := strings.TrimSpace(line)
 		lower := strings.ToLower(trimmed)
 		if strings.HasPrefix(lower, "execstart=") || strings.HasPrefix(lower, "execstartpre=") || strings.HasPrefix(lower, "execstoppost=") {
+			command := strings.TrimSpace(trimmed[strings.Index(trimmed, "=")+1:])
+			if reason := suspiciousLine(command); reason != "" {
+				findings = append(findings, finding(
+					"system/systemd-download-exec", "systemd unit executes suspicious code", model.SeverityHigh,
+					path, i+1, "Service command "+reason+": "+truncate(command, 140)))
+			}
