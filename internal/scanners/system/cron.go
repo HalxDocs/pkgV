@@ -42,3 +42,9 @@ func userCrontab(ctx context.Context) (string, bool) {
 		return "", false
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, path, "-l")
+	cmd.Env = append(os.Environ(), "NO_COLOR=1")
+	output, err := cmd.Output()
+	if err != nil {
+		return "", false
