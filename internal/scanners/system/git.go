@@ -30,3 +30,9 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 				path, i+1, "Git will run hooks from a non-default directory: "+truncate(trimmed, 140)))
 		case strings.Contains(lower, "insteadof") && strings.Contains(lower, "http://"):
 			findings = append(findings, finding(
+				"system/git-insecure-rewrite", "git rewrites URLs to plaintext HTTP", model.SeverityHigh,
+				path, i+1, "A git insteadOf rule downgrades remote URLs to HTTP."))
+		case strings.Contains(lower, "sshcommand") && (strings.Contains(lower, "curl") || strings.Contains(lower, "nc ") || strings.Contains(lower, "bash")):
+			findings = append(findings, finding(
+				"system/git-ssh-command", "git SSH command runs a network helper", model.SeverityHigh,
+				path, i+1, "core.sshCommand is set to a suspicious helper."))
