@@ -76,3 +76,9 @@ func (st *state) analyzeDesktop(path string, data []byte) []model.Finding {
 		trimmed := strings.TrimSpace(line)
 		if !strings.HasPrefix(strings.ToLower(trimmed), "exec=") {
 			continue
+		}
+		command := strings.TrimSpace(trimmed[strings.Index(trimmed, "=")+1:])
+		if reason := suspiciousLine(command); reason != "" {
+			findings = append(findings, finding(
+				"system/autostart-download-exec", "desktop autostart executes suspicious code", model.SeverityHigh,
+				path, i+1, "Autostart command "+reason+": "+truncate(command, 140)))
