@@ -88,3 +88,7 @@ func (st *state) analyzeDesktop(path string, data []byte) []model.Finding {
 				"system/autostart-temp-binary", "desktop autostart runs from a temporary path", model.SeverityHigh,
 				path, i+1, "Autostart command references a temporary path: "+truncate(command, 140)))
 		}
+	}
+	return findings
+}
+
