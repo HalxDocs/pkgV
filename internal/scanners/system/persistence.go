@@ -132,3 +132,10 @@ func (st *state) analyzePlist(path string, data []byte) []model.Finding {
 				path, i+1, "LaunchAgent command "+reason+": "+truncate(value, 140)))
 		}
 		if strings.HasPrefix(value, "/tmp/") || strings.HasPrefix(value, "/dev/shm/") {
+			findings = append(findings, finding(
+				"system/launchd-temp-binary", "launchd job runs from a temporary path", model.SeverityHigh,
+				path, i+1, "LaunchAgent runs "+truncate(value, 140)))
+		}
+	}
+	return findings
+}
