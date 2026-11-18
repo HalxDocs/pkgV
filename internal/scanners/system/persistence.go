@@ -120,3 +120,9 @@ func (st *state) analyzePlist(path string, data []byte) []model.Finding {
 		return nil
 	}
 	var findings []model.Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if !strings.HasPrefix(trimmed, "<string>") {
+			continue
+		}
+		value := strings.TrimSuffix(strings.TrimPrefix(trimmed, "<string>"), "</string>")
