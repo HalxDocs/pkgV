@@ -48,3 +48,7 @@ func (st *state) analyzeUnit(path string, data []byte) []model.Finding {
 					path, i+1, "Service command references a temporary path: "+truncate(command, 140)))
 			}
 		}
+	}
+	return findings
+}
+
