@@ -64,3 +64,9 @@ func (st *state) scanAutostart(ctx context.Context) error {
 			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".desktop") {
 				continue
 			}
+			st.scanFile(filepath.Join(dir, entry.Name()), st.analyzeDesktop)
+		}
+	}
+	return nil
+}
+
