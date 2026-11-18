@@ -114,3 +114,9 @@ func (st *state) scanLaunchAgents(ctx context.Context) error {
 	return nil
 }
 
+func (st *state) analyzePlist(path string, data []byte) []model.Finding {
+	lower := strings.ToLower(string(data))
+	if !strings.Contains(lower, "runatload") && !strings.Contains(lower, "programarguments") {
+		return nil
+	}
+	var findings []model.Finding
