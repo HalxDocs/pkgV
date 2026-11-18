@@ -36,3 +36,9 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 			findings = append(findings, finding(
 				"system/git-ssh-command", "git SSH command runs a network helper", model.SeverityHigh,
 				path, i+1, "core.sshCommand is set to a suspicious helper."))
+		case strings.Contains(lower, "fsmonitor") && strings.Contains(trimmed, "="):
+			findings = append(findings, finding(
+				"system/git-fsmonitor", "git fsmonitor runs a command", model.SeverityMedium,
+				path, i+1, "core.fsmonitor executes a program on repository operations."))
+		case strings.Contains(lower, "helper") && strings.Contains(trimmed, "!"):
+			findings = append(findings, finding(
