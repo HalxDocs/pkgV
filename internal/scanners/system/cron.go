@@ -74,3 +74,11 @@ func (st *state) analyzeCron(path string, data []byte) []model.Finding {
 				"system/cron-suspicious-command", "cron job downloads or executes suspicious code", model.SeverityHigh,
 				path, i+1, "Cron entry "+reason+": "+truncate(trimmed, 140)))
 		}
+		if strings.Contains(lower, "/tmp/") || strings.Contains(lower, "/dev/shm/") {
+			findings = append(findings, finding(
+				"system/cron-temp-path", "cron job runs from a temporary directory", model.SeverityHigh,
+				path, i+1, "Cron entry references a temporary path: "+truncate(trimmed, 140)))
+		}
+	}
+	return findings
+}
