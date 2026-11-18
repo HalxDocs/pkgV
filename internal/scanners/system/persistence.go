@@ -70,3 +70,9 @@ func (st *state) scanAutostart(ctx context.Context) error {
 	return nil
 }
 
+func (st *state) analyzeDesktop(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if !strings.HasPrefix(strings.ToLower(trimmed), "exec=") {
+			continue
