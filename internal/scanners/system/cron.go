@@ -48,3 +48,11 @@ func userCrontab(ctx context.Context) (string, bool) {
 	output, err := cmd.Output()
 	if err != nil {
 		return "", false
+	}
+	text := string(output)
+	if strings.Contains(strings.ToLower(text), "no crontab") {
+		return "", false
+	}
+	return text, strings.TrimSpace(text) != ""
+}
+
