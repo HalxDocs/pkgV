@@ -21,3 +21,12 @@ func (st *state) scanSystemd(ctx context.Context) error {
 			continue
 		}
 		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".service") {
+				continue
+			}
+			st.scanFile(filepath.Join(dir, entry.Name()), st.analyzeUnit)
+		}
+	}
+	return nil
+}
+
