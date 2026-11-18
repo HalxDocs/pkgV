@@ -36,3 +36,9 @@ func (st *state) scanCron(ctx context.Context) error {
 	return nil
 }
 
+func userCrontab(ctx context.Context) (string, bool) {
+	path, err := exec.LookPath("crontab")
+	if err != nil {
+		return "", false
+	}
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
