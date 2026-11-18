@@ -30,3 +30,9 @@ func (st *state) scanSystemd(ctx context.Context) error {
 	return nil
 }
 
+func (st *state) analyzeUnit(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		lower := strings.ToLower(trimmed)
+		if strings.HasPrefix(lower, "execstart=") || strings.HasPrefix(lower, "execstartpre=") || strings.HasPrefix(lower, "execstoppost=") {
