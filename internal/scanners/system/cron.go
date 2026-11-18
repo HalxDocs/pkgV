@@ -56,3 +56,9 @@ func userCrontab(ctx context.Context) (string, bool) {
 	return text, strings.TrimSpace(text) != ""
 }
 
+func (st *state) analyzeCron(path string, data []byte) []model.Finding {
+	var findings []model.Finding
+	for i, line := range strings.Split(string(data), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if trimmed == "" || strings.HasPrefix(trimmed, "#") || strings.HasPrefix(strings.ToUpper(trimmed), "MAILTO") || strings.HasPrefix(strings.ToUpper(trimmed), "PATH=") {
+			continue
