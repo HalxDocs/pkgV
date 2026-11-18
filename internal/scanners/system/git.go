@@ -24,3 +24,9 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 		trimmed := strings.TrimSpace(line)
 		lower := strings.ToLower(trimmed)
 		switch {
+		case strings.HasPrefix(lower, "hookspath") && strings.Contains(trimmed, "="):
+			findings = append(findings, finding(
+				"system/git-global-hooks", "global git hooks path is configured", model.SeverityMedium,
+				path, i+1, "Git will run hooks from a non-default directory: "+truncate(trimmed, 140)))
+		case strings.Contains(lower, "insteadof") && strings.Contains(lower, "http://"):
+			findings = append(findings, finding(
