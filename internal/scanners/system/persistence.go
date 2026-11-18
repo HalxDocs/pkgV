@@ -52,3 +52,9 @@ func (st *state) analyzeUnit(path string, data []byte) []model.Finding {
 	return findings
 }
 
+func (st *state) scanAutostart(ctx context.Context) error {
+	_ = ctx
+	dirs := []string{homeJoin(st.home, ".config", "autostart"), "/etc/xdg/autostart"}
+	for _, dir := range dirs {
+		entries, err := os.ReadDir(dir)
+		if err != nil {
