@@ -110,3 +110,7 @@ func (st *state) scanLaunchAgents(ctx context.Context) error {
 			}
 			st.scanFile(filepath.Join(dir, entry.Name()), st.analyzePlist)
 		}
+	}
+	return nil
+}
+
