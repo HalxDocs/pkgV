@@ -42,3 +42,9 @@ func (st *state) analyzeUnit(path string, data []byte) []model.Finding {
 					"system/systemd-download-exec", "systemd unit executes suspicious code", model.SeverityHigh,
 					path, i+1, "Service command "+reason+": "+truncate(command, 140)))
 			}
+			if strings.Contains(lower, "/tmp/") || strings.Contains(lower, "/dev/shm/") {
+				findings = append(findings, finding(
+					"system/systemd-temp-binary", "systemd unit runs from a temporary path", model.SeverityHigh,
+					path, i+1, "Service command references a temporary path: "+truncate(command, 140)))
+			}
+		}
