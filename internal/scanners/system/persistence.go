@@ -92,3 +92,9 @@ func (st *state) analyzeDesktop(path string, data []byte) []model.Finding {
 	return findings
 }
 
+func (st *state) scanLaunchAgents(ctx context.Context) error {
+	_ = ctx
+	dirs := []string{
+		homeJoin(st.home, "Library", "LaunchAgents"),
+		"/Library/LaunchAgents",
+		"/Library/LaunchDaemons",
