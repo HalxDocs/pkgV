@@ -126,3 +126,9 @@ func (st *state) analyzePlist(path string, data []byte) []model.Finding {
 			continue
 		}
 		value := strings.TrimSuffix(strings.TrimPrefix(trimmed, "<string>"), "</string>")
+		if reason := suspiciousLine(value); reason != "" {
+			findings = append(findings, finding(
+				"system/launchd-download-exec", "launchd job executes suspicious code", model.SeverityHigh,
+				path, i+1, "LaunchAgent command "+reason+": "+truncate(value, 140)))
+		}
+		if strings.HasPrefix(value, "/tmp/") || strings.HasPrefix(value, "/dev/shm/") {
