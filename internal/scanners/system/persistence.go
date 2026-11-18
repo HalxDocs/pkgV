@@ -82,3 +82,9 @@ func (st *state) analyzeDesktop(path string, data []byte) []model.Finding {
 			findings = append(findings, finding(
 				"system/autostart-download-exec", "desktop autostart executes suspicious code", model.SeverityHigh,
 				path, i+1, "Autostart command "+reason+": "+truncate(command, 140)))
+		}
+		if strings.Contains(strings.ToLower(command), "/tmp/") || strings.Contains(strings.ToLower(command), "/dev/shm/") {
+			findings = append(findings, finding(
+				"system/autostart-temp-binary", "desktop autostart runs from a temporary path", model.SeverityHigh,
+				path, i+1, "Autostart command references a temporary path: "+truncate(command, 140)))
+		}
