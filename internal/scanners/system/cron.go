@@ -29,3 +29,10 @@ func (st *state) scanCron(ctx context.Context) error {
 	}
 	if output, ok := userCrontab(ctx); ok {
 		st.result.Stats.FilesScanned++
+		st.result.Stats.BytesScanned += int64(len(output))
+		findings := st.analyzeCron("user crontab", []byte(output))
+		st.result.Findings = append(st.result.Findings, findings...)
+	}
+	return nil
+}
+
