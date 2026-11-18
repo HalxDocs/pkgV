@@ -62,3 +62,9 @@ func (st *state) analyzeCron(path string, data []byte) []model.Finding {
 		trimmed := strings.TrimSpace(line)
 		if trimmed == "" || strings.HasPrefix(trimmed, "#") || strings.HasPrefix(strings.ToUpper(trimmed), "MAILTO") || strings.HasPrefix(strings.ToUpper(trimmed), "PATH=") {
 			continue
+		}
+		lower := strings.ToLower(trimmed)
+		if strings.HasPrefix(lower, "@reboot") {
+			findings = append(findings, finding(
+				"system/cron-reboot", "cron job runs at every boot", model.SeverityMedium,
+				path, i+1, "A cron entry runs at boot: "+truncate(trimmed, 140)))
