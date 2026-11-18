@@ -68,3 +68,9 @@ func (st *state) analyzeCron(path string, data []byte) []model.Finding {
 			findings = append(findings, finding(
 				"system/cron-reboot", "cron job runs at every boot", model.SeverityMedium,
 				path, i+1, "A cron entry runs at boot: "+truncate(trimmed, 140)))
+		}
+		if reason := suspiciousLine(trimmed); reason != "" {
+			findings = append(findings, finding(
+				"system/cron-suspicious-command", "cron job downloads or executes suspicious code", model.SeverityHigh,
+				path, i+1, "Cron entry "+reason+": "+truncate(trimmed, 140)))
+		}
