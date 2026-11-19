@@ -42,3 +42,9 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 				path, i+1, "core.fsmonitor executes a program on repository operations."))
 		case strings.Contains(lower, "helper") && strings.Contains(trimmed, "!"):
 			findings = append(findings, finding(
+				"system/git-credential-helper", "git credential helper runs a shell command", model.SeverityMedium,
+				path, i+1, "A credential helper executes an inline shell command."))
+		}
+	}
+	hooksDir := homeJoin(st.home, ".config", "git", "hooks")
+	if entries, err := os.ReadDir(hooksDir); err == nil {
