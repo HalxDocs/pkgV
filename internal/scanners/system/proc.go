@@ -22,3 +22,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 			break
 		}
 		if !entry.IsDir() {
+			continue
+		}
+		if _, err := strconv.Atoi(entry.Name()); err != nil {
+			continue
+		}
+		if entry.Name() == strconv.Itoa(os.Getpid()) {
