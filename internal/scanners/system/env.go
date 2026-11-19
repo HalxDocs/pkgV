@@ -100,3 +100,9 @@ func (st *state) scanPath(ctx context.Context) error {
 			if err != nil || !itemInfo.Mode().IsRegular() || itemInfo.Mode().Perm()&0o111 == 0 {
 				continue
 			}
+			if itemInfo.Mode().Perm()&0o002 != 0 {
+				st.add("system/path-world-writable-binary", "PATH executable is world-writable", model.SeverityCritical, filepath.Join(clean, item.Name()), 0,
+					"A local user can replace this executable.")
+				limit++
+				continue
+			}
