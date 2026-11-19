@@ -48,3 +48,9 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 	}
 	hooksDir := homeJoin(st.home, ".config", "git", "hooks")
 	if entries, err := os.ReadDir(hooksDir); err == nil {
+		for _, entry := range entries {
+			if entry.IsDir() {
+				continue
+			}
+			st.scanFile(filepath.Join(hooksDir, entry.Name()), nil)
+		}
