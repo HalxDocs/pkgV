@@ -70,3 +70,9 @@ func (st *state) scanPath(ctx context.Context) error {
 	for _, entry := range filepath.SplitList(pathValue) {
 		if entry == "" || entry == "." || !filepath.IsAbs(entry) {
 			st.add("system/path-untrusted-entry", "PATH contains an untrusted entry", model.SeverityHigh, "<environment>", 0,
+				"PATH contains "+truncate(entry, 80)+", which resolves relative to the current directory.")
+			continue
+		}
+		clean := filepath.Clean(entry)
+		if clean == "/tmp" || clean == "/var/tmp" || clean == "/dev/shm" || strings.HasPrefix(clean, "/tmp/") || strings.HasPrefix(clean, "/dev/shm/") {
+			st.add("system/path-temp-entry", "PATH contains a temporary directory", model.SeverityHigh, clean, 0,
