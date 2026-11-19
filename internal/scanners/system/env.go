@@ -88,3 +88,9 @@ func (st *state) scanPath(ctx context.Context) error {
 				"Any local user can replace executables in this directory.")
 		}
 		entries, err := os.ReadDir(clean)
+		if err != nil {
+			continue
+		}
+		limit := 0
+		for _, item := range entries {
+			if limit >= 50 {
