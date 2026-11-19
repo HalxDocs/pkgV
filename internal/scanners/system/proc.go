@@ -40,3 +40,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 		command = strings.TrimSpace(command)
 		lowerExe := strings.ToLower(exe)
 		switch {
+		case strings.Contains(lowerExe, " (deleted)"):
+			st.addProcess(entry.Name(), "system/process-deleted-binary", "process runs a deleted executable", model.SeverityHigh,
+				"The executable backing PID "+entry.Name()+" was deleted after launch, a common malware technique: "+truncate(exe, 140))
+			count++
+		case strings.HasPrefix(lowerExe, "/tmp/") || strings.HasPrefix(lowerExe, "/dev/shm/") || strings.HasPrefix(lowerExe, "/var/tmp/"):
+			st.addProcess(entry.Name(), "system/process-temp-binary", "process runs from a temporary directory", model.SeverityHigh,
