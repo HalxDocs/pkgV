@@ -51,3 +51,8 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 				st.add("system/env-python-path", "PYTHONPATH includes a temporary directory", model.SeverityHigh, "<environment>", 0,
 					"Python imports can be hijacked through "+truncate(value, 140))
 			}
+		}
+	}
+	return nil
+}
+
