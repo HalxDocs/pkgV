@@ -39,3 +39,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 			st.add("system/env-interpreter-options", key+" injects interpreter options", model.SeverityHigh, "<environment>", 0,
 				key+" can load code into every interpreter process: "+truncate(value, 140))
 		case "PYTHONSTARTUP":
+			st.add("system/env-python-startup", "PYTHONSTARTUP is set", model.SeverityMedium, "<environment>", 0,
+				"PYTHONSTARTUP executes "+truncate(value, 120)+" in interactive Python sessions.")
+		case "GIT_SSH_COMMAND":
+			if suspiciousLine(value) != "" {
+				st.add("system/env-git-ssh", "GIT_SSH_COMMAND runs suspicious code", model.SeverityHigh, "<environment>", 0,
+					"GIT_SSH_COMMAND is set to "+truncate(value, 140))
