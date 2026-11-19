@@ -17,3 +17,8 @@ import (
 var ErrFindings = errors.New("findings at or above failure threshold")
 
 // ExitError carries a process exit code through Cobra.
+type ExitError struct {
+	Code int
+	Err  error
+}
+
