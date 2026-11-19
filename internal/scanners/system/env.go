@@ -15,3 +15,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 	for _, entry := range env {
 		key, value, ok := strings.Cut(entry, "=")
 		if !ok || value == "" {
+			continue
+		}
+		lowerKey := strings.ToUpper(key)
+		switch lowerKey {
+		case "LD_PRELOAD":
+			st.add("system/env-ld-preload", "LD_PRELOAD is set in the environment", model.SeverityCritical, "<environment>", 0,
