@@ -82,3 +82,9 @@ func (st *state) scanPath(ctx context.Context) error {
 		info, err := os.Stat(clean)
 		if err != nil || !info.IsDir() {
 			continue
+		}
+		if info.Mode().Perm()&0o002 != 0 && info.Mode()&os.ModeSticky == 0 {
+			st.add("system/path-world-writable", "PATH directory is world-writable", model.SeverityHigh, clean, 0,
+				"Any local user can replace executables in this directory.")
+		}
+		entries, err := os.ReadDir(clean)
