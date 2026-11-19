@@ -46,3 +46,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 			count++
 		case strings.HasPrefix(lowerExe, "/tmp/") || strings.HasPrefix(lowerExe, "/dev/shm/") || strings.HasPrefix(lowerExe, "/var/tmp/"):
 			st.addProcess(entry.Name(), "system/process-temp-binary", "process runs from a temporary directory", model.SeverityHigh,
+				"PID "+entry.Name()+" is running "+truncate(exe, 140)+" from a temporary path.")
+			count++
+		}
+		if reason := suspiciousLine(command); reason != "" {
+			st.addProcess(entry.Name(), "system/process-suspicious-command", "process command line is suspicious", model.SeverityHigh,
+				"PID "+entry.Name()+" "+reason+": "+truncate(command, 160))
