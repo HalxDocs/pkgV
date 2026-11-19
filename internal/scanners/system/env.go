@@ -76,3 +76,9 @@ func (st *state) scanPath(ctx context.Context) error {
 		clean := filepath.Clean(entry)
 		if clean == "/tmp" || clean == "/var/tmp" || clean == "/dev/shm" || strings.HasPrefix(clean, "/tmp/") || strings.HasPrefix(clean, "/dev/shm/") {
 			st.add("system/path-temp-entry", "PATH contains a temporary directory", model.SeverityHigh, clean, 0,
+				"Executables can be planted in a world-writable temporary directory on PATH.")
+			continue
+		}
+		info, err := os.Stat(clean)
+		if err != nil || !info.IsDir() {
+			continue
