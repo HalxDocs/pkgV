@@ -21,3 +21,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 		switch lowerKey {
 		case "LD_PRELOAD":
 			st.add("system/env-ld-preload", "LD_PRELOAD is set in the environment", model.SeverityCritical, "<environment>", 0,
+				"LD_PRELOAD injects "+truncate(value, 120)+" into every process.")
+		case "BASH_ENV", "ENV":
+			st.add("system/env-bash-env", key+" is set in the environment", model.SeverityHigh, "<environment>", 0,
+				key+" causes every non-interactive shell to source "+truncate(value, 120)+".")
+		case "PROMPT_COMMAND":
+			if suspiciousLine(value) != "" {
