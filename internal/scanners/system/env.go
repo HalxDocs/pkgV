@@ -33,3 +33,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 		case "NODE_OPTIONS":
 			if strings.Contains(value, "--require") || strings.Contains(value, "--eval") {
 				st.add("system/env-node-options", "NODE_OPTIONS injects code", model.SeverityHigh, "<environment>", 0,
+					"NODE_OPTIONS loads code into every Node.js process: "+truncate(value, 140))
+			}
+		case "PERL5OPT", "RUBYOPT":
+			st.add("system/env-interpreter-options", key+" injects interpreter options", model.SeverityHigh, "<environment>", 0,
+				key+" can load code into every interpreter process: "+truncate(value, 140))
+		case "PYTHONSTARTUP":
