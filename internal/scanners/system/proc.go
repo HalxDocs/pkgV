@@ -16,3 +16,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 	if err != nil {
 		return nil
 	}
+	count := 0
+	for _, entry := range entries {
+		if count >= 50 {
+			break
+		}
+		if !entry.IsDir() {
