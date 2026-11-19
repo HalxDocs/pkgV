@@ -64,3 +64,9 @@ func (st *state) addProcess(pid, ruleID, title string, severity model.Severity, 
 		Title:      title,
 		Severity:   severity,
 		Category:   "system",
+		Confidence: "high",
+		Scanner:    "system",
+		File:       "/proc/" + pid,
+		Message:    message,
+	})
+}
