@@ -52,3 +52,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 		if reason := suspiciousLine(command); reason != "" {
 			st.addProcess(entry.Name(), "system/process-suspicious-command", "process command line is suspicious", model.SeverityHigh,
 				"PID "+entry.Name()+" "+reason+": "+truncate(command, 160))
+			count++
+		}
+	}
+	return nil
+}
+
