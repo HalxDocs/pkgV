@@ -28,3 +28,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 			continue
 		}
 		if entry.Name() == strconv.Itoa(os.Getpid()) {
+			continue // never flag pkgV itself (e.g. when run from /tmp)
+		}
+		dir := filepath.Join("/proc", entry.Name())
+		exe, err := os.Readlink(filepath.Join(dir, "exe"))
+		if err != nil {
+			continue
