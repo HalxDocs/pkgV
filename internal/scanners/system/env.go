@@ -45,3 +45,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 			if suspiciousLine(value) != "" {
 				st.add("system/env-git-ssh", "GIT_SSH_COMMAND runs suspicious code", model.SeverityHigh, "<environment>", 0,
 					"GIT_SSH_COMMAND is set to "+truncate(value, 140))
+			}
+		case "PYTHONPATH":
+			if strings.Contains(strings.ToLower(value), "/tmp") || strings.Contains(strings.ToLower(value), "/dev/shm") {
+				st.add("system/env-python-path", "PYTHONPATH includes a temporary directory", model.SeverityHigh, "<environment>", 0,
+					"Python imports can be hijacked through "+truncate(value, 140))
+			}
