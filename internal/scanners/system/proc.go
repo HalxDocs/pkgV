@@ -58,3 +58,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 	return nil
 }
 
+func (st *state) addProcess(pid, ruleID, title string, severity model.Severity, message string) {
+	st.result.Findings = append(st.result.Findings, model.Finding{
+		RuleID:     ruleID,
+		Title:      title,
+		Severity:   severity,
+		Category:   "system",
