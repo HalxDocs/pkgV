@@ -64,3 +64,9 @@ func isTrustedSystemDir(clean string) bool {
 	return false
 }
 
+func (st *state) scanPath(ctx context.Context) error {
+	_ = ctx
+	pathValue := os.Getenv("PATH")
+	for _, entry := range filepath.SplitList(pathValue) {
+		if entry == "" || entry == "." || !filepath.IsAbs(entry) {
+			st.add("system/path-untrusted-entry", "PATH contains an untrusted entry", model.SeverityHigh, "<environment>", 0,
