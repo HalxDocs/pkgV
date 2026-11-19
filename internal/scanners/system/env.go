@@ -27,3 +27,9 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 				key+" causes every non-interactive shell to source "+truncate(value, 120)+".")
 		case "PROMPT_COMMAND":
 			if suspiciousLine(value) != "" {
+				st.add("system/env-prompt-command", "PROMPT_COMMAND runs suspicious code", model.SeverityHigh, "<environment>", 0,
+					"PROMPT_COMMAND runs before every prompt: "+truncate(value, 140))
+			}
+		case "NODE_OPTIONS":
+			if strings.Contains(value, "--require") || strings.Contains(value, "--eval") {
+				st.add("system/env-node-options", "NODE_OPTIONS injects code", model.SeverityHigh, "<environment>", 0,
