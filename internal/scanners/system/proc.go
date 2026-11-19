@@ -34,3 +34,9 @@ func (st *state) scanProcesses(ctx context.Context) error {
 		exe, err := os.Readlink(filepath.Join(dir, "exe"))
 		if err != nil {
 			continue
+		}
+		cmdline, _ := os.ReadFile(filepath.Join(dir, "cmdline"))
+		command := strings.ReplaceAll(string(cmdline), "\x00", " ")
+		command = strings.TrimSpace(command)
+		lowerExe := strings.ToLower(exe)
+		switch {
