@@ -106,3 +106,12 @@ func (st *state) scanPath(ctx context.Context) error {
 				limit++
 				continue
 			}
+			if itemInfo.Mode()&(os.ModeSetuid|os.ModeSetgid) != 0 && !isTrustedSystemDir(clean) {
+				st.add("system/path-setuid-binary", "PATH executable is setuid or setgid", model.SeverityMedium, filepath.Join(clean, item.Name()), 0,
+					"Setuid binaries in a user-controlled PATH entry are unusual.")
+				limit++
+			}
+		}
+	}
+	return nil
+}
