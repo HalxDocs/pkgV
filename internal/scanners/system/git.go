@@ -54,3 +54,8 @@ func (st *state) analyzeGitConfig(path string, data []byte) []model.Finding {
 			}
 			st.scanFile(filepath.Join(hooksDir, entry.Name()), nil)
 		}
+	}
+	return findings
+}
+
+var _ = os.Getenv
