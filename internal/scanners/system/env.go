@@ -56,3 +56,11 @@ func (st *state) scanEnvironment(ctx context.Context) error {
 	return nil
 }
 
+func isTrustedSystemDir(clean string) bool {
+	switch clean {
+	case "/bin", "/sbin", "/usr/bin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin", "/opt/homebrew/bin", "/opt/homebrew/sbin":
+		return true
+	}
+	return false
+}
+
