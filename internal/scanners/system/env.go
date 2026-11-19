@@ -94,3 +94,9 @@ func (st *state) scanPath(ctx context.Context) error {
 		limit := 0
 		for _, item := range entries {
 			if limit >= 50 {
+				break
+			}
+			itemInfo, err := item.Info()
+			if err != nil || !itemInfo.Mode().IsRegular() || itemInfo.Mode().Perm()&0o111 == 0 {
+				continue
+			}
