@@ -40,3 +40,9 @@ type app struct {
 }
 
 // Execute runs the CLI and returns a process exit code.
+func Execute() int {
+	root := NewRoot()
+	err := root.Execute()
+	if err == nil {
+		return 0
+	}
