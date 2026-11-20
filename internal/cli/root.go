@@ -31,3 +31,12 @@ func (e *ExitError) Error() string {
 
 func (e *ExitError) Unwrap() error { return e.Err }
 
+type app struct {
+	configPath string
+	noColor    bool
+	verbose    bool
+	quiet      bool
+	logger     *log.Logger
+}
+
+// Execute runs the CLI and returns a process exit code.
