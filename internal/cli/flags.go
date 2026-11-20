@@ -15,3 +15,9 @@ type scanFlags struct {
 	failOn         string
 	scanners       []string
 	all            bool
+	system         bool
+	exclude        []string
+	ignorePath     []string
+	ignoreRule     []string
+	rulePaths      []string
+	baseline       string
