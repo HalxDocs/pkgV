@@ -132,3 +132,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if flags.Changed("max-findings-per-file") {
 		cfg.MaxFindingsPerFile = f.maxFindings
 	}
+	if f.includeHidden && f.excludeHidden {
+		return cfg, fmt.Errorf("--include-hidden and --exclude-hidden cannot be used together")
+	}
+	if f.includeHidden {
+		cfg.IncludeHidden = true
+	}
