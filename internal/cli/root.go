@@ -64,3 +64,9 @@ func NewRoot() *cobra.Command {
 		Use:           "pkgv",
 		Short:         "Scan repositories, npm packages, and local tools for malicious or suspicious content",
 		Long:          "pkgV is a read-only supply-chain and host compromise scanner for source trees, npm projects, AI tooling, and local system configuration.",
+		SilenceUsage:  true,
+		SilenceErrors: true,
+		Version:       version.Get().String(),
+		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
+			level := log.LevelNormal
+			if a.quiet {
