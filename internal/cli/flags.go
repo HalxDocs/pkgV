@@ -114,3 +114,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		cfg.IgnoreRules = append(cfg.IgnoreRules, f.ignoreRule...)
 	}
 	if len(f.rulePaths) > 0 {
+		cfg.Rules = append(cfg.Rules, f.rulePaths...)
+	}
+	if flags.Changed("baseline") {
+		cfg.Baseline = f.baseline
+	}
+	if flags.Changed("jobs") {
