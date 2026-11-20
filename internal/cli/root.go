@@ -76,3 +76,9 @@ func NewRoot() *cobra.Command {
 				level = log.LevelVerbose
 			}
 			if a.verbose && a.quiet {
+				return errors.New("--verbose and --quiet cannot be used together")
+			}
+			a.logger = log.New(os.Stderr, level)
+			return nil
+		},
+	}
