@@ -52,3 +52,9 @@ func Execute() int {
 			fmt.Fprintln(os.Stderr, "pkgv:", exit.Err)
 		}
 		return exit.Code
+	}
+	fmt.Fprintln(os.Stderr, "pkgv:", err)
+	return 2
+}
+
+// NewRoot builds the command tree.
