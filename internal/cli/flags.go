@@ -78,3 +78,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		return cfg, err
 	}
 	flags := cmd.Flags()
+	if flags.Changed("format") {
+		cfg.Format = strings.ToLower(f.format)
+	}
+	if flags.Changed("severity") {
+		severity, err := model.ParseSeverity(f.severity)
+		if err != nil {
