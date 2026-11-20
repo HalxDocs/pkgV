@@ -90,3 +90,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	}
 	if flags.Changed("fail-on") {
 		severity, err := model.ParseSeverity(f.failOn)
+		if err != nil {
+			return cfg, err
+		}
+		cfg.FailOn = severity
+	}
+	if flags.Changed("scanners") {
