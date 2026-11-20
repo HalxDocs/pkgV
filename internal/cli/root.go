@@ -104,3 +104,9 @@ func (a *app) loadConfig() (config.Config, string, error) {
 	if path == "" {
 		path = config.Discover(".")
 	}
+	cfg := config.Default()
+	if path != "" {
+		loaded, err := config.Load(path)
+		if err != nil {
+			if explicit {
+				return cfg, path, err
