@@ -33,3 +33,8 @@ type scanFlags struct {
 	noNpmGlobal    bool
 	output         string
 	noSummary      bool
+	noFail         bool
+	noBuiltinRules bool
+	listScanners   bool
+}
+
