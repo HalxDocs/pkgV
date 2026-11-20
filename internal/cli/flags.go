@@ -21,3 +21,9 @@ type scanFlags struct {
 	ignoreRule     []string
 	rulePaths      []string
 	baseline       string
+	jobs           int
+	maxFileSize    string
+	maxFindings    int
+	includeHidden  bool
+	excludeHidden  bool
+	noGitignore    bool
