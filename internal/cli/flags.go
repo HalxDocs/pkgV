@@ -126,3 +126,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		size, err := config.ParseByteSize(f.maxFileSize)
 		if err != nil {
 			return cfg, err
+		}
+		cfg.MaxFileSize = config.ByteSize(size)
+	}
+	if flags.Changed("max-findings-per-file") {
+		cfg.MaxFindingsPerFile = f.maxFindings
+	}
