@@ -68,3 +68,7 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	flags.BoolVar(&f.noSummary, "no-summary", false, "omit the table summary")
 	flags.BoolVar(&f.noFail, "no-fail", false, "always exit 0 when the scan completes")
 	flags.BoolVar(&f.noBuiltinRules, "no-builtin-rules", false, "use only rules supplied with --rules")
+	flags.BoolVar(&f.listScanners, "list-scanners", false, "list available scanners and exit")
+	return f
+}
+
