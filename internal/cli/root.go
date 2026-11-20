@@ -46,3 +46,9 @@ func Execute() int {
 	if err == nil {
 		return 0
 	}
+	var exit *ExitError
+	if errors.As(err, &exit) {
+		if exit.Err != nil && !errors.Is(exit.Err, ErrFindings) {
+			fmt.Fprintln(os.Stderr, "pkgv:", exit.Err)
+		}
+		return exit.Code
