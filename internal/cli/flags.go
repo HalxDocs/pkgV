@@ -108,3 +108,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		cfg.Exclude = append(cfg.Exclude, f.exclude...)
 	}
 	if len(f.ignorePath) > 0 {
+		cfg.IgnorePaths = append(cfg.IgnorePaths, f.ignorePath...)
+	}
+	if len(f.ignoreRule) > 0 {
+		cfg.IgnoreRules = append(cfg.IgnoreRules, f.ignoreRule...)
+	}
+	if len(f.rulePaths) > 0 {
