@@ -98,3 +98,9 @@ func NewRoot() *cobra.Command {
 	return root
 }
 
+func (a *app) loadConfig() (config.Config, string, error) {
+	path := a.configPath
+	explicit := path != ""
+	if path == "" {
+		path = config.Discover(".")
+	}
