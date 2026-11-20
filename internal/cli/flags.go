@@ -102,3 +102,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		cfg.Scanners = config.NormalizeScanners([]string{"all"})
 	}
 	if f.system {
+		cfg.Scanners = config.NormalizeScanners(append(cfg.Scanners, "system"))
+	}
+	if len(f.exclude) > 0 {
+		cfg.Exclude = append(cfg.Exclude, f.exclude...)
+	}
+	if len(f.ignorePath) > 0 {
