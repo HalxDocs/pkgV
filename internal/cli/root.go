@@ -70,3 +70,9 @@ func NewRoot() *cobra.Command {
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
 			level := log.LevelNormal
 			if a.quiet {
+				level = log.LevelQuiet
+			}
+			if a.verbose {
+				level = log.LevelVerbose
+			}
+			if a.verbose && a.quiet {
