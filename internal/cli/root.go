@@ -58,3 +58,9 @@ func Execute() int {
 }
 
 // NewRoot builds the command tree.
+func NewRoot() *cobra.Command {
+	a := &app{}
+	root := &cobra.Command{
+		Use:           "pkgv",
+		Short:         "Scan repositories, npm packages, and local tools for malicious or suspicious content",
+		Long:          "pkgV is a read-only supply-chain and host compromise scanner for source trees, npm projects, AI tooling, and local system configuration.",
