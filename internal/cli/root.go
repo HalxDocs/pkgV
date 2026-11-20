@@ -110,3 +110,9 @@ func (a *app) loadConfig() (config.Config, string, error) {
 		if err != nil {
 			if explicit {
 				return cfg, path, err
+			}
+			return cfg, path, fmt.Errorf("load config %s: %w", path, err)
+		}
+		cfg = loaded
+	}
+	if err := cfg.ApplyEnv(); err != nil {
