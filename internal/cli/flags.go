@@ -27,3 +27,9 @@ type scanFlags struct {
 	includeHidden  bool
 	excludeHidden  bool
 	noGitignore    bool
+	showSecrets    bool
+	redactSecrets  bool
+	npmGlobal      bool
+	noNpmGlobal    bool
+	output         string
+	noSummary      bool
