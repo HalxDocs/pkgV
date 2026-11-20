@@ -116,3 +116,10 @@ func (a *app) loadConfig() (config.Config, string, error) {
 		cfg = loaded
 	}
 	if err := cfg.ApplyEnv(); err != nil {
+		return cfg, path, err
+	}
+	cfg.NoColor = cfg.NoColor || a.noColor
+	cfg.Quiet = cfg.Quiet || a.quiet
+	cfg.Verbose = cfg.Verbose || a.verbose
+	return cfg, path, nil
+}
