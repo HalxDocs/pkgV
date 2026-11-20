@@ -96,3 +96,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		cfg.FailOn = severity
 	}
 	if flags.Changed("scanners") {
+		cfg.Scanners = config.NormalizeScanners(f.scanners)
+	}
+	if f.all {
+		cfg.Scanners = config.NormalizeScanners([]string{"all"})
+	}
+	if f.system {
