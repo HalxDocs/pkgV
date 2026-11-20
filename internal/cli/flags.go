@@ -72,3 +72,9 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	return f
 }
 
+func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config, error) {
+	cfg, _, err := a.loadConfig()
+	if err != nil {
+		return cfg, err
+	}
+	flags := cmd.Flags()
