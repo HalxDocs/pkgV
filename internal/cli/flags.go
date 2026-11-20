@@ -120,3 +120,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 		cfg.Baseline = f.baseline
 	}
 	if flags.Changed("jobs") {
+		cfg.Jobs = f.jobs
+	}
+	if flags.Changed("max-file-size") {
+		size, err := config.ParseByteSize(f.maxFileSize)
+		if err != nil {
+			return cfg, err
