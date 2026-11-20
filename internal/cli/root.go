@@ -82,3 +82,9 @@ func NewRoot() *cobra.Command {
 			return nil
 		},
 	}
+	root.SetOut(os.Stdout)
+	root.SetErr(os.Stderr)
+	root.PersistentFlags().StringVar(&a.configPath, "config", "", "path to .pkgv.yaml (default: search upward)")
+	root.PersistentFlags().BoolVar(&a.noColor, "no-color", false, "disable ANSI colors")
+	root.PersistentFlags().BoolVarP(&a.verbose, "verbose", "v", false, "verbose diagnostics")
+	root.PersistentFlags().BoolVarP(&a.quiet, "quiet", "q", false, "suppress non-essential output")
