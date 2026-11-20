@@ -44,3 +44,9 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	}
 	flags := cmd.Flags()
 	flags.StringVarP(&f.format, "format", "f", "", "output format: table, json, jsonl, sarif, markdown, csv")
+	flags.StringVarP(&f.severity, "severity", "s", "", "minimum severity to report: info, low, medium, high, critical")
+	flags.StringVar(&f.failOn, "fail-on", "", "exit 1 at or above this severity: low, medium, high, critical")
+	flags.StringSliceVar(&f.scanners, "scanners", nil, "scanners to run (comma-separated): repo,npm,tools,system")
+	flags.BoolVar(&f.all, "all", false, "run every scanner, including system")
+	flags.BoolVar(&f.system, "system", false, "add the host system scanner")
+	flags.StringSliceVar(&f.exclude, "exclude", nil, "additional glob patterns to skip")
