@@ -38,3 +38,9 @@ type scanFlags struct {
 	listScanners   bool
 }
 
+func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
+	if f == nil {
+		f = &scanFlags{}
+	}
+	flags := cmd.Flags()
+	flags.StringVarP(&f.format, "format", "f", "", "output format: table, json, jsonl, sarif, markdown, csv")
