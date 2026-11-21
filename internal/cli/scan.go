@@ -95,3 +95,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		Home:               home,
 		NpmGlobal:          cfg.NpmGlobal,
 		Verbose:            cfg.Verbose,
+		Debug:              cfg.Verbose,
+	}
+	available := map[string]scanner.Scanner{
+		"repo":   repo.Scanner{},
+		"npm":    npm.Scanner{},
+		"tools":  tools.Scanner{},
