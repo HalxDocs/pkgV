@@ -65,3 +65,9 @@ func newScanCommand(a *app) *cobra.Command {
 				}
 			}
 			return nil
+		},
+	}
+	bindScanFlags(cmd, flags)
+	return cmd
+}
+
