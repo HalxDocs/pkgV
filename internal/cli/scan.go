@@ -71,3 +71,9 @@ func newScanCommand(a *app) *cobra.Command {
 	return cmd
 }
 
+func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string, flags *scanFlags) (*model.Report, error) {
+	set, err := loadRuleSet(cfg, flags.noBuiltinRules)
+	if err != nil {
+		return nil, err
+	}
+	if a.verbose {
