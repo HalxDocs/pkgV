@@ -113,3 +113,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		}
 		if a.verbose {
 			a.logger.Verbosef("running scanner %s", name)
+		}
+		result, err := selected.Scan(ctx, opts)
+		if err != nil {
+			fatalErrors = append(fatalErrors, fmt.Errorf("%s: %w", name, err))
+			if ctx.Err() != nil {
+				return nil, ctx.Err()
