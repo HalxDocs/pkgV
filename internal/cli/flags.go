@@ -150,3 +150,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.showSecrets {
 		cfg.RedactSecrets = false
 	}
+	if f.redactSecrets {
+		cfg.RedactSecrets = true
+	}
+	if f.npmGlobal && f.noNpmGlobal {
+		return cfg, fmt.Errorf("--npm-global and --no-npm-global cannot be used together")
+	}
