@@ -119,3 +119,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 			fatalErrors = append(fatalErrors, fmt.Errorf("%s: %w", name, err))
 			if ctx.Err() != nil {
 				return nil, ctx.Err()
+			}
+			continue
+		}
+		ran++
+		rep.Findings = append(rep.Findings, result.Findings...)
+		rep.Errors = append(rep.Errors, result.Errors...)
