@@ -107,3 +107,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	var fatalErrors []error
 	ran := 0
 	for _, name := range cfg.Scanners {
+		selected, ok := available[name]
+		if !ok {
+			continue
+		}
+		if a.verbose {
+			a.logger.Verbosef("running scanner %s", name)
