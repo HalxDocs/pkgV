@@ -168,3 +168,7 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	}
 	if err := cfg.Validate(); err != nil {
 		return cfg, err
+	}
+	return cfg, nil
+}
+
