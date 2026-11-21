@@ -137,3 +137,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 			rep.Errors = append(rep.Errors, model.ScanError{Scanner: "runner", Message: err.Error()})
 		}
 	}
+	rep.Findings = report.Apply(rep.Findings, report.Options{
+		MinSeverity: cfg.Severity,
+		IgnoreRules: cfg.IgnoreRules,
+		IgnorePaths: cfg.IgnorePaths,
+	})
+	if cfg.Baseline != "" {
