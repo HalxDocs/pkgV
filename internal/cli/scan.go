@@ -101,3 +101,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		"repo":   repo.Scanner{},
 		"npm":    npm.Scanner{},
 		"tools":  tools.Scanner{},
+		"system": system.Scanner{},
+	}
+	rep := model.NewReport(version.Version, roots, cfg.Scanners)
+	var fatalErrors []error
+	ran := 0
+	for _, name := range cfg.Scanners {
