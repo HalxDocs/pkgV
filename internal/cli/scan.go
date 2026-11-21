@@ -167,3 +167,9 @@ func loadRuleSet(cfg config.Config, noBuiltin bool) (*rules.Set, error) {
 		builtin, err := rules.LoadBuiltin()
 		if err != nil {
 			return nil, fmt.Errorf("load built-in rules: %w", err)
+		}
+		set = builtin
+	}
+	if len(cfg.Rules) > 0 {
+		user, err := rules.LoadPaths(cfg.Rules)
+		if err != nil {
