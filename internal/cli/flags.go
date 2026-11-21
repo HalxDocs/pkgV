@@ -172,3 +172,12 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	return cfg, nil
 }
 
+func validateScanners(values []string) error {
+	known := map[string]struct{}{"repo": {}, "npm": {}, "tools": {}, "system": {}}
+	for _, value := range values {
+		if _, ok := known[value]; !ok {
+			return fmt.Errorf("unknown scanner %q", value)
+		}
+	}
+	return nil
+}
