@@ -14,3 +14,12 @@ import (
 	"github.com/HalxDocs/pkgV/internal/output"
 	"github.com/HalxDocs/pkgV/internal/report"
 	"github.com/HalxDocs/pkgV/internal/rules"
+	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/scanners/npm"
+	"github.com/HalxDocs/pkgV/internal/scanners/repo"
+	"github.com/HalxDocs/pkgV/internal/scanners/system"
+	"github.com/HalxDocs/pkgV/internal/scanners/tools"
+	"github.com/HalxDocs/pkgV/internal/version"
+	"github.com/spf13/cobra"
+)
+
