@@ -59,3 +59,9 @@ func newScanCommand(a *app) *cobra.Command {
 			}
 			if !flags.noFail {
 				for _, finding := range rep.Findings {
+					if finding.Severity >= cfg.FailOn {
+						return &ExitError{Code: 1, Err: ErrFindings}
+					}
+				}
+			}
+			return nil
