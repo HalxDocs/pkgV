@@ -144,3 +144,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.noGitignore {
 		cfg.RespectGitignore = false
 	}
+	if f.showSecrets && f.redactSecrets {
+		return cfg, fmt.Errorf("--show-secrets and --redact-secrets cannot be used together")
+	}
+	if f.showSecrets {
+		cfg.RedactSecrets = false
+	}
