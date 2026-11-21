@@ -143,3 +143,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		IgnorePaths: cfg.IgnorePaths,
 	})
 	if cfg.Baseline != "" {
+		loaded, err := baseline.Load(cfg.Baseline)
+		if err != nil {
+			return nil, fmt.Errorf("load baseline: %w", err)
+		}
+		removed := loaded.Filter(rep)
+		if a.verbose && removed > 0 {
