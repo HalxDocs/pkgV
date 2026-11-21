@@ -77,3 +77,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		return nil, err
 	}
 	if a.verbose {
+		a.logger.Verbosef("loaded %d rules", set.Len())
+	}
+	home, _ := os.UserHomeDir()
+	opts := scanner.Options{
+		Roots:              roots,
+		Exclude:            cfg.Exclude,
