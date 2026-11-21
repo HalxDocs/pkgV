@@ -29,3 +29,9 @@ func newScanCommand(a *app) *cobra.Command {
 		Use:   "scan [path...]",
 		Short: "Scan repositories and the local host for suspicious content",
 		Long:  "Scan source trees, npm projects, AI tool configuration, and optional host-level persistence for malicious or suspicious indicators. The scan is read-only and never executes project code.",
+		Args:  cobra.ArbitraryArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			if flags.listScanners {
+				for _, name := range scanner.Names {
+					fmt.Fprintln(cmd.OutOrStdout(), name)
+				}
