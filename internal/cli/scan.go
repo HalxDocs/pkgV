@@ -179,3 +179,9 @@ func loadRuleSet(cfg config.Config, noBuiltin bool) (*rules.Set, error) {
 			return nil, err
 		}
 	}
+	if set.Len() == 0 {
+		return nil, fmt.Errorf("no rules loaded")
+	}
+	return set, nil
+}
+
