@@ -155,3 +155,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	rep.Finalize()
 	for _, scanErr := range rep.Errors {
 		if a.verbose {
+			a.logger.Verbosef("scan error [%s] %s: %s", scanErr.Scanner, scanErr.Path, scanErr.Message)
+		}
+	}
+	return rep, nil
+}
+
