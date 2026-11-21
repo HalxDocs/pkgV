@@ -47,3 +47,9 @@ func newScanCommand(a *app) *cobra.Command {
 			}
 			for i, root := range roots {
 				roots[i] = config.ExpandHome(root)
+			}
+			ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
+			defer stop()
+			rep, err := executeScan(ctx, a, cfg, roots, flags)
+			if err != nil {
+				return err
