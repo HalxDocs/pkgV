@@ -131,3 +131,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	}
 	if ran == 0 && len(fatalErrors) > 0 {
 		return nil, fatalErrors[0]
+	}
+	if len(fatalErrors) > 0 {
+		for _, err := range fatalErrors {
+			rep.Errors = append(rep.Errors, model.ScanError{Scanner: "runner", Message: err.Error()})
+		}
+	}
