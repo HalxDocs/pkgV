@@ -138,3 +138,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.includeHidden {
 		cfg.IncludeHidden = true
 	}
+	if f.excludeHidden {
+		cfg.IncludeHidden = false
+	}
+	if f.noGitignore {
+		cfg.RespectGitignore = false
+	}
