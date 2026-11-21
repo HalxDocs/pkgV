@@ -53,3 +53,9 @@ func newScanCommand(a *app) *cobra.Command {
 			rep, err := executeScan(ctx, a, cfg, roots, flags)
 			if err != nil {
 				return err
+			}
+			if err := writeReport(cmd, a, cfg, rep, flags); err != nil {
+				return err
+			}
+			if !flags.noFail {
+				for _, finding := range rep.Findings {
