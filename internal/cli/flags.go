@@ -162,3 +162,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.noNpmGlobal {
 		cfg.NpmGlobal = false
 	}
+	cfg.Scanners = config.NormalizeScanners(cfg.Scanners)
+	if err := validateScanners(cfg.Scanners); err != nil {
+		return cfg, err
+	}
+	if err := cfg.Validate(); err != nil {
+		return cfg, err
