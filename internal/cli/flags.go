@@ -156,3 +156,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.npmGlobal && f.noNpmGlobal {
 		return cfg, fmt.Errorf("--npm-global and --no-npm-global cannot be used together")
 	}
+	if f.npmGlobal {
+		cfg.NpmGlobal = true
+	}
+	if f.noNpmGlobal {
+		cfg.NpmGlobal = false
+	}
