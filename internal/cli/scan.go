@@ -41,3 +41,9 @@ func newScanCommand(a *app) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			roots := args
+			if len(roots) == 0 {
+				roots = []string{"."}
+			}
+			for i, root := range roots {
+				roots[i] = config.ExpandHome(root)
