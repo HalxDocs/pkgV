@@ -149,3 +149,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		}
 		removed := loaded.Filter(rep)
 		if a.verbose && removed > 0 {
+			a.logger.Verbosef("baseline suppressed %d findings", removed)
+		}
+	}
+	rep.Finalize()
+	for _, scanErr := range rep.Errors {
+		if a.verbose {
