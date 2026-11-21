@@ -185,3 +185,9 @@ func loadRuleSet(cfg config.Config, noBuiltin bool) (*rules.Set, error) {
 	return set, nil
 }
 
+func writeReport(cmd *cobra.Command, a *app, cfg config.Config, rep *model.Report, flags *scanFlags) error {
+	writer := cmd.OutOrStdout()
+	var file *os.File
+	if flags.output != "" {
+		path := config.ExpandHome(flags.output)
+		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
