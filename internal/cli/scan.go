@@ -35,3 +35,9 @@ func newScanCommand(a *app) *cobra.Command {
 				for _, name := range scanner.Names {
 					fmt.Fprintln(cmd.OutOrStdout(), name)
 				}
+				return nil
+			}
+			cfg, err := a.resolveScanConfig(cmd, flags)
+			if err != nil {
+				return err
+			}
