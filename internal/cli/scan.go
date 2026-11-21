@@ -173,3 +173,9 @@ func loadRuleSet(cfg config.Config, noBuiltin bool) (*rules.Set, error) {
 	if len(cfg.Rules) > 0 {
 		user, err := rules.LoadPaths(cfg.Rules)
 		if err != nil {
+			return nil, fmt.Errorf("load user rules: %w", err)
+		}
+		if err := set.Merge(user); err != nil {
+			return nil, err
+		}
+	}
