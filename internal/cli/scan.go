@@ -161,3 +161,9 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	return rep, nil
 }
 
+func loadRuleSet(cfg config.Config, noBuiltin bool) (*rules.Set, error) {
+	set := rules.NewSet()
+	if !noBuiltin {
+		builtin, err := rules.LoadBuiltin()
+		if err != nil {
+			return nil, fmt.Errorf("load built-in rules: %w", err)
