@@ -51,3 +51,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 	var paths []string
 	cmd := &cobra.Command{
 		Use:   "list",
+		Short: "List loaded rules",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			set, err := loadRulesForInspection(a, paths, noBuiltin)
+			if err != nil {
+				return err
+			}
