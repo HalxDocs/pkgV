@@ -13,3 +13,9 @@ import (
 	"github.com/spf13/cobra"
 )
 
+func newRulesCommand(a *app) *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "rules",
+		Short: "Inspect and validate detection rules",
+	}
+	cmd.AddCommand(newRulesListCommand(a))
