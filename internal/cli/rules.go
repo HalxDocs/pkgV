@@ -81,3 +81,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 						}
 					}
 					if !found {
+						continue
+					}
+				}
+				selected = append(selected, r)
+			}
+			sort.Slice(selected, func(i, j int) bool { return selected[i].ID < selected[j].ID })
