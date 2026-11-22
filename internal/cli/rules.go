@@ -188,3 +188,11 @@ func newRulesValidateCommand(a *app) *cobra.Command {
 			set, err := loadRulesForInspection(a, args, noBuiltin)
 			if err != nil {
 				return err
+			}
+			fmt.Fprintf(cmd.OutOrStdout(), "OK: %d rules across %d categories\n", set.Len(), len(set.Categories()))
+			return nil
+		},
+	}
+	cmd.Flags().BoolVar(&noBuiltin, "no-builtin-rules", false, "validate only the supplied paths")
+	return cmd
+}
