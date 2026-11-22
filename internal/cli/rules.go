@@ -105,3 +105,7 @@ func newRulesListCommand(a *app) *cobra.Command {
 	cmd.Flags().StringVar(&tag, "tag", "", "filter by tag")
 	cmd.Flags().BoolVar(&asJSON, "json", false, "output JSON")
 	cmd.Flags().StringSliceVar(&paths, "rules", nil, "additional rule files or directories")
+	cmd.Flags().BoolVar(&noBuiltin, "no-builtin-rules", false, "do not load built-in rules")
+	return cmd
+}
+
