@@ -139,3 +139,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 			fmt.Fprintf(out, "Type:        %s\n", r.Type)
 			fmt.Fprintf(out, "Description: %s\n", r.Description)
 			if r.Pattern != "" {
+				fmt.Fprintf(out, "Pattern:     %s\n", r.Pattern)
+			}
+			for i, pattern := range r.Patterns {
+				fmt.Fprintf(out, "Pattern[%d]:  %s\n", i, pattern)
+			}
+			if r.Mode != "" {
