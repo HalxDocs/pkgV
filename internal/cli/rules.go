@@ -45,3 +45,9 @@ func loadRulesForInspection(a *app, paths []string, noBuiltin bool) (*rules.Set,
 	return set, nil
 }
 
+func newRulesListCommand(a *app) *cobra.Command {
+	var category, severity, tag string
+	var asJSON, noBuiltin bool
+	var paths []string
+	cmd := &cobra.Command{
+		Use:   "list",
