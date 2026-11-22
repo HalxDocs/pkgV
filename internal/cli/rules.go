@@ -127,3 +127,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 			r := compiled.Rule
 			if asJSON {
 				encoder := json.NewEncoder(cmd.OutOrStdout())
+				encoder.SetIndent("", "  ")
+				return encoder.Encode(r)
+			}
+			out := cmd.OutOrStdout()
+			fmt.Fprintf(out, "ID:          %s\n", r.ID)
+			fmt.Fprintf(out, "Title:       %s\n", r.Title)
