@@ -19,3 +19,8 @@ func newRulesCommand(a *app) *cobra.Command {
 		Short: "Inspect and validate detection rules",
 	}
 	cmd.AddCommand(newRulesListCommand(a))
+	cmd.AddCommand(newRulesExplainCommand(a))
+	cmd.AddCommand(newRulesValidateCommand(a))
+	return cmd
+}
+
