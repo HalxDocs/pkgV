@@ -57,3 +57,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			var selected []*rule.Rule
+			for _, compiled := range set.Rules {
+				r := compiled.Rule
+				if category != "" && !strings.EqualFold(r.Category, category) {
+					continue
+				}
