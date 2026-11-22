@@ -176,3 +176,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 	return cmd
 }
 
+func newRulesValidateCommand(a *app) *cobra.Command {
+	var noBuiltin bool
+	cmd := &cobra.Command{
+		Use:   "validate [path...]",
+		Short: "Validate rule files",
+		RunE: func(cmd *cobra.Command, args []string) error {
