@@ -121,3 +121,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				return err
 			}
 			compiled, ok := set.Get(args[0])
+			if !ok {
+				return fmt.Errorf("rule %q not found", args[0])
+			}
+			r := compiled.Rule
+			if asJSON {
+				encoder := json.NewEncoder(cmd.OutOrStdout())
