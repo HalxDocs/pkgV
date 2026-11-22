@@ -182,3 +182,9 @@ func newRulesValidateCommand(a *app) *cobra.Command {
 		Use:   "validate [path...]",
 		Short: "Validate rule files",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			if len(args) == 0 && noBuiltin {
+				return fmt.Errorf("provide at least one rule path")
+			}
+			set, err := loadRulesForInspection(a, args, noBuiltin)
+			if err != nil {
+				return err
