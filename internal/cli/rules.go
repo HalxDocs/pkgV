@@ -93,3 +93,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 				return encoder.Encode(selected)
 			}
 			writer := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
+			fmt.Fprintln(writer, "SEVERITY\tCATEGORY\tID\tTITLE")
+			for _, r := range selected {
+				fmt.Fprintf(writer, "%s\t%s\t%s\t%s\n", strings.ToUpper(r.Severity.String()), r.Category, r.ID, r.Title)
+			}
+			return writer.Flush()
+		},
