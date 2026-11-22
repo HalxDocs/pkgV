@@ -36,3 +36,12 @@ func loadRulesForInspection(a *app, paths []string, noBuiltin bool) (*rules.Set,
 	if len(paths) > 0 {
 		user, err := rules.LoadPaths(paths)
 		if err != nil {
+			return nil, err
+		}
+		if err := set.Merge(user); err != nil {
+			return nil, err
+		}
+	}
+	return set, nil
+}
+
