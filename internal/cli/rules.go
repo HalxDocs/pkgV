@@ -69,3 +69,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 						return err
 					}
 					if r.Severity != want {
+						continue
+					}
+				}
+				if tag != "" {
+					found := false
+					for _, item := range r.Tags {
