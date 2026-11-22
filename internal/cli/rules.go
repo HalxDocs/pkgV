@@ -151,3 +151,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "Entropy:     >= %.2f\n", r.MinEntropy)
 			}
 			if len(r.Paths.Include) > 0 {
+				fmt.Fprintf(out, "Paths:       %s\n", r.Paths.Describe())
+			}
+			if len(r.FileTypes) > 0 {
+				fmt.Fprintf(out, "File types:  %s\n", strings.Join(r.FileTypes, ", "))
+			}
+			if len(r.Keywords) > 0 {
