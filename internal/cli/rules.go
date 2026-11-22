@@ -24,3 +24,9 @@ func newRulesCommand(a *app) *cobra.Command {
 	return cmd
 }
 
+func loadRulesForInspection(a *app, paths []string, noBuiltin bool) (*rules.Set, error) {
+	set := rules.NewSet()
+	if !noBuiltin {
+		builtin, err := rules.LoadBuiltin()
+		if err != nil {
+			return nil, err
