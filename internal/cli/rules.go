@@ -99,3 +99,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 			}
 			return writer.Flush()
 		},
+	}
+	cmd.Flags().StringVar(&category, "category", "", "filter by category")
+	cmd.Flags().StringVar(&severity, "severity", "", "filter by exact severity")
+	cmd.Flags().StringVar(&tag, "tag", "", "filter by tag")
+	cmd.Flags().BoolVar(&asJSON, "json", false, "output JSON")
+	cmd.Flags().StringSliceVar(&paths, "rules", nil, "additional rule files or directories")
