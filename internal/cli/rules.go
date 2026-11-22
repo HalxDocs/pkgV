@@ -157,3 +157,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "File types:  %s\n", strings.Join(r.FileTypes, ", "))
 			}
 			if len(r.Keywords) > 0 {
+				fmt.Fprintf(out, "Keywords:    %s\n", strings.Join(r.Keywords, ", "))
+			}
+			if len(r.Tags) > 0 {
+				fmt.Fprintf(out, "Tags:        %s\n", strings.Join(r.Tags, ", "))
+			}
+			if r.Remediation != "" {
