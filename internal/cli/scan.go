@@ -203,3 +203,9 @@ func writeReport(cmd *cobra.Command, a *app, cfg config.Config, rep *model.Repor
 	}
 	color := !cfg.NoColor && output.IsTerminal(writer) && cfg.Format == "table"
 	if err := output.Write(rep, output.Options{
+		Format:    cfg.Format,
+		Writer:    writer,
+		Color:     color,
+		NoSummary: flags.noSummary,
+		Quiet:     cfg.Quiet,
+	}); err != nil {
