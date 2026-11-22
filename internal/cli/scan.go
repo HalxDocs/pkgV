@@ -197,3 +197,9 @@ func writeReport(cmd *cobra.Command, a *app, cfg config.Config, rep *model.Repor
 		if err != nil {
 			return err
 		}
+		file = created
+		writer = file
+		defer file.Close()
+	}
+	color := !cfg.NoColor && output.IsTerminal(writer) && cfg.Format == "table"
+	if err := output.Write(rep, output.Options{
