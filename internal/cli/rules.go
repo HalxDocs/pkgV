@@ -75,3 +75,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 				if tag != "" {
 					found := false
 					for _, item := range r.Tags {
+						if strings.EqualFold(item, tag) {
+							found = true
+							break
+						}
+					}
+					if !found {
