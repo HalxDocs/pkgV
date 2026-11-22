@@ -145,3 +145,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "Pattern[%d]:  %s\n", i, pattern)
 			}
 			if r.Mode != "" {
+				fmt.Fprintf(out, "Mode:        %s\n", r.Mode)
+			}
+			if r.MinEntropy > 0 {
+				fmt.Fprintf(out, "Entropy:     >= %.2f\n", r.MinEntropy)
+			}
+			if len(r.Paths.Include) > 0 {
