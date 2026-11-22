@@ -133,3 +133,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 			out := cmd.OutOrStdout()
 			fmt.Fprintf(out, "ID:          %s\n", r.ID)
 			fmt.Fprintf(out, "Title:       %s\n", r.Title)
+			fmt.Fprintf(out, "Severity:    %s\n", r.Severity)
+			fmt.Fprintf(out, "Category:    %s\n", r.Category)
+			fmt.Fprintf(out, "Confidence:  %s\n", r.Confidence)
+			fmt.Fprintf(out, "Type:        %s\n", r.Type)
+			fmt.Fprintf(out, "Description: %s\n", r.Description)
+			if r.Pattern != "" {
