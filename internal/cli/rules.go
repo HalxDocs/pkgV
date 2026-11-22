@@ -87,3 +87,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 				selected = append(selected, r)
 			}
 			sort.Slice(selected, func(i, j int) bool { return selected[i].ID < selected[j].ID })
+			if asJSON {
+				encoder := json.NewEncoder(cmd.OutOrStdout())
+				encoder.SetIndent("", "  ")
+				return encoder.Encode(selected)
+			}
+			writer := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
