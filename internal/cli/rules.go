@@ -169,3 +169,10 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "Reference:   %s\n", ref)
 			}
 			fmt.Fprintf(out, "Source:      %s\n", r.Source)
+			return nil
+		},
+	}
+	cmd.Flags().BoolVar(&asJSON, "json", false, "output JSON")
+	return cmd
+}
+
