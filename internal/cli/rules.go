@@ -30,3 +30,9 @@ func loadRulesForInspection(a *app, paths []string, noBuiltin bool) (*rules.Set,
 		builtin, err := rules.LoadBuiltin()
 		if err != nil {
 			return nil, err
+		}
+		set = builtin
+	}
+	if len(paths) > 0 {
+		user, err := rules.LoadPaths(paths)
+		if err != nil {
