@@ -63,3 +63,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 				if category != "" && !strings.EqualFold(r.Category, category) {
 					continue
 				}
+				if severity != "" {
+					want, err := model.ParseSeverity(severity)
+					if err != nil {
+						return err
+					}
+					if r.Severity != want {
