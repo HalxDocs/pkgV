@@ -109,3 +109,9 @@ func newRulesListCommand(a *app) *cobra.Command {
 	return cmd
 }
 
+func newRulesExplainCommand(a *app) *cobra.Command {
+	var asJSON bool
+	cmd := &cobra.Command{
+		Use:   "explain <rule-id>",
+		Short: "Show one rule in detail",
+		Args:  cobra.ExactArgs(1),
