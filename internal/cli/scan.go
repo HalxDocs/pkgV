@@ -209,3 +209,12 @@ func writeReport(cmd *cobra.Command, a *app, cfg config.Config, rep *model.Repor
 		NoSummary: flags.noSummary,
 		Quiet:     cfg.Quiet,
 	}); err != nil {
+		return err
+	}
+	if file != nil && !cfg.Quiet {
+		counts := rep.Counts()
+		fmt.Fprintf(cmd.ErrOrStderr(), "report written to %s (%d findings: %d critical, %d high)\n",
+			flags.output, len(rep.Findings), counts[model.SeverityCritical], counts[model.SeverityHigh])
+	}
+	return nil
+}
