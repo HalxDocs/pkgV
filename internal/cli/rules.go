@@ -163,3 +163,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "Tags:        %s\n", strings.Join(r.Tags, ", "))
 			}
 			if r.Remediation != "" {
+				fmt.Fprintf(out, "Remediation: %s\n", r.Remediation)
+			}
+			for _, ref := range r.References {
+				fmt.Fprintf(out, "Reference:   %s\n", ref)
+			}
+			fmt.Fprintf(out, "Source:      %s\n", r.Source)
