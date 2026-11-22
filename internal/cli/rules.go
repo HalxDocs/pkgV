@@ -115,3 +115,9 @@ func newRulesExplainCommand(a *app) *cobra.Command {
 		Use:   "explain <rule-id>",
 		Short: "Show one rule in detail",
 		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			set, err := loadRulesForInspection(a, nil, false)
+			if err != nil {
+				return err
+			}
+			compiled, ok := set.Get(args[0])
