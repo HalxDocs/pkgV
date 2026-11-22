@@ -191,3 +191,9 @@ func writeReport(cmd *cobra.Command, a *app, cfg config.Config, rep *model.Repor
 	if flags.output != "" {
 		path := config.ExpandHome(flags.output)
 		if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+			return err
+		}
+		created, err := os.OpenFile(path, os.O_CREATE|os.O_TRUNC|os.O_WRONLY, 0o600)
+		if err != nil {
+			return err
+		}
