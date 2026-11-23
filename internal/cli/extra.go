@@ -64,3 +64,9 @@ func newInitCommand(a *app) *cobra.Command {
 				dir = args[0]
 			}
 			path := filepath.Join(dir, ".pkgv.yaml")
+			if _, err := os.Stat(path); err == nil && !force {
+				return fmt.Errorf("%s already exists (use --force to overwrite)", path)
+			}
+			content := `# pkgV configuration — see docs/CONFIGURATION.md
+scanners: [repo, npm, tools]
+severity: low
