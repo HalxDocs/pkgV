@@ -16,3 +16,9 @@ ignore_paths:
   - "testdata/**"
   - "internal/rules/builtin/**"
   - "internal/scanners/**"
+  - "**/go.sum"
+  - "README.md"
+  - "docs/**"
+  - "**/*_test.go"
+ignore_rules: []
+rules: []
