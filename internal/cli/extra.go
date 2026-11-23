@@ -155,3 +155,9 @@ func lookPath(name string) (string, error) {
 	return execLookPath(name)
 }
 
+func newBaselineCommand(a *app) *cobra.Command {
+	var outputPath string
+	var force bool
+	cmd := &cobra.Command{
+		Use:   "baseline",
+		Short: "Record current findings as an accepted baseline",
