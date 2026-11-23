@@ -58,3 +58,9 @@ func newInitCommand(a *app) *cobra.Command {
 		Use:   "init [path]",
 		Short: "Write a default .pkgv.yaml configuration",
 		Args:  cobra.MaximumNArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			dir := "."
+			if len(args) == 1 {
+				dir = args[0]
+			}
+			path := filepath.Join(dir, ".pkgv.yaml")
