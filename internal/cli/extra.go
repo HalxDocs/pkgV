@@ -116,3 +116,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 			if err != nil {
 				return fmt.Errorf("built-in rules failed to load: %w", err)
 			}
+			fmt.Fprintf(out, "Rules:       %d (%s)\n", set.Len(), strings.Join(set.Categories(), ", "))
+			cfgPath := config.Discover(".")
+			if cfgPath == "" {
+				fmt.Fprintln(out, "Config:      none found (defaults in use)")
+			} else {
+				cfg, err := config.Load(cfgPath)
