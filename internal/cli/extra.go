@@ -134,3 +134,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 					fmt.Fprintf(out, "%-13s not found\n", tool+":")
 				}
 			}
+			// Smoke-test a tiny in-memory scan.
+			rep := model.NewReport(version.Version, []string{"."}, []string{"repo"})
+			rep.StartedAt = rep.StartedAt.Add(0)
+			rep.Finalize()
+			if err := output.Write(rep, output.Options{Format: "json", Writer: discard{}}); err != nil {
+				return err
