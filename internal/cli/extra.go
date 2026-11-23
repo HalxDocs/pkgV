@@ -104,3 +104,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 		Short: "Check the local environment for pkgV",
 		Args:  cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
+			out := cmd.OutOrStdout()
+			fmt.Fprintf(out, "pkgV:        %s\n", version.Get().String())
+			fmt.Fprintf(out, "Go:          %s\n", runtime.Version())
+			fmt.Fprintf(out, "OS/Arch:     %s/%s\n", runtime.GOOS, runtime.GOARCH)
+			fmt.Fprintf(out, "CPUs:        %d\n", runtime.NumCPU())
+			if home, err := os.UserHomeDir(); err == nil {
