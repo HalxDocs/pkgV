@@ -94,3 +94,7 @@ rules: []
 			return nil
 		},
 	}
+	cmd.Flags().BoolVar(&force, "force", false, "overwrite existing config")
+	return cmd
+}
+
