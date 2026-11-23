@@ -173,3 +173,9 @@ func newBaselineCommand(a *app) *cobra.Command {
 			// Reuse the scan pipeline by constructing minimal scan flags.
 			roots := args
 			if len(roots) == 0 {
+				roots = []string{"."}
+			}
+			path := outputPath
+			if path == "" {
+				path = ".pkgv-baseline.json"
+			}
