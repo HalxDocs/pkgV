@@ -36,3 +36,9 @@ func newScannersCommand(a *app) *cobra.Command {
 		Short: "List available scanners",
 		Args:  cobra.NoArgs,
 		Run: func(cmd *cobra.Command, args []string) {
+			w := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
+			fmt.Fprintln(w, "NAME\tDESCRIPTION")
+			descs := map[string]string{
+				"repo":   "source trees, secrets, scripts, and suspicious code",
+				"npm":    "npm manifests, lifecycle scripts, lockfiles, config, and global packages",
+				"tools":  "MCP servers, AI coding tool settings, editor tasks, and prompt injection",
