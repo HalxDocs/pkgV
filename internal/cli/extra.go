@@ -25,3 +25,8 @@ func newVersionCommand() *cobra.Command {
 		Short: "Print build information",
 		Args:  cobra.NoArgs,
 		Run: func(cmd *cobra.Command, args []string) {
+			fmt.Fprintln(cmd.OutOrStdout(), version.Get().String())
+		},
+	}
+}
+
