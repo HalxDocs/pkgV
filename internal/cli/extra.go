@@ -185,3 +185,9 @@ func newBaselineCommand(a *app) *cobra.Command {
 			_ = cfg
 			rep, err := executeScan(context.Background(), a, cfg, roots, &scanFlags{})
 			if err != nil {
+				return err
+			}
+			bl := baseline.New(rep)
+			if err := baseline.Save(path, bl); err != nil {
+				return err
+			}
