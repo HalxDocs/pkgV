@@ -15,3 +15,7 @@ import (
 	"github.com/HalxDocs/pkgV/internal/output"
 	"github.com/HalxDocs/pkgV/internal/rules"
 	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/version"
+	"github.com/spf13/cobra"
+)
+
