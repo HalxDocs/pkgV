@@ -191,3 +191,11 @@ func newBaselineCommand(a *app) *cobra.Command {
 			if err := baseline.Save(path, bl); err != nil {
 				return err
 			}
+			fmt.Fprintf(cmd.OutOrStdout(), "baseline: %d fingerprints written to %s (%d findings suppressed next time)\n", len(bl.Fingerprints), path, len(rep.Findings))
+			return nil
+		},
+	}
+	cmd.Flags().StringVarP(&outputPath, "output", "o", "", "baseline file (default .pkgv-baseline.json)")
+	cmd.Flags().BoolVar(&force, "force", false, "overwrite existing baseline")
+	return cmd
+}
