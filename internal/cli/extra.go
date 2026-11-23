@@ -140,3 +140,14 @@ func newDoctorCommand(a *app) *cobra.Command {
 			rep.Finalize()
 			if err := output.Write(rep, output.Options{Format: "json", Writer: discard{}}); err != nil {
 				return err
+			}
+			fmt.Fprintln(out, "Status:      OK")
+			return nil
+		},
+	}
+}
+
+type discard struct{}
+
+func (discard) Write(p []byte) (int, error) { return len(p), nil }
+
