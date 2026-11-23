@@ -151,3 +151,7 @@ type discard struct{}
 
 func (discard) Write(p []byte) (int, error) { return len(p), nil }
 
+func lookPath(name string) (string, error) {
+	return execLookPath(name)
+}
+
