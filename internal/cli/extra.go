@@ -48,3 +48,7 @@ func newScannersCommand(a *app) *cobra.Command {
 				fmt.Fprintf(w, "%s\t%s\n", name, descs[name])
 			}
 			_ = w.Flush()
+		},
+	}
+}
+
