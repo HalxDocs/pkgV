@@ -82,3 +82,9 @@ npm_global: true
 exclude: []
 ignore_paths: []
 ignore_rules: []
+rules: []
+`
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				return err
+			}
+			if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
