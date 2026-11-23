@@ -88,3 +88,9 @@ rules: []
 				return err
 			}
 			if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+				return err
+			}
+			fmt.Fprintf(cmd.OutOrStdout(), "wrote %s\n", path)
+			return nil
+		},
+	}
