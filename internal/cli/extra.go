@@ -42,3 +42,9 @@ func newScannersCommand(a *app) *cobra.Command {
 				"repo":   "source trees, secrets, scripts, and suspicious code",
 				"npm":    "npm manifests, lifecycle scripts, lockfiles, config, and global packages",
 				"tools":  "MCP servers, AI coding tool settings, editor tasks, and prompt injection",
+				"system": "host persistence, shell startup, cron, services, SSH access, PATH, and processes",
+			}
+			for _, name := range scanner.Names {
+				fmt.Fprintf(w, "%s\t%s\n", name, descs[name])
+			}
+			_ = w.Flush()
