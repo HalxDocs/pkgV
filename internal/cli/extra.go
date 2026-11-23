@@ -76,3 +76,9 @@ jobs: 0
 max_file_size: 2MiB
 max_findings_per_file: 500
 include_hidden: true
+respect_gitignore: true
+redact_secrets: true
+npm_global: true
+exclude: []
+ignore_paths: []
+ignore_rules: []
