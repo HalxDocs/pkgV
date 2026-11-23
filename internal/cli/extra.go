@@ -167,3 +167,9 @@ func newBaselineCommand(a *app) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if flags := cmd.Flags(); flags.Lookup("format") != nil {
+				cfg.Format = "table"
+			}
+			// Reuse the scan pipeline by constructing minimal scan flags.
+			roots := args
+			if len(roots) == 0 {
