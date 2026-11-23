@@ -110,3 +110,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 			fmt.Fprintf(out, "OS/Arch:     %s/%s\n", runtime.GOOS, runtime.GOARCH)
 			fmt.Fprintf(out, "CPUs:        %d\n", runtime.NumCPU())
 			if home, err := os.UserHomeDir(); err == nil {
+				fmt.Fprintf(out, "Home:        %s\n", home)
+			}
+			set, err := rules.LoadBuiltin()
+			if err != nil {
+				return fmt.Errorf("built-in rules failed to load: %w", err)
+			}
