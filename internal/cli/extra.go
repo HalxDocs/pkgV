@@ -52,3 +52,9 @@ func newScannersCommand(a *app) *cobra.Command {
 	}
 }
 
+func newInitCommand(a *app) *cobra.Command {
+	var force bool
+	cmd := &cobra.Command{
+		Use:   "init [path]",
+		Short: "Write a default .pkgv.yaml configuration",
+		Args:  cobra.MaximumNArgs(1),
