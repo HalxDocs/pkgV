@@ -122,3 +122,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 				fmt.Fprintln(out, "Config:      none found (defaults in use)")
 			} else {
 				cfg, err := config.Load(cfgPath)
+				if err != nil {
+					return fmt.Errorf("config %s: %w", cfgPath, err)
+				}
+				fmt.Fprintf(out, "Config:      %s (scanners=%s format=%s)\n", cfgPath, strings.Join(cfg.Scanners, ","), cfg.Format)
+			}
+			for _, tool := range []string{"node", "npm", "python3", "git"} {
