@@ -128,3 +128,9 @@ func newDoctorCommand(a *app) *cobra.Command {
 				fmt.Fprintf(out, "Config:      %s (scanners=%s format=%s)\n", cfgPath, strings.Join(cfg.Scanners, ","), cfg.Format)
 			}
 			for _, tool := range []string{"node", "npm", "python3", "git"} {
+				if p, err := lookPath(tool); err == nil {
+					fmt.Fprintf(out, "%-13s %s\n", tool+":", p)
+				} else {
+					fmt.Fprintf(out, "%-13s not found\n", tool+":")
+				}
+			}
