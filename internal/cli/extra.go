@@ -179,3 +179,9 @@ func newBaselineCommand(a *app) *cobra.Command {
 			if path == "" {
 				path = ".pkgv-baseline.json"
 			}
+			if _, err := os.Stat(path); err == nil && !force {
+				return fmt.Errorf("%s already exists (use --force to overwrite)", path)
+			}
+			_ = cfg
+			rep, err := executeScan(context.Background(), a, cfg, roots, &scanFlags{})
+			if err != nil {
