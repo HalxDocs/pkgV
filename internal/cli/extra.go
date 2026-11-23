@@ -30,3 +30,9 @@ func newVersionCommand() *cobra.Command {
 	}
 }
 
+func newScannersCommand(a *app) *cobra.Command {
+	return &cobra.Command{
+		Use:   "scanners",
+		Short: "List available scanners",
+		Args:  cobra.NoArgs,
+		Run: func(cmd *cobra.Command, args []string) {
