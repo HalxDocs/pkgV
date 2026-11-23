@@ -70,3 +70,9 @@ func newInitCommand(a *app) *cobra.Command {
 			content := `# pkgV configuration — see docs/CONFIGURATION.md
 scanners: [repo, npm, tools]
 severity: low
+fail_on: high
+format: table
+jobs: 0
+max_file_size: 2MiB
+max_findings_per_file: 500
+include_hidden: true
