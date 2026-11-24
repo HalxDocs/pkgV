@@ -14,3 +14,8 @@ func setWith(t *testing.T, rs ...*rule.Rule) *rules.Set {
 	for _, r := range rs {
 		if err := s.Add(r, false); err != nil {
 			t.Fatal(err)
+		}
+	}
+	return s
+}
+
