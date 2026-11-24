@@ -36,3 +36,9 @@ func TestLoadAndDiscover(t *testing.T) {
 	if err := os.WriteFile(p, []byte("severity: high\nfail_on: critical\nformat: json\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	cfg, err := Load(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.Format != "json" || cfg.FailOn.String() != "critical" {
+		t.Fatalf("loaded: %+v", cfg)
