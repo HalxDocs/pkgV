@@ -9,3 +9,9 @@ LDFLAGS := -s -w -X github.com/HalxDocs/pkgV/internal/version.Version=$(VERSION)
 build:
 	go build -trimpath -ldflags "$(LDFLAGS)" -o $(BINARY) ./cmd/pkgv
 
+test:
+	go test ./...
+
+vet:
+	go vet ./...
+
