@@ -26,3 +26,12 @@ func TestSaveLoadFilter(t *testing.T) {
 	}
 	loaded, err := Load(p)
 	if err != nil {
+		t.Fatal(err)
+	}
+	r2 := model.NewReport("dev", nil, nil)
+	r2.AddFinding(r.Findings[0])
+	r2.Finalize()
+	if removed := loaded.Filter(r2); removed != 1 || len(r2.Findings) != 0 {
+		t.Fatalf("filter removed=%d findings=%d", removed, len(r2.Findings))
+	}
+}
