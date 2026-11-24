@@ -21,3 +21,9 @@ lint: vet
 scan: build
 	./$(BINARY) scan --scanners repo --fail-on critical . || true
 
+install: build
+	install -m 0755 $(BINARY) /usr/local/bin/$(BINARY)
+
+clean:
+	rm -f $(BINARY) coverage.out
+
