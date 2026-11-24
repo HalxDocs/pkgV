@@ -14,3 +14,9 @@ func TestSaveLoadFilter(t *testing.T) {
 	r.Finalize()
 	bl := New(r)
 	if len(bl.Fingerprints) != 1 {
+		t.Fatalf("fingerprints: %v", bl.Fingerprints)
+	}
+	dir := t.TempDir()
+	p := filepath.Join(dir, "sub", "baseline.json")
+	if err := Save(p, bl); err != nil {
+		t.Fatal(err)
