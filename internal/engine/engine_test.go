@@ -19,3 +19,9 @@ func setWith(t *testing.T, rs ...*rule.Rule) *rules.Set {
 	return s
 }
 
+func TestScanFileRegexAndRedaction(t *testing.T) {
+	enabled := true
+	r := &rule.Rule{ID: "secrets/test-key", Title: "test key", Severity: model.SeverityCritical, Category: "secrets", Type: "regex", Pattern: "AKIA[0-9A-Z]{16}", Keywords: []string{"AKIA"}, Enabled: &enabled}
+	e := New(setWith(t, r), Options{Scanner: "repo", RedactSecrets: true})
+	findings := e.ScanFile("x.sh", []byte("export K=AKIAIOSFODNN7EXAMPLE\n"))
+	if len(findings) != 1 {
