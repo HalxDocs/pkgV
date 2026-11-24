@@ -46,3 +46,9 @@ func contains(s, sub string) bool {
 	return false
 }
 
+func TestKeywordGateSkipsUnrelated(t *testing.T) {
+	r := &rule.Rule{ID: "shell/curl-pipe-shell", Title: "curl pipe", Severity: model.SeverityCritical, Category: "execution", Type: "regex", Pattern: `curl[^|\n]*\|\s*bash`, Keywords: []string{"curl"}}
+	e := New(setWith(t, r), Options{Scanner: "repo"})
+	if got := e.ScanFile("a.sh", []byte("echo hello world\n")); len(got) != 0 {
+		t.Fatalf("expected no findings, got %+v", got)
+	}
