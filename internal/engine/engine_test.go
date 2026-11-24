@@ -31,3 +31,9 @@ func TestScanFileRegexAndRedaction(t *testing.T) {
 		t.Fatalf("line/snippet: %+v", findings[0])
 	}
 	for _, f := range findings {
+		if contains(f.Snippet, "AKIAIOSFODNN7EXAMPLE") {
+			t.Fatal("secret not redacted in snippet")
+		}
+	}
+}
+
