@@ -12,3 +12,10 @@ func TestParseByteSize(t *testing.T) {
 		got, err := ParseByteSize(in)
 		if err != nil || got != want {
 			t.Errorf("%s=%d,%v want %d", in, got, err, want)
+		}
+	}
+	if _, err := ParseByteSize("nope"); err == nil {
+		t.Fatal("expected error")
+	}
+}
+
