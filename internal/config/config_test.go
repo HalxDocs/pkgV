@@ -57,3 +57,12 @@ func TestDefaultValidates(t *testing.T) {
 	}
 }
 
+func TestExpandHome(t *testing.T) {
+	home, _ := os.UserHomeDir()
+	if ExpandHome("~/x") != filepath.Join(home, "x") {
+		t.Fatal("expand")
+	}
+	if ExpandHome("/abs") != "/abs" {
+		t.Fatal("abs passthrough")
+	}
+}
