@@ -27,3 +27,9 @@ install: build
 clean:
 	rm -f $(BINARY) coverage.out
 
+release:
+	CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/pkgv-linux-amd64 ./cmd/pkgv
+	CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/pkgv-linux-arm64 ./cmd/pkgv
+	CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/pkgv-darwin-amd64 ./cmd/pkgv
+	CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/pkgv-darwin-arm64 ./cmd/pkgv
+	CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "$(LDFLAGS)" -o dist/pkgv-windows-amd64.exe ./cmd/pkgv
