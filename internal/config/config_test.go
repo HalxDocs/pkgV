@@ -50,3 +50,10 @@ func TestLoadAndDiscover(t *testing.T) {
 	}
 }
 
+func TestDefaultValidates(t *testing.T) {
+	cfg := Default()
+	if err := cfg.Validate(); err != nil {
+		t.Fatal(err)
+	}
+}
+
