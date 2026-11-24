@@ -25,3 +25,9 @@ func TestScanFileRegexAndRedaction(t *testing.T) {
 	e := New(setWith(t, r), Options{Scanner: "repo", RedactSecrets: true})
 	findings := e.ScanFile("x.sh", []byte("export K=AKIAIOSFODNN7EXAMPLE\n"))
 	if len(findings) != 1 {
+		t.Fatalf("want 1 finding, got %+v", findings)
+	}
+	if findings[0].Line != 1 || findings[0].Snippet == "" {
+		t.Fatalf("line/snippet: %+v", findings[0])
+	}
+	for _, f := range findings {
