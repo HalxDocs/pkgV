@@ -20,3 +20,9 @@ func TestSaveLoadFilter(t *testing.T) {
 	p := filepath.Join(dir, "sub", "baseline.json")
 	if err := Save(p, bl); err != nil {
 		t.Fatal(err)
+	}
+	if info, _ := os.Stat(p); info.Mode().Perm() != 0o600 {
+		t.Fatalf("perms %o", info.Mode().Perm())
+	}
+	loaded, err := Load(p)
+	if err != nil {
