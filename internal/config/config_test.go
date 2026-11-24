@@ -42,3 +42,11 @@ func TestLoadAndDiscover(t *testing.T) {
 	}
 	if cfg.Format != "json" || cfg.FailOn.String() != "critical" {
 		t.Fatalf("loaded: %+v", cfg)
+	}
+	sub := filepath.Join(dir, "a", "b")
+	_ = os.MkdirAll(sub, 0o755)
+	if Discover(sub) != p {
+		t.Fatalf("discover=%s want %s", Discover(sub), p)
+	}
+}
+
