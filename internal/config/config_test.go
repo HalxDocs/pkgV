@@ -25,3 +25,8 @@ func TestNormalizeScanners(t *testing.T) {
 		t.Fatalf("all expansion: %v", got)
 	}
 	got = NormalizeScanners([]string{"Repo", "repo", "npm"})
+	if len(got) != 2 {
+		t.Fatalf("dedupe: %v", got)
+	}
+}
+
