@@ -30,3 +30,9 @@ func TestNormalizeScanners(t *testing.T) {
 	}
 }
 
+func TestLoadAndDiscover(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, ".pkgv.yaml")
+	if err := os.WriteFile(p, []byte("severity: high\nfail_on: critical\nformat: json\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
