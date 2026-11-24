@@ -57,3 +57,9 @@ func TestKeywordGateSkipsUnrelated(t *testing.T) {
 	}
 }
 
+func TestModeAllAndPathRule(t *testing.T) {
+	all := &rule.Rule{ID: "malware/reverse", Title: "reverse shell", Severity: model.SeverityCritical, Category: "malware", Type: "regex", Mode: "all", Patterns: []string{`socket\.socket`, `\.connect\(`}}
+	e := New(setWith(t, all), Options{})
+	if got := e.ScanFile("x.py", []byte("import socket\ns=socket.socket()\ns.connect(('1.2.3.4',4444))\n")); len(got) != 1 {
+		t.Fatalf("mode all want 1: %+v", got)
+	}
