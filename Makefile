@@ -15,3 +15,9 @@ test:
 vet:
 	go vet ./...
 
+lint: vet
+	gofmt -l cmd internal | grep . && exit 1 || true
+
+scan: build
+	./$(BINARY) scan --scanners repo --fail-on critical . || true
+
