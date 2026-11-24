@@ -8,3 +8,9 @@ import (
 	"github.com/HalxDocs/pkgV/internal/rules"
 )
 
+func setWith(t *testing.T, rs ...*rule.Rule) *rules.Set {
+	t.Helper()
+	s := rules.NewSet()
+	for _, r := range rs {
+		if err := s.Add(r, false); err != nil {
+			t.Fatal(err)
