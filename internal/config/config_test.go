@@ -19,3 +19,9 @@ func TestParseByteSize(t *testing.T) {
 	}
 }
 
+func TestNormalizeScanners(t *testing.T) {
+	got := NormalizeScanners([]string{"all", "repo"})
+	if len(got) != 4 {
+		t.Fatalf("all expansion: %v", got)
+	}
+	got = NormalizeScanners([]string{"Repo", "repo", "npm"})
