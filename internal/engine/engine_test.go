@@ -63,3 +63,9 @@ func TestModeAllAndPathRule(t *testing.T) {
 	if got := e.ScanFile("x.py", []byte("import socket\ns=socket.socket()\ns.connect(('1.2.3.4',4444))\n")); len(got) != 1 {
 		t.Fatalf("mode all want 1: %+v", got)
 	}
+	if got := e.ScanFile("x.py", []byte("import socket\n")); len(got) != 0 {
+		t.Fatalf("mode all partial want 0: %+v", got)
+	}
+	pr := &rule.Rule{ID: "persistence/cron", Title: "cron", Severity: model.SeverityLow, Category: "persistence", Type: "path", Paths: rule.PathFilter{Include: []string{"**/crontab"}}}
+	e2 := New(setWith(t, pr), Options{})
+	if got := e2.ScanFile("etc/crontab", []byte("")); len(got) != 1 {
