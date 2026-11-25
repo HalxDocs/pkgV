@@ -26,3 +26,9 @@ func TestSeverityJSONRoundTrip(t *testing.T) {
 	}
 }
 
+func TestReportFinalizeSortsAndFingerprints(t *testing.T) {
+	r := NewReport("dev", []string{"."}, []string{"repo"})
+	r.AddFinding(Finding{RuleID: "a/low", Severity: SeverityLow, File: "b.txt", Message: "m"})
+	r.AddFinding(Finding{RuleID: "z/high", Severity: SeverityHigh, File: "a.txt", Message: "m"})
+	r.Finalize()
+	if len(r.Findings) != 2 || r.Findings[0].Severity != SeverityHigh {
