@@ -16,3 +16,9 @@ func sampleReport() *model.Report {
 	return r
 }
 
+func TestFormats(t *testing.T) {
+	for _, format := range []string{"table", "json", "jsonl", "sarif", "markdown", "csv"} {
+		var buf bytes.Buffer
+		if err := Write(sampleReport(), Options{Format: format, Writer: &buf}); err != nil {
+			t.Fatalf("%s: %v", format, err)
+		}
