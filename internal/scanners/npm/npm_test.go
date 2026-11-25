@@ -47,3 +47,9 @@ func TestScanManifest(t *testing.T) {
 	}
 }
 
+func TestNpmrcStrictSSL(t *testing.T) {
+	dir := t.TempDir()
+	p := filepath.Join(dir, ".npmrc")
+	_ = os.WriteFile(p, []byte("strict-ssl=false\nregistry=http://registry.example.com/\n"), 0o600)
+	res := scanner.Result{}
+	if err := analyzeNpmrc(p, &res); err != nil {
