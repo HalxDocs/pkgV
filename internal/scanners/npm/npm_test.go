@@ -43,3 +43,7 @@ func TestScanManifest(t *testing.T) {
 	for _, want := range []string{"npm/suspicious-lifecycle-script", "npm/typosquat-dependency", "npm/git-dependency", "npm/unpinned-dependency"} {
 		if !ids[want] {
 			t.Errorf("missing %s in %v", want, ids)
+		}
+	}
+}
+
