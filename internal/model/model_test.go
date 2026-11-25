@@ -32,3 +32,9 @@ func TestReportFinalizeSortsAndFingerprints(t *testing.T) {
 	r.AddFinding(Finding{RuleID: "z/high", Severity: SeverityHigh, File: "a.txt", Message: "m"})
 	r.Finalize()
 	if len(r.Findings) != 2 || r.Findings[0].Severity != SeverityHigh {
+		t.Fatalf("sort failed: %+v", r.Findings)
+	}
+	if r.Findings[0].Fingerprint == "" || r.Stats.Findings != 2 {
+		t.Fatalf("fingerprint/stats: %+v %+v", r.Findings[0], r.Stats)
+	}
+	if r.HighestSeverity() != SeverityHigh {
