@@ -53,3 +53,9 @@ func TestNpmrcStrictSSL(t *testing.T) {
 	_ = os.WriteFile(p, []byte("strict-ssl=false\nregistry=http://registry.example.com/\n"), 0o600)
 	res := scanner.Result{}
 	if err := analyzeNpmrc(p, &res); err != nil {
+		t.Fatal(err)
+	}
+	found := map[string]bool{}
+	for _, f := range res.Findings {
+		found[f.RuleID] = true
+	}
