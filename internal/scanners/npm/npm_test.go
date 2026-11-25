@@ -31,3 +31,9 @@ func TestScanManifest(t *testing.T) {
 	path := filepath.Join(dir, "package.json")
 	if err := os.WriteFile(path, []byte(pkg), 0o600); err != nil {
 		t.Fatal(err)
+	}
+	res, err := Scanner{}.Scan(context.Background(), scanner.Options{Roots: []string{dir}, NpmGlobal: false, IncludeHidden: true, RespectGitignore: false})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[string]bool{}
