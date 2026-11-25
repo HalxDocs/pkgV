@@ -37,3 +37,9 @@ func TestScanManifest(t *testing.T) {
 		t.Fatal(err)
 	}
 	ids := map[string]bool{}
+	for _, f := range res.Findings {
+		ids[f.RuleID] = true
+	}
+	for _, want := range []string{"npm/suspicious-lifecycle-script", "npm/typosquat-dependency", "npm/git-dependency", "npm/unpinned-dependency"} {
+		if !ids[want] {
+			t.Errorf("missing %s in %v", want, ids)
