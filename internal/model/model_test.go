@@ -46,3 +46,9 @@ func TestReportFinalizeSortsAndFingerprints(t *testing.T) {
 	}
 }
 
+func TestFindingLocation(t *testing.T) {
+	f := Finding{File: "a/b.sh", Line: 3, Column: 5}
+	if f.Location() != "a/b.sh:3:5" {
+		t.Fatalf("got %s", f.Location())
+	}
+}
