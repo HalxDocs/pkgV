@@ -11,3 +11,10 @@ func TestParseSeverity(t *testing.T) {
 		got, err := ParseSeverity(in)
 		if err != nil || got != want {
 			t.Errorf("ParseSeverity(%q)=%v,%v want %v", in, got, err, want)
+		}
+	}
+	if _, err := ParseSeverity("bogus"); err == nil {
+		t.Fatal("expected error")
+	}
+}
+
