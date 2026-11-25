@@ -28,3 +28,9 @@ func TestFormats(t *testing.T) {
 		if format == "json" {
 			var r model.Report
 			if err := json.Unmarshal(buf.Bytes(), &r); err != nil {
+				t.Fatalf("json invalid: %v", err)
+			}
+		}
+		if format == "sarif" && !strings.Contains(buf.String(), "shell/curl-pipe-shell") {
+			t.Fatal("sarif missing rule id")
+		}
