@@ -21,3 +21,7 @@ func TestLevenshteinAndTyposquat(t *testing.T) {
 		t.Fatalf("legit package flagged: %q", m)
 	}
 	if m, _ := closestPopular("some-obscure-package-xyz"); m != "" {
+		t.Fatalf("unrelated flagged: %q", m)
+	}
+}
+
