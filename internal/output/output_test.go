@@ -22,3 +22,9 @@ func TestFormats(t *testing.T) {
 		if err := Write(sampleReport(), Options{Format: format, Writer: &buf}); err != nil {
 			t.Fatalf("%s: %v", format, err)
 		}
+		if buf.Len() == 0 {
+			t.Fatalf("%s produced no output", format)
+		}
+		if format == "json" {
+			var r model.Report
+			if err := json.Unmarshal(buf.Bytes(), &r); err != nil {
