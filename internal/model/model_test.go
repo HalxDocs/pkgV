@@ -18,3 +18,11 @@ func TestParseSeverity(t *testing.T) {
 	}
 }
 
+func TestSeverityJSONRoundTrip(t *testing.T) {
+	b, _ := json.Marshal(Finding{RuleID: "x/y", Severity: SeverityHigh})
+	var f Finding
+	if err := json.Unmarshal(b, &f); err != nil || f.Severity != SeverityHigh {
+		t.Fatalf("round trip failed: %v %+v", err, f)
+	}
+}
+
