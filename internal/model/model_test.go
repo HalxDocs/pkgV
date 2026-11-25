@@ -38,3 +38,11 @@ func TestReportFinalizeSortsAndFingerprints(t *testing.T) {
 		t.Fatalf("fingerprint/stats: %+v %+v", r.Findings[0], r.Stats)
 	}
 	if r.HighestSeverity() != SeverityHigh {
+		t.Fatal("highest severity")
+	}
+	c := r.Counts()
+	if c[SeverityHigh] != 1 || c[SeverityLow] != 1 {
+		t.Fatalf("counts: %v", c)
+	}
+}
+
