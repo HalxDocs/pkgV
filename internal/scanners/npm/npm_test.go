@@ -59,3 +59,7 @@ func TestNpmrcStrictSSL(t *testing.T) {
 	for _, f := range res.Findings {
 		found[f.RuleID] = true
 	}
+	if !found["npm/strict-ssl-disabled"] || !found["npm/insecure-registry"] {
+		t.Fatalf("npmrc findings: %+v", res.Findings)
+	}
+}
