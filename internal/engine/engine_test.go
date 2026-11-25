@@ -73,3 +73,10 @@ func TestModeAllAndPathRule(t *testing.T) {
 	}
 }
 
+func TestEntropyGate(t *testing.T) {
+	r := &rule.Rule{ID: "secrets/entropy", Title: "entropy", Severity: model.SeverityMedium, Category: "secrets", Type: "regex", Pattern: `[A-Za-z0-9]{20,}`, MinEntropy: 4.5, MinLength: 20}
+	e := New(setWith(t, r), Options{})
+	if got := e.ScanFile("x.txt", []byte("aaaaaaaaaaaaaaaaaaaaaaaa\n")); len(got) != 0 {
+		t.Fatalf("low entropy should be gated: %+v", got)
+	}
+}
