@@ -40,3 +40,9 @@ func TestFormats(t *testing.T) {
 	}
 }
 
+func TestUnsupportedFormat(t *testing.T) {
+	var buf bytes.Buffer
+	if err := Write(sampleReport(), Options{Format: "yaml", Writer: &buf}); err == nil {
+		t.Fatal("expected error")
+	}
+}
