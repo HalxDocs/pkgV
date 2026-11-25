@@ -34,3 +34,9 @@ func TestFormats(t *testing.T) {
 		if format == "sarif" && !strings.Contains(buf.String(), "shell/curl-pipe-shell") {
 			t.Fatal("sarif missing rule id")
 		}
+		if format == "csv" && !strings.HasPrefix(buf.String(), "severity,") {
+			t.Fatal("csv header")
+		}
+	}
+}
+
