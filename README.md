@@ -12,3 +12,9 @@ pkgV is a read-only supply-chain and host-compromise scanner written in Go. Poin
 
 pkgV **never executes project code**. Detection is declarative YAML rules (68 built-in) plus structured parsers for npm/MCP/editor config.
 
+## Install
+
+```bash
+go install github.com/HalxDocs/pkgV/cmd/pkgv@latest
+# or build from source
+git clone https://github.com/HalxDocs/pkgV && cd pkgV
