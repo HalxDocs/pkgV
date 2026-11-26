@@ -43,3 +43,9 @@ func TestPromptInjection(t *testing.T) {
 		if f.Category == "tools" {
 			count++
 		}
+	}
+	if count == 0 {
+		t.Fatalf("expected prompt-injection findings, got %+v", res.Findings)
+	}
+}
+
