@@ -35,3 +35,7 @@ pkgv rules list                               # see all 68 built-in rules
 pkgv rules explain secrets/aws-access-key
 pkgv doctor                                   # environment check
 pkgv init                                     # write a .pkgv.yaml
+```
+
+Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above threshold, `2` error.
+
