@@ -62,3 +62,9 @@ HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
 
 ## Configuration
 
+`.pkgv.yaml` (searched upward from CWD) — see `docs/CONFIGURATION.md` and `examples/.pkgv.yaml`.
+
+```yaml
+scanners: [repo, npm, tools]
+severity: low
+fail_on: high
