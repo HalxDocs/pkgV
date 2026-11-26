@@ -68,3 +68,8 @@ HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
 scanners: [repo, npm, tools]
 severity: low
 fail_on: high
+format: table
+exclude: ["**/*.lock"]
+ignore_rules: ["obfuscation/base64-blob"]
+```
+
