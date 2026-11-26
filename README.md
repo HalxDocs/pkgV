@@ -23,3 +23,9 @@ make build && sudo make install
 
 ## Quick start
 
+```bash
+pkgv scan .                                   # repo + npm + tools (defaults)
+pkgv scan ~/my-project                        # one project
+pkgv scan --all ~                             # + system scanner (cron, ssh, shell, PATH, processes)
+pkgv scan --scanners repo,npm .               # pick scanners
+pkgv scan -f json -o report.json .            # machine-readable
