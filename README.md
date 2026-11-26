@@ -73,3 +73,7 @@ exclude: ["**/*.lock"]
 ignore_rules: ["obfuscation/base64-blob"]
 ```
 
+Environment overrides: `PKGV_FORMAT`, `PKGV_FAIL_ON`, `PKGV_SEVERITY`, `PKGV_SCANNERS`, `NO_COLOR`.
+
+## Custom rules
+
