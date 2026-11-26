@@ -22,3 +22,12 @@ func TestMCPUnpinnedAndSecret(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	ids := map[string]bool{}
+	for _, f := range res.Findings {
+		ids[f.RuleID] = true
+	}
+	if !ids["tools/mcp-unpinned-runner"] || !ids["tools/mcp-env-secret"] {
+		t.Fatalf("missing MCP findings: %+v", res.Findings)
+	}
+}
+
