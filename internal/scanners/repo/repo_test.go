@@ -34,3 +34,9 @@ func TestScanFindsEvil(t *testing.T) {
 	ids := map[string]int{}
 	for _, f := range res.Findings {
 		ids[f.RuleID]++
+	}
+	if ids["shell/curl-pipe-shell"] == 0 {
+		t.Fatalf("missing curl-pipe-shell: %+v", res.Findings)
+	}
+	if ids["secrets/aws-access-key"] == 0 {
+		t.Fatalf("missing aws key: %+v", res.Findings)
