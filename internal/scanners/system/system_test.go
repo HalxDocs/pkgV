@@ -14,3 +14,10 @@ func TestShellAndSSHAnalysis(t *testing.T) {
 	findings := st.analyzeShell(filepath.Join(st.home, ".bashrc"), shell)
 	if len(findings) == 0 {
 		t.Fatal("expected shell findings")
+	}
+	ssh := []byte("StrictHostKeyChecking no\n")
+	if f := st.analyzeSSHConfig(filepath.Join(st.home, ".ssh", "config"), ssh); len(f) == 0 {
+		t.Fatal("expected ssh finding")
+	}
+}
+
