@@ -22,3 +22,9 @@ func TestScanFindsEvil(t *testing.T) {
 		t.Fatal(err)
 	}
 	set, err := rules.LoadBuiltin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := Scanner{}.Scan(context.Background(), scanner.Options{
+		Roots: []string{dir}, RuleSet: set, IncludeHidden: true, RespectGitignore: true, MaxFileSize: 1 << 20, RedactSecrets: true,
+	})
