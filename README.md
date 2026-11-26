@@ -18,3 +18,8 @@ pkgV **never executes project code**. Detection is declarative YAML rules (68 bu
 go install github.com/HalxDocs/pkgV/cmd/pkgv@latest
 # or build from source
 git clone https://github.com/HalxDocs/pkgV && cd pkgV
+make build && sudo make install
+```
+
+## Quick start
+
