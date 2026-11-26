@@ -55,3 +55,8 @@ func TestVersionedNPMArg(t *testing.T) {
 	}
 	if versionedNPMArg("lodash") {
 		t.Fatal("unversioned should be false")
+	}
+	if !versionedNPMArg("@scope/pkg@1.0.0") {
+		t.Fatal("scoped versioned")
+	}
+}
