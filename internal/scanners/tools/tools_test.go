@@ -37,3 +37,9 @@ func TestPromptInjection(t *testing.T) {
 		t.Fatal(err)
 	}
 	set, _ := rules.LoadBuiltin()
+	res, _ := Scanner{}.Scan(context.Background(), scanner.Options{Roots: []string{dir}, RuleSet: set, Home: t.TempDir(), MaxFileSize: 1 << 20})
+	count := 0
+	for _, f := range res.Findings {
+		if f.Category == "tools" {
+			count++
+		}
