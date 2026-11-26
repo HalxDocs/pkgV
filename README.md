@@ -29,3 +29,9 @@ pkgv scan ~/my-project                        # one project
 pkgv scan --all ~                             # + system scanner (cron, ssh, shell, PATH, processes)
 pkgv scan --scanners repo,npm .               # pick scanners
 pkgv scan -f json -o report.json .            # machine-readable
+pkgv scan -f sarif -o report.sarif .          # GitHub code-scanning format
+pkgv scan --fail-on critical .                # CI gate: exit 1 only on critical+
+pkgv rules list                               # see all 68 built-in rules
+pkgv rules explain secrets/aws-access-key
+pkgv doctor                                   # environment check
+pkgv init                                     # write a .pkgv.yaml
