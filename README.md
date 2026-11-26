@@ -51,3 +51,9 @@ HIGH      npm/typosquat-dependency  package.json  lndash ≈ lodash
 HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
 ```
 
+## Scanners
+
+| Scanner | What it covers |
+|---|---|
+| `repo` | Any source tree: secrets, shell/JS/Python dangers, miners, obfuscation, CI risks. Honors `.gitignore`, caps file size, parallel workers. |
+| `npm` | `package.json` scripts/deps, typosquats, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, `.npmrc`/`.yarnrc`, `.pnpmfile.cjs`, global installs. |
