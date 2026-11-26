@@ -49,3 +49,9 @@ func TestPromptInjection(t *testing.T) {
 	}
 }
 
+func TestVersionedNPMArg(t *testing.T) {
+	if !versionedNPMArg("lodash@4.17.21") {
+		t.Fatal("versioned should be true")
+	}
+	if versionedNPMArg("lodash") {
+		t.Fatal("unversioned should be false")
