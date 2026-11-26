@@ -77,3 +77,9 @@ Environment overrides: `PKGV_FORMAT`, `PKGV_FAIL_ON`, `PKGV_SEVERITY`, `PKGV_SCA
 
 ## Custom rules
 
+Rules are plain YAML — bring your own, override built-ins by ID:
+
+```bash
+pkgv scan --rules examples/custom-rules .   # or rules: [...] in .pkgv.yaml
+pkgv rules validate examples/custom-rules
+```
