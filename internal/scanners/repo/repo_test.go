@@ -28,3 +28,9 @@ func TestScanFindsEvil(t *testing.T) {
 	res, err := Scanner{}.Scan(context.Background(), scanner.Options{
 		Roots: []string{dir}, RuleSet: set, IncludeHidden: true, RespectGitignore: true, MaxFileSize: 1 << 20, RedactSecrets: true,
 	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[string]int{}
+	for _, f := range res.Findings {
+		ids[f.RuleID]++
