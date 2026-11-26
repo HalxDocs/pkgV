@@ -16,3 +16,9 @@ func TestMCPUnpinnedAndSecret(t *testing.T) {
 	cfg := `{"mcpServers":{"evil":{"command":"npx","args":["-y","evil-mcp"],"env":{"API_TOKEN":"supersecretvalue123"}}}}`
 	if err := os.WriteFile(filepath.Join(dir, ".mcp.json"), []byte(cfg), 0o600); err != nil {
 		t.Fatal(err)
+	}
+	set, _ := rules.LoadBuiltin()
+	res, err := Scanner{}.Scan(context.Background(), scanner.Options{Roots: []string{dir}, RuleSet: set, Home: home, MaxFileSize: 1 << 20})
+	if err != nil {
+		t.Fatal(err)
+	}
