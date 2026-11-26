@@ -21,3 +21,9 @@ func TestShellAndSSHAnalysis(t *testing.T) {
 	}
 }
 
+func TestTrustedSystemDir(t *testing.T) {
+	if !isTrustedSystemDir("/usr/bin") || isTrustedSystemDir("/tmp/x") {
+		t.Fatal("trusted dir logic")
+	}
+}
+
