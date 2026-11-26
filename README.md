@@ -57,3 +57,8 @@ HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
 |---|---|
 | `repo` | Any source tree: secrets, shell/JS/Python dangers, miners, obfuscation, CI risks. Honors `.gitignore`, caps file size, parallel workers. |
 | `npm` | `package.json` scripts/deps, typosquats, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, `.npmrc`/`.yarnrc`, `.pnpmfile.cjs`, global installs. |
+| `tools` | MCP configs (`.mcp.json`, Claude/Cursor/Windsurf/OpenCode…), VS Code tasks/settings, Claude/Codex permissions, prompt injection in instruction files. |
+| `system` | Shell rc files, `~/.ssh`, cron, systemd user services, autostart, launchd, git config, env (`LD_PRELOAD`…), `PATH`, `/proc`. |
+
+## Configuration
+
