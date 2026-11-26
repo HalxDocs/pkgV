@@ -40,3 +40,11 @@ func TestScanFindsEvil(t *testing.T) {
 	}
 	if ids["secrets/aws-access-key"] == 0 {
 		t.Fatalf("missing aws key: %+v", res.Findings)
+	}
+	// gitignored file should not be scanned
+	for _, f := range res.Findings {
+		if filepath.Base(f.File) == "ignored.sh" {
+			t.Fatalf("gitignored file was scanned: %+v", f)
+		}
+	}
+}
