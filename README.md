@@ -88,3 +88,9 @@ See `docs/RULES.md`.
 
 ## Baselines
 
+Accept current findings, then only fail on *new* ones:
+
+```bash
+pkgv baseline --force .          # writes .pkgv-baseline.json
+pkgv scan --baseline .pkgv-baseline.json .
+```
