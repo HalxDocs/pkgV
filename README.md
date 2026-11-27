@@ -119,3 +119,4 @@ pkgV is a static scanner, not an antivirus/EDR. Obfuscated/encoded payloads and 
 
 ## License
 
+MIT — see `LICENSE`.
