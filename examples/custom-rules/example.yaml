@@ -1,0 +1,6 @@
+id: "example/internal-ip"
+title: "Internal RFC1918 address hardcoded"
+severity: medium
+category: "network"
+confidence: "medium"
+description: "Hardcoded private-network address; prefer configuration."
