@@ -25,3 +25,9 @@ Path rules use `type: path` with `paths.include` and no pattern:
 id: "persistence/env-file"
 title: "Environment file present"
 severity: info
+category: secrets
+type: path
+paths:
+  include: ["**/.env", "**/.env.*"]
+```
+
