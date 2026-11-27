@@ -99,3 +99,9 @@ pkgv scan --baseline .pkgv-baseline.json .
 
 `table` (default), `json`, `jsonl`, `sarif`, `markdown`, `csv`.
 
+## Safety model
+
+- Read-only: pkgV only reads files; it never runs scripts, install hooks, or MCP servers.
+- Secret snippets are redacted by default (`--show-secrets` to disable).
+- File size caps, bounded workers, context cancellation (`Ctrl+C`).
+- Rules are data (regex/glob), never executable code.
