@@ -4,3 +4,9 @@ severity: medium
 category: "network"
 confidence: "medium"
 description: "Hardcoded private-network address; prefer configuration."
+message: "Private IP literal found in source."
+remediation: "Move endpoints into configuration or environment variables."
+type: regex
+pattern: "(192\\.168\\.|10\\.[0-9]+\\.|172\\.(1[6-9]|2[0-9]|3[01])\\.)"
+keywords: ["192.168.", "10.", "172."]
+tags: ["example", "network"]
