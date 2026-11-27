@@ -8,3 +8,5 @@ pkgV is a fast, read-only static scanner — not an antivirus, EDR, or sandbox.
 - **System scanner** is heuristic (cron/systemd/shell/SSH/PATH/process indicators). A finding means "review this", not "you are compromised".
 - **Home-dir AI configs** are scanned by the `tools` scanner even when the scan root is a project; use `--scanners repo` for pure-repo CI scans.
 - Large binaries are skipped by size cap (`--max-file-size`, default 2MiB); archives are not extracted.
+
+Combine pkgV with lockfile review, dependency pinning, `npm audit`, and CI secret scanning.
