@@ -19,3 +19,9 @@ remediation: "Rotate the key..."
 tags: ["aws", "credential"]
 ```
 
+Path rules use `type: path` with `paths.include` and no pattern:
+
+```yaml
+id: "persistence/env-file"
+title: "Environment file present"
+severity: info
