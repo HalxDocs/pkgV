@@ -41,3 +41,5 @@ pkgv rules list --json
 pkgv rules explain secrets/aws-access-key
 pkgv scan --rules examples/custom-rules .
 ```
+
+A user rule with the same `id` as a built-in overrides it. Duplicate IDs within one load are an error.
