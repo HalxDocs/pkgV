@@ -4,3 +4,9 @@ severity: low
 fail_on: high
 format: table
 max_file_size: 2MiB
+max_findings_per_file: 500
+include_hidden: true
+respect_gitignore: true
+redact_secrets: true
+npm_global: true
+exclude: ["**/*.lock", "**/dist/**"]
