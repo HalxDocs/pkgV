@@ -105,3 +105,9 @@ pkgv scan --baseline .pkgv-baseline.json .
 - Secret snippets are redacted by default (`--show-secrets` to disable).
 - File size caps, bounded workers, context cancellation (`Ctrl+C`).
 - Rules are data (regex/glob), never executable code.
+
+## Development
+
+```bash
+make test vet lint build
+./pkgv scan --scanners repo .     # dogfood: scan pkgV itself
