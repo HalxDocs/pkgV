@@ -14,3 +14,8 @@ mode: any                         # any|all (for patterns: [...])
 keywords: ["AKIA"]                 # fast pre-filter; omit = always run
 file_types: ["js", "py"]           # optional extension/base allowlist
 paths:
+  include: ["**/*.sh"]             # glob filters (doublestar)
+remediation: "Rotate the key..."
+tags: ["aws", "credential"]
+```
+
