@@ -14,3 +14,9 @@ include_hidden: true
 respect_gitignore: true        # also honors .pkgvignore
 redact_secrets: true
 npm_global: true
+exclude: ["**/*.lock"]
+ignore_paths: ["examples/**"]
+ignore_rules: ["obfuscation/base64-blob"]
+baseline: .pkgv-baseline.json
+rules: ["./custom-rules/"]
+```
