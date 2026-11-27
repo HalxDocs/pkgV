@@ -8,3 +8,9 @@ title: "AWS access key ID"
 severity: critical                # info|low|medium|high|critical
 category: secrets
 confidence: high                  # low|medium|high
+type: regex                       # regex|literal|path|glob
+pattern: "AKIA[0-9A-Z]{16}"       # Go RE2 syntax
+mode: any                         # any|all (for patterns: [...])
+keywords: ["AKIA"]                 # fast pre-filter; omit = always run
+file_types: ["js", "py"]           # optional extension/base allowlist
+paths:
