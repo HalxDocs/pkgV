@@ -111,3 +111,7 @@ pkgv scan --baseline .pkgv-baseline.json .
 ```bash
 make test vet lint build
 ./pkgv scan --scanners repo .     # dogfood: scan pkgV itself
+```
+
+## Limits
+
