@@ -10,3 +10,6 @@ respect_gitignore: true
 redact_secrets: true
 npm_global: true
 exclude: ["**/*.lock", "**/dist/**"]
+ignore_paths: ["examples/**", "testdata/**"]
+ignore_rules: ["obfuscation/base64-blob", "secrets/entropy-token"]
+rules: ["./examples/custom-rules/"]
