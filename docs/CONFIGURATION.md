@@ -20,3 +20,7 @@ ignore_rules: ["obfuscation/base64-blob"]
 baseline: .pkgv-baseline.json
 rules: ["./custom-rules/"]
 ```
+
+CLI flags override file values; environment variables (`PKGV_FORMAT`, `PKGV_FAIL_ON`, `PKGV_SEVERITY`, `PKGV_SCANNERS`) override file values, and CLI overrides env. `NO_COLOR` disables ANSI color.
+
+Key flags (`pkgv scan --help` for all): `--scanners`, `--all`, `--system`, `--severity/-s`, `--fail-on`, `--format/-f`, `--output/-o`, `--exclude`, `--ignore-path`, `--ignore-rule`, `--rules`, `--baseline`, `--jobs/-j`, `--max-file-size`, `--show-secrets`, `--no-npm-global`, `--no-fail`, `--list-scanners`.
