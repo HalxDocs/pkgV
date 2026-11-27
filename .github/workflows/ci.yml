@@ -22,3 +22,8 @@ jobs:
       - name: Dogfood scan (repo scanner, critical gate)
         run: ./pkgv scan --scanners repo --fail-on critical --no-npm-global .
       - name: Smoke fixtures
+        run: |
+          ./pkgv scan --scanners repo --no-fail testdata/evil -f json -o /tmp/evil.json
+          grep -q "curl-pipe-shell" /tmp/evil.json
+          ./pkgv scan --scanners repo --no-fail testdata/clean -f json -o /tmp/clean.json
+          if grep -q '"severity": "critical"' /tmp/clean.json; then echo "clean fixture produced critical findings" && exit 1; fi
