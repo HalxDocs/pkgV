@@ -115,3 +115,7 @@ make test vet lint build
 
 ## Limits
 
+pkgV is a static scanner, not an antivirus/EDR. Obfuscated/encoded payloads and zero-day supply-chain attacks can evade pattern rules; combine with lockfile review, pinning, and `npm audit`. See `docs/LIMITATIONS.md`.
+
+## License
+
