@@ -35,3 +35,9 @@ Optional: `min_length`, `min_entropy` (Shannon entropy gate for secret-like rule
 
 Validate and inspect:
 
+```bash
+pkgv rules validate examples/custom-rules
+pkgv rules list --json
+pkgv rules explain secrets/aws-access-key
+pkgv scan --rules examples/custom-rules .
+```
