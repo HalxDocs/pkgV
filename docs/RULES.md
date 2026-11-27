@@ -31,3 +31,7 @@ paths:
   include: ["**/.env", "**/.env.*"]
 ```
 
+Optional: `min_length`, `min_entropy` (Shannon entropy gate for secret-like rules), `flags: "i"` (regex flags `i m s U`), `description`, `message`, `references`.
+
+Validate and inspect:
+
