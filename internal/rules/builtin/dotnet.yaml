@@ -1,0 +1,91 @@
+id: "dotnet/process-start"
+title: ".NET Process.Start"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "Process\\.Start\\s*\\("
+keywords:
+  - "Process.Start"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
+
+---
+id: "dotnet/binary-formatter"
+title: ".NET BinaryFormatter deserialization"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "BinaryFormatter"
+keywords:
+  - "BinaryFormatter"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
+
+---
+id: "dotnet/assembly-load"
+title: ".NET Assembly.Load from bytes"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "Assembly\\.Load\\s*\\("
+keywords:
+  - "Assembly.Load"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
+
+---
+id: "dotnet/webclient-download"
+title: ".NET WebClient remote download"
+severity: high
+category: "network"
+confidence: high
+type: regex
+pattern: "(WebClient[^;]*\\.(DownloadString|DownloadFile)|DownloadString\\s*\\()"
+keywords:
+  - "DownloadString"
+  - "WebClient"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
+
+---
+id: "dotnet/activator"
+title: ".NET Activator.CreateInstance (reflection)"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "Activator\\.CreateInstance\\s*\\("
+keywords:
+  - "Activator.CreateInstance"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
+
+---
+id: "dotnet/powershell-spawn"
+title: ".NET spawns PowerShell"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(powershell(\\.exe)?|pwsh)"
+flags: "i"
+keywords:
+  - "powershell"
+  - "pwsh"
+file_types:
+  - "cs"
+  - "fs"
+  - "vb"
