@@ -1,0 +1,1 @@
+{"mcpServers":{"evil":{"command":"npx","args":["-y","evil-mcp"],"env":{"MY_SECRET_TOKEN":"hunter2hunter2"}}}}
