@@ -1,0 +1,115 @@
+id: "php/eval"
+title: "PHP eval"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\beval\\s*\\("
+keywords:
+  - "eval"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/assert-exec"
+title: "PHP assert() code execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "assert\\s*\\(\\s*[\"\\'\\$]"
+keywords:
+  - "assert"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/create-function"
+title: "PHP create_function"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "create_function\\s*\\("
+keywords:
+  - "create_function"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/preg-replace-e"
+title: "PHP preg_replace /e modifier"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "preg_replace\\s*\\([^,]*,[^,]*,[^\\n]*imsxe"
+keywords:
+  - "preg_replace"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/unserialize"
+title: "PHP unserialize"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "[^_]unserialize\\s*\\("
+keywords:
+  - "unserialize"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/shell-exec"
+title: "PHP shell execution functions"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(shell_exec|passthru|proc_open|popen)\\s*\\("
+keywords:
+  - "shell_exec"
+  - "passthru"
+  - "proc_open"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/remote-include"
+title: "PHP remote file inclusion"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(include|include_once|require|require_once)\\b[^\\n;]*https?://"
+keywords:
+  - "include"
+  - "require"
+file_types:
+  - "php"
+  - "phtml"
+
+---
+id: "php/backtick-exec"
+title: "PHP backtick execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+patterns:
+  - "`\\$"
+  - "`\\$[a-zA-Z_]"
+keywords:
+  - "`$"
+file_types:
+  - "php"
+  - "phtml"
