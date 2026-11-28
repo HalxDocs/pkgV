@@ -1,0 +1,114 @@
+id: "powershell/iex"
+title: "PowerShell Invoke-Expression"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(IEX|Invoke-Expression)\\b"
+flags: "i"
+keywords:
+  - "iex"
+  - "invoke-expression"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/download-cradle"
+title: "PowerShell download cradle"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "(DownloadString|DownloadFile|Invoke-WebRequest[^\\n]*\\|\\s*(IEX|Invoke-Expression)|net\\.webclient)"
+flags: "i"
+keywords:
+  - "downloadstring"
+  - "invoke-expression"
+  - "webclient"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/encoded-command"
+title: "PowerShell encoded command"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(-EncodedCommand|-enc\\b|-e\\s+[A-Za-z0-9+/=]{20,})"
+flags: "i"
+keywords:
+  - "-encodedcommand"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/defender-disable"
+title: "PowerShell disables Defender"
+severity: critical
+category: "persistence"
+confidence: high
+type: regex
+pattern: "(Set-MpPreference[^\\n]*(-DisableRealtimeMonitoring|-DisableBehaviorMonitoring)|Add-MpPreference[^\\n]*-ExclusionPath)"
+flags: "i"
+keywords:
+  - "set-mppreference"
+  - "add-mppreference"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/from-base64"
+title: "PowerShell FromBase64String decode"
+severity: medium
+category: "obfuscation"
+confidence: medium
+type: regex
+pattern: "FromBase64String\\s*\\("
+flags: "i"
+keywords:
+  - "frombase64string"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/hidden-window"
+title: "PowerShell hidden window process"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "-WindowStyle\\s+Hidden"
+flags: "i"
+keywords:
+  - "windowstyle"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
+
+---
+id: "powershell/reflection-load"
+title: "PowerShell reflection assembly load"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "Reflection\\.Assembly.*Load"
+flags: "i"
+keywords:
+  - "reflection.assembly"
+file_types:
+  - "ps1"
+  - "psm1"
+  - "psd1"
