@@ -1,0 +1,76 @@
+id: "rust/command-shell"
+title: "Rust Command spawns a shell"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "Command::new\\(\\s*\"(sh|bash|zsh|cmd|powershell|pwsh)\""
+keywords:
+  - "Command::new"
+file_types:
+  - "rs"
+
+---
+id: "rust/command-new"
+title: "Rust std::process::Command"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "Command::new\\s*\\("
+keywords:
+  - "Command::new"
+file_types:
+  - "rs"
+
+---
+id: "rust/libc-system"
+title: "Rust libc::system call"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "libc::system\\s*\\("
+keywords:
+  - "libc::system"
+file_types:
+  - "rs"
+
+---
+id: "rust/unsafe-block"
+title: "Rust unsafe block"
+severity: medium
+category: "execution"
+confidence: low
+type: regex
+pattern: "\\bunsafe\\s*\\{"
+keywords:
+  - "unsafe"
+file_types:
+  - "rs"
+
+---
+id: "rust/transmute"
+title: "Rust mem::transmute"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "(mem::transmute|transmute::<)"
+keywords:
+  - "transmute"
+file_types:
+  - "rs"
+
+---
+id: "rust/extern-c"
+title: "Rust extern C FFI block"
+severity: medium
+category: "execution"
+confidence: low
+type: regex
+pattern: "extern\\s+\"C\"\\s*\\{"
+keywords:
+  - "extern"
+file_types:
+  - "rs"
