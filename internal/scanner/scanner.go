@@ -9,7 +9,16 @@ import (
 )
 
 // Names lists the scanners that ship with pkgV.
-var Names = []string{"repo", "npm", "tools", "system"}
+var Names = []string{"repo", "npm", "deps", "tools", "system"}
+
+// Descriptions maps scanner names to one-line summaries.
+var Descriptions = map[string]string{
+	"repo":   "source trees in every language, binaries, and archives",
+	"npm":    "npm manifests, lifecycle scripts, lockfiles, config, and global packages",
+	"deps":   "Python, Go, Rust, Ruby, PHP, Java, .NET, Swift, Dart, Elixir and other package ecosystems",
+	"tools":  "MCP servers, AI coding tool settings, editor tasks, and prompt injection",
+	"system": "host persistence, shell startup, cron, services, SSH access, PATH, and processes",
+}
 
 // Options is the shared configuration handed to every scanner.
 type Options struct {
@@ -28,6 +37,10 @@ type Options struct {
 	NpmGlobal          bool
 	Verbose            bool
 	Debug              bool
+	IncludeBinaries    bool
+	ScanArchives       bool
+	FullSystem         bool
+	MaxFiles           int
 }
 
 // Result is the output of one scanner run.

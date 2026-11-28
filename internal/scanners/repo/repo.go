@@ -12,11 +12,52 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/HalxDocs/pkgV/internal/archivex"
+	"github.com/HalxDocs/pkgV/internal/binscan"
 	"github.com/HalxDocs/pkgV/internal/engine"
+	"github.com/HalxDocs/pkgV/internal/lang"
 	"github.com/HalxDocs/pkgV/internal/model"
 	"github.com/HalxDocs/pkgV/internal/scanner"
 	"github.com/HalxDocs/pkgV/internal/walker"
 )
+
+var selfExe = func() string {
+	exe, err := os.Executable()
+	if err != nil {
+		return ""
+	}
+	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
+		return resolved
+	}
+	return exe
+}()
+
+const (
+	binaryCap  = 16 << 20
+	archiveCap = 64 << 20
+)
+
+func hardCap(opts scanner.Options) int64 {
+	capBytes := opts.MaxFileSize
+	if opts.IncludeBinaries && capBytes < binaryCap {
+		capBytes = binaryCap
+	}
+	if opts.ScanArchives && capBytes < archiveCap {
+		capBytes = archiveCap
+	}
+	return capBytes
+}
+
+func unixMode(mode os.FileMode) uint32 {
+	m := uint32(mode.Perm())
+	if mode&os.ModeSetuid != 0 {
+		m |= 0o4000
+	}
+	if mode&os.ModeSetgid != 0 {
+		m |= 0o2000
+	}
+	return m
+}
 
 // Scanner walks repositories and evaluates content rules.
 type Scanner struct{}
@@ -25,7 +66,9 @@ type Scanner struct{}
 func (Scanner) Name() string { return "repo" }
 
 // Description implements scanner.Scanner.
-func (Scanner) Description() string { return "source trees, secrets, scripts, and suspicious code" }
+func (Scanner) Description() string {
+	return "source trees in every language, plus binaries (--include-binaries) and archives"
+}
 
 // Scan implements scanner.Scanner.
 func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result, error) {
@@ -78,6 +121,7 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 		display string
 		rel     string
 		size    int64
+		mode    os.FileMode
 	}
 	type outcome struct {
 		findings []model.Finding
@@ -97,12 +141,16 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 				if ctx.Err() != nil {
 					return
 				}
-				data, err := readLimited(item.path, opts.MaxFileSize)
+				if item.size > hardCap(opts) {
+					outcomes <- outcome{path: item.path}
+					continue
+				}
+				data, err := readLimited(item.path, hardCap(opts))
 				if err != nil {
 					outcomes <- outcome{path: item.path, err: err}
 					continue
 				}
-				findings := eng.ScanFile(item.display, data)
+				findings := scanData(eng, item.path, item.display, data, item.size, item.mode, opts)
 				outcomes <- outcome{findings: findings, bytes: int64(len(data)), path: item.path}
 			}
 		}()
@@ -116,13 +164,15 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 			Root:             root,
 			IncludeHidden:    opts.IncludeHidden,
 			RespectGitignore: opts.RespectGitignore,
-			MaxFileSize:      opts.MaxFileSize,
+			MaxFileSize:      hardCap(opts),
 			Exclude:          opts.Exclude,
 			IgnorePaths:      opts.IgnorePaths,
+			FullSystem:       opts.FullSystem,
+			MaxFiles:         opts.MaxFiles,
 		}, func(file walker.File) error {
 			display := displayPath(file.Path)
 			select {
-			case work <- workItem{path: file.Path, display: display, rel: file.Rel, size: file.Size}:
+			case work <- workItem{path: file.Path, display: display, rel: file.Rel, size: file.Size, mode: file.Mode}:
 				return nil
 			case <-ctx.Done():
 				return ctx.Err()
@@ -172,15 +222,55 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 
 func scanFile(ctx context.Context, path string, size int64, eng *engine.Engine, opts scanner.Options, result *scanner.Result) {
 	_ = ctx
-	data, err := readLimited(path, opts.MaxFileSize)
+	data, err := readLimited(path, hardCap(opts))
 	if err != nil {
 		result.AddError("repo", path, err)
 		return
 	}
-	_ = size
-	result.Findings = append(result.Findings, eng.ScanFile(displayPath(path), data)...)
+	info, _ := os.Stat(path)
+	var mode os.FileMode
+	if info != nil {
+		mode = info.Mode()
+	}
+	result.Findings = append(result.Findings, scanData(eng, path, displayPath(path), data, size, mode, opts)...)
 	result.Stats.FilesScanned++
 	result.Stats.BytesScanned += int64(len(data))
+}
+
+// scanData routes one file by kind: archive, binary, or text source in any
+// language. size/mode come from the walker stat.
+func scanData(eng *engine.Engine, path, display string, data []byte, size int64, mode os.FileMode, opts scanner.Options) []model.Finding {
+	if selfExe != "" {
+		if resolved, err := filepath.EvalSymlinks(path); err == nil && resolved == selfExe {
+			return nil
+		}
+	}
+	if opts.ScanArchives && archivex.IsArchiveData(display, data) {
+		findings, res := archivex.Inspect(display, data, 0)
+		for _, entry := range res.Entries {
+			if len(entry.Data) == 0 {
+				continue
+			}
+			findings = append(findings, eng.ScanFile(display+"!"+entry.Name, entry.Data)...)
+		}
+		return findings
+	}
+	kind := binscan.DetectKind(data)
+	isBinary := kind == binscan.KindELF || kind == binscan.KindMachO || kind == binscan.KindPE ||
+		kind == binscan.KindClass || kind == binscan.KindWasm || kind == binscan.KindArchive ||
+		kind == binscan.KindUnknown || lang.IsBinaryName(display)
+	if isBinary {
+		if !opts.IncludeBinaries {
+			return nil
+		}
+		findings := binscan.Scan(display, data, unixMode(mode), size)
+		findings = append(findings, eng.ScanFile(display+"!strings", binscan.StringsText(data))...)
+		return findings
+	}
+	if opts.MaxFileSize > 0 && size > opts.MaxFileSize {
+		return nil
+	}
+	return eng.ScanFile(display, data)
 }
 
 func readLimited(path string, max int64) ([]byte, error) {

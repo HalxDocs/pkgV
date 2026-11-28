@@ -42,12 +42,15 @@ type Config struct {
 	System             bool           `yaml:"system"`
 	NpmGlobal          bool           `yaml:"npm_global"`
 	FollowSymlinks     bool           `yaml:"follow_symlinks"`
+	IncludeBinaries    bool           `yaml:"include_binaries"`
+	ScanArchives       bool           `yaml:"scan_archives"`
+	FullSystem         bool           `yaml:"full_system"`
 }
 
 // Default returns the configuration used when no file is present.
 func Default() Config {
 	return Config{
-		Scanners:           []string{"repo", "npm", "tools"},
+		Scanners:           []string{"repo", "npm", "deps", "tools"},
 		Severity:           model.SeverityLow,
 		Format:             "table",
 		FailOn:             model.SeverityHigh,
@@ -61,6 +64,7 @@ func Default() Config {
 		IgnoreRules:        []string{},
 		RedactSecrets:      true,
 		NpmGlobal:          true,
+		ScanArchives:       true,
 	}
 }
 
@@ -252,7 +256,7 @@ func NormalizeScanners(values []string) []string {
 	}
 	for _, value := range values {
 		if strings.EqualFold(value, "all") {
-			for _, name := range []string{"repo", "npm", "tools", "system"} {
+			for _, name := range []string{"repo", "npm", "deps", "tools", "system"} {
 				add(name)
 			}
 			continue
