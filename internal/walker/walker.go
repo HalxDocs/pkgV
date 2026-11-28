@@ -26,6 +26,13 @@ var DefaultDirs = map[string]struct{}{
 	"Pods": {}, "DerivedData": {}, ".gradle": {}, ".m2": {},
 }
 
+// SystemSkipTop are top-level directory names skipped during a
+// whole-computer scan: pseudo-filesystems and package stores that would
+// otherwise dominate or corrupt a disk walk.
+var SystemSkipTop = map[string]struct{}{
+	"proc": {}, "sys": {}, "dev": {}, "run": {}, "snap": {},
+}
+
 // Options controls traversal.
 type Options struct {
 	Root             string
@@ -35,6 +42,14 @@ type Options struct {
 	Exclude          []string
 	IgnorePaths      []string
 	MaxFileSize      int64
+	// SkipTopLevel names top-level directories under Root to skip entirely
+	// (used for "/" whole-computer scans).
+	SkipTopLevel []string
+	// MaxFiles caps visited files; 0 means unlimited. Traversal stops
+	// cleanly (no error) when the cap is hit.
+	MaxFiles int
+	// FullSystem enables the pseudo-filesystem skips for "/" scans.
+	FullSystem bool
 }
 
 // File describes a regular file selected for scanning.
@@ -90,9 +105,32 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		}
 		base := entry.Name()
 		if entry.IsDir() {
-			if _, skip := DefaultDirs[base]; skip {
-				stats.Skipped++
-				return fs.SkipDir
+			topLevel := !strings.Contains(rel, "/")
+			if topLevel {
+				if _, skip := SystemSkipTop[base]; skip && root == string(filepath.Separator) {
+					stats.Skipped++
+					return fs.SkipDir
+				}
+				for _, skip := range opts.SkipTopLevel {
+					if base == skip {
+						stats.Skipped++
+						return fs.SkipDir
+					}
+				}
+			}
+			if opts.FullSystem && root == string(filepath.Separator) {
+				// Still skip pseudo filesystems on a full scan even if the
+				// caller only set FullSystem.
+				if _, skip := SystemSkipTop[base]; skip && topLevel {
+					stats.Skipped++
+					return fs.SkipDir
+				}
+			}
+			if !opts.FullSystem {
+				if _, skip := DefaultDirs[base]; skip {
+					stats.Skipped++
+					return fs.SkipDir
+				}
 			}
 			if !opts.IncludeHidden && strings.HasPrefix(base, ".") {
 				stats.Skipped++
@@ -138,6 +176,9 @@ func Walk(ctx context.Context, opts Options, visit func(File) error) (Stats, err
 		if opts.MaxFileSize > 0 && info.Size() > opts.MaxFileSize {
 			stats.Skipped++
 			return nil
+		}
+		if opts.MaxFiles > 0 && stats.Visited >= opts.MaxFiles {
+			return fs.SkipAll
 		}
 		stats.Visited++
 		return visit(File{Path: path, Rel: rel, Size: info.Size(), Mode: info.Mode()})
