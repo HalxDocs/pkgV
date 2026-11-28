@@ -1,0 +1,102 @@
+id: "ruby/eval"
+title: "Ruby eval"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\beval\\s*\\("
+keywords:
+  - "eval"
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
+
+---
+id: "ruby/instance-eval"
+title: "Ruby instance_eval/class_eval"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(instance_eval|class_eval|module_eval)"
+keywords:
+  - "instance_eval"
+  - "class_eval"
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
+
+---
+id: "ruby/system-interpolation"
+title: "Ruby system() with interpolation"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bsystem\\s*\\(?\\s*[\"\\'][^\"\\']*#\\{"
+keywords:
+  - "system"
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
+
+---
+id: "ruby/marshal-load"
+title: "Ruby Marshal.load deserialization"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+patterns:
+  - "Marshal\\.load\\s*\\("
+  - "Marshal\\.restore\\s*\\("
+keywords:
+  - "Marshal.load"
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
+
+---
+id: "ruby/open-uri"
+title: "Ruby open-uri remote fetch"
+severity: medium
+category: "network"
+confidence: medium
+type: regex
+patterns:
+  - "URI\\.open\\s*\\("
+  - "open-uri"
+keywords:
+  - "URI.open"
+  - "open-uri"
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
+
+---
+id: "ruby/backtick-exec"
+title: "Ruby backtick/%x execution"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+patterns:
+  - "`[^`]+#\\{"
+  - "%x\\["
+keywords:
+  - "%x["
+file_types:
+  - "rb"
+  - "rake"
+  - "gemspec"
+  - "ru"
