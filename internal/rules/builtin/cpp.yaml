@@ -1,0 +1,123 @@
+id: "c/system-call"
+title: "C/C++ system() call"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bsystem\\s*\\("
+keywords:
+  - "system("
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
+
+---
+id: "c/popen"
+title: "C/C++ popen()"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bpopen\\s*\\("
+keywords:
+  - "popen"
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
+
+---
+id: "c/unsafe-string-funcs"
+title: "C unsafe string functions"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "\\b(strcpy|strcat|sprintf|gets|vsprintf)\\s*\\("
+keywords:
+  - "strcpy"
+  - "strcat"
+  - "sprintf"
+  - "gets"
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
+
+---
+id: "c/dlopen"
+title: "C dlopen/dlsym dynamic loading"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "\\b(dlopen|dlsym|LoadLibrary|GetProcAddress)\\s*\\("
+keywords:
+  - "dlopen"
+  - "LoadLibrary"
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
+
+---
+id: "c/inline-asm"
+title: "C/C++ inline assembly"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "(__asm__|asm\\s+volatile|asm\\s*\\()"
+keywords:
+  - "__asm__"
+  - "asm "
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
+
+---
+id: "c/exec-family"
+title: "C exec* family"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bexec[lvp]*\\s*\\("
+keywords:
+  - "exec"
+file_types:
+  - "c"
+  - "h"
+  - "cpp"
+  - "cc"
+  - "cxx"
+  - "hpp"
+  - "hh"
+  - "hxx"
