@@ -1,0 +1,136 @@
+id: "jvm/runtime-exec"
+title: "JVM Runtime.exec"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "Runtime\\.getRuntime\\(\\)\\.exec\\s*\\("
+keywords:
+  - "getRuntime"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/process-builder"
+title: "JVM ProcessBuilder"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "new\\s+ProcessBuilder\\s*\\("
+keywords:
+  - "ProcessBuilder"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/script-engine"
+title: "JVM script engine evaluation"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(ScriptEngineManager|getEngineByName|ScriptEngine\\.eval)"
+keywords:
+  - "ScriptEngine"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/unsafe-deserialization"
+title: "JVM unsafe Java deserialization"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "(ObjectInputStream|readObject\\s*\\()"
+keywords:
+  - "ObjectInputStream"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/set-accessible"
+title: "JVM reflection setAccessible"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "setAccessible\\(\\s*true\\s*\\)"
+keywords:
+  - "setAccessible"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/define-class"
+title: "JVM dynamic class definition"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "defineClass\\s*\\("
+keywords:
+  - "defineClass"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/jndi-lookup"
+title: "JVM JNDI lookup (possible Log4Shell pattern)"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "(InitialContext[^;]*\\.lookup\\s*\\(|jndi\\s*:|ldap://|rmi://)"
+keywords:
+  - "lookup"
+  - "ldap://"
+  - "rmi://"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
+
+---
+id: "jvm/url-classloader"
+title: "JVM URLClassLoader remote loading"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "URLClassLoader"
+keywords:
+  - "URLClassLoader"
+file_types:
+  - "java"
+  - "kt"
+  - "kts"
+  - "scala"
+  - "groovy"
