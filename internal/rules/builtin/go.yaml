@@ -1,0 +1,118 @@
+id: "go/exec-command"
+title: "Go os/exec command execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "exec\\.Command\\s*\\("
+keywords:
+  - "exec.Command"
+file_types:
+  - "go"
+
+---
+id: "go/exec-shell"
+title: "Go executes a shell"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "exec\\.Command\\(\\s*\"(sh|bash|zsh|cmd|powershell)\""
+keywords:
+  - "exec.Command"
+file_types:
+  - "go"
+
+---
+id: "go/syscall-exec"
+title: "Go syscall.Exec replaces process"
+severity: critical
+category: "execution"
+confidence: high
+type: regex
+pattern: "syscall\\.Exec\\s*\\("
+keywords:
+  - "syscall.Exec"
+file_types:
+  - "go"
+
+---
+id: "go/plugin-open"
+title: "Go plugin loaded at runtime"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "plugin\\.Open\\s*\\("
+keywords:
+  - "plugin.Open"
+file_types:
+  - "go"
+
+---
+id: "go/insecure-tls"
+title: "Go TLS verification disabled"
+severity: critical
+category: "network"
+confidence: high
+type: regex
+pattern: "InsecureSkipVerify\\s*:\\s*true"
+keywords:
+  - "InsecureSkipVerify"
+file_types:
+  - "go"
+
+---
+id: "go/unsafe-pointer"
+title: "Go unsafe.Pointer use"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "unsafe\\.Pointer"
+keywords:
+  - "unsafe.Pointer"
+file_types:
+  - "go"
+
+---
+id: "go/cgo"
+title: "Go cgo native code"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "import\\s+\"C\""
+keywords:
+  - "import \"C\""
+file_types:
+  - "go"
+
+---
+id: "go/weak-crypto"
+title: "Go weak hash (MD5/SHA1)"
+severity: medium
+category: "crypto"
+confidence: medium
+type: regex
+pattern: "(crypto/md5|crypto/sha1|md5\\.New|sha1\\.New)"
+keywords:
+  - "crypto/md5"
+  - "crypto/sha1"
+  - "md5.New"
+  - "sha1.New"
+file_types:
+  - "go"
+
+---
+id: "go/reflect-call"
+title: "Go reflective call"
+severity: low
+category: "execution"
+confidence: low
+type: regex
+pattern: "reflect\\.ValueOf\\([^)]*\\)\\.Call"
+keywords:
+  - "reflect.ValueOf"
+file_types:
+  - "go"
