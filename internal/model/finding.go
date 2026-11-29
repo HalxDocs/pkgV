@@ -25,6 +25,12 @@ type Finding struct {
 	References  []string `json:"references,omitempty" yaml:"references,omitempty"`
 	Tags        []string `json:"tags,omitempty" yaml:"tags,omitempty"`
 	Fingerprint string   `json:"fingerprint" yaml:"fingerprint"`
+	// RiskScore is a 0-100 composite computed at finalize time from
+	// severity, confidence, and the capabilities implied by the rule.
+	RiskScore int `json:"risk_score,omitempty" yaml:"risk_score,omitempty"`
+	// Capabilities names what the flagged code can do (exec, network,
+	// persistence, credential-access, ...) for triage and correlation.
+	Capabilities []string `json:"capabilities,omitempty" yaml:"capabilities,omitempty"`
 }
 
 // Location returns a compact file:line:column location.

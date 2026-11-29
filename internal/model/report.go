@@ -34,7 +34,20 @@ type Report struct {
 	Scanners      []string    `json:"scanners"`
 	Stats         Stats       `json:"stats"`
 	Findings      []Finding   `json:"findings"`
+	Components    []Component `json:"components,omitempty"`
 	Errors        []ScanError `json:"errors,omitempty"`
+}
+
+// Component is one dependency discovered in a manifest, for SBOM output
+// and vulnerability lookup. Version is the declared spec; CleanVersion is
+// the best-effort pinned version extracted from it ("" when unpinned).
+type Component struct {
+	Name         string `json:"name" yaml:"name"`
+	Version      string `json:"version,omitempty" yaml:"version,omitempty"`
+	CleanVersion string `json:"clean_version,omitempty" yaml:"clean_version,omitempty"`
+	Ecosystem    string `json:"ecosystem" yaml:"ecosystem"`
+	PURL         string `json:"purl,omitempty" yaml:"purl,omitempty"`
+	SourceFile   string `json:"source_file,omitempty" yaml:"source_file,omitempty"`
 }
 
 // NewReport creates an empty, well-formed report.
@@ -70,6 +83,7 @@ func (r *Report) Finalize() {
 	})
 	for i := range r.Findings {
 		r.Findings[i].EnsureFingerprint()
+		r.Findings[i].Score()
 	}
 	r.Stats.Findings = len(r.Findings)
 	if !r.StartedAt.IsZero() {
