@@ -29,7 +29,8 @@ func pythonTyposquat(name string) string {
 	for _, pop := range pythonPopular {
 		pop = strings.TrimSpace(pop)
 		if len(pop) >= 5 && len(name) >= 5 && abs(len(pop)-len(name)) <= 1 {
-			if levenshtein(pop, name) == 1 {
+			d := levenshtein(pop, name)
+			if d == 1 || (d == 2 && len(pop) >= 7 && pop[0] == name[0]) {
 				return pop
 			}
 		}

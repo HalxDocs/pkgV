@@ -151,7 +151,7 @@ func analyzeCsproj(path string, data []byte) []model.Finding {
 			if !strings.Contains(rest, "Version") {
 				// Version may be a child element on the next line; only flag
 				// self-closing tags without Version.
-				if strings.HasSuffix(strings.TrimSpace(line), "/>") {
+				if strings.HasSuffix(strings.TrimSpace(m[0]), "/>") {
 					findings = append(findings, newFinding("deps/unpinned-dependency", model.SeverityLow, path, i+1,
 						"NuGet PackageReference "+name+" has no pinned Version."))
 				}
