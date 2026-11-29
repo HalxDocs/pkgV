@@ -62,6 +62,9 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		st.scanPath,
 		st.scanProcesses,
 	}
+	if opts.FullSystem {
+		checks = append(checks, st.scanSetuidSystem)
+	}
 	for _, check := range checks {
 		if ctx.Err() != nil {
 			return result, ctx.Err()
