@@ -142,6 +142,9 @@ func IsArchiveName(path string) bool {
 	return false
 }
 
+// All returns every registry entry in declaration order.
+func All() []Info { return append([]Info(nil), registry...) }
+
 // Names returns sorted unique language names in the registry.
 func Names() []string {
 	seen := map[string]struct{}{}
