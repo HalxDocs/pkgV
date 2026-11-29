@@ -149,6 +149,17 @@ func analyzeManifest(path string, opts scanner.Options, result *scanner.Result) 
 		return err
 	}
 	_ = data
+	for name, spec := range parsed.allDependencies() {
+		clean := model.CleanVersionOf(spec)
+		purl := "pkg:npm/" + name
+		if clean != "" {
+			purl += "@" + clean
+		}
+		result.Components = append(result.Components, model.Component{
+			Name: name, Version: spec, CleanVersion: clean,
+			Ecosystem: "npm", PURL: purl, SourceFile: filepath.ToSlash(path),
+		})
+	}
 	analyzeScripts(parsed, data, result)
 	analyzeDependencySpecs(parsed, data, result)
 	analyzeTyposquatting(parsed, data, result)
