@@ -22,8 +22,15 @@ jobs:
       - name: Dogfood scan (repo scanner, critical gate)
         run: ./pkgv scan --scanners repo --fail-on critical --no-npm-global .
       - name: Smoke fixtures
+        # Run from /tmp so the repo dogfood .pkgv.yaml (which ignores
+        # testdata/**) does not filter the evil fixtures.
+        working-directory: /tmp
         run: |
-          ./pkgv scan --scanners repo --no-fail testdata/evil -f json -o /tmp/evil.json
+          "$GITHUB_WORKSPACE/pkgv" scan --scanners repo,deps --no-fail "$GITHUB_WORKSPACE/testdata/evil" -f json -o /tmp/evil.json
           grep -q "curl-pipe-shell" /tmp/evil.json
-          ./pkgv scan --scanners repo --no-fail testdata/clean -f json -o /tmp/clean.json
+          "$GITHUB_WORKSPACE/pkgv" scan --include-binaries --scanners repo,deps --no-fail "$GITHUB_WORKSPACE/testdata/multi" -f json -o /tmp/multi.json
+          grep -q "go/exec-shell" /tmp/multi.json
+          grep -q "binary/miner-pool" /tmp/multi.json
+          grep -q "typosquat" /tmp/multi.json
+          "$GITHUB_WORKSPACE/pkgv" scan --scanners repo --no-fail "$GITHUB_WORKSPACE/testdata/clean" -f json -o /tmp/clean.json
           if grep -q '"severity": "critical"' /tmp/clean.json; then echo "clean fixture produced critical findings" && exit 1; fi

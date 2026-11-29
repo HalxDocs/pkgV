@@ -16,6 +16,8 @@ ignore_paths:
   - "testdata/**"
   - "internal/rules/builtin/**"
   - "internal/scanners/**"
+  - "internal/binscan/**"
+  - "internal/archivex/**"
   - "**/go.sum"
   - "README.md"
   - "docs/**"
