@@ -9,6 +9,9 @@ include_hidden: true
 respect_gitignore: true
 redact_secrets: true
 npm_global: true
+include_binaries: false
+scan_archives: true
+full_system: false
 exclude: ["**/*.lock", "**/dist/**"]
 ignore_paths: ["examples/**", "testdata/**"]
 ignore_rules: ["obfuscation/base64-blob", "secrets/entropy-token"]

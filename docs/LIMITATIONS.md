@@ -7,6 +7,6 @@ pkgV is a fast, read-only static scanner — not an antivirus, EDR, or sandbox.
 - **npm typosquatting** uses a small built-in popularity list + edit-distance/lookalike checks, not a live registry database.
 - **System scanner** is heuristic (cron/systemd/shell/SSH/PATH/process indicators). A finding means "review this", not "you are compromised".
 - **Home-dir AI configs** are scanned by the `tools` scanner even when the scan root is a project; use `--scanners repo` for pure-repo CI scans.
-- Large binaries are skipped by size cap (`--max-file-size`, default 2MiB); archives are not extracted.
+- Large text files are skipped by size cap (`--max-file-size`, default 2MiB); binaries are capped at 16MiB and archives at 64MiB when enabled, and archive entries are scanned in memory (never extracted to disk, nested depth limited). Binary detection is strings/entropy based, so packed/encrypted payloads with no readable strings can evade it.
 
 Combine pkgV with lockfile review, dependency pinning, `npm audit`, and CI secret scanning.
