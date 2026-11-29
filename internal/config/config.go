@@ -223,6 +223,12 @@ func (c *Config) ApplyEnv() error {
 	if _, ok := os.LookupEnv("NO_COLOR"); ok {
 		c.NoColor = true
 	}
+	if v := os.Getenv("PKGV_FULL_SYSTEM"); v == "1" || strings.EqualFold(v, "true") {
+		c.FullSystem = true
+	}
+	if v := os.Getenv("PKGV_INCLUDE_BINARIES"); v == "1" || strings.EqualFold(v, "true") {
+		c.IncludeBinaries = true
+	}
 	return nil
 }
 
