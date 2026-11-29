@@ -1,7 +1,7 @@
 # pkgV dogfood configuration for this repository.
 # Detector sources intentionally contain the danger strings they look for,
 # testdata/evil is a malicious fixture, and go.sum hashes trip entropy rules.
-scanners: [repo, npm, tools]
+scanners: [repo, npm, deps, tools]
 severity: low
 fail_on: high
 format: table
