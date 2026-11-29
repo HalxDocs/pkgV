@@ -144,7 +144,7 @@ func (c *Config) Validate() error {
 		return errors.New("max_findings_per_file cannot be negative")
 	}
 	switch c.Format {
-	case "table", "json", "sarif", "markdown", "csv", "jsonl":
+	case "table", "json", "sarif", "markdown", "csv", "jsonl", "cyclonedx":
 	default:
 		return fmt.Errorf("unsupported format %q", c.Format)
 	}
@@ -262,7 +262,7 @@ func NormalizeScanners(values []string) []string {
 	}
 	for _, value := range values {
 		if strings.EqualFold(value, "all") {
-			for _, name := range []string{"repo", "npm", "deps", "tools", "system"} {
+			for _, name := range []string{"repo", "npm", "deps", "tools", "system", "history"} {
 				add(name)
 			}
 			continue
