@@ -15,6 +15,7 @@ import (
 	"github.com/HalxDocs/pkgV/internal/report"
 	"github.com/HalxDocs/pkgV/internal/rules"
 	"github.com/HalxDocs/pkgV/internal/scanner"
+	"github.com/HalxDocs/pkgV/internal/scanners/deps"
 	"github.com/HalxDocs/pkgV/internal/scanners/npm"
 	"github.com/HalxDocs/pkgV/internal/scanners/repo"
 	"github.com/HalxDocs/pkgV/internal/scanners/system"
@@ -42,6 +43,12 @@ func newScanCommand(a *app) *cobra.Command {
 				return err
 			}
 			roots := args
+			if cfg.FullSystem {
+				roots = []string{"/"}
+				if !cfg.Quiet {
+					fmt.Fprintln(cmd.ErrOrStderr(), "pkgv: full-system scan of / — this can take a long time on a large disk; Ctrl+C stops it")
+				}
+			}
 			if len(roots) == 0 {
 				roots = []string{"."}
 			}
@@ -80,6 +87,10 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		a.logger.Verbosef("loaded %d rules", set.Len())
 	}
 	home, _ := os.UserHomeDir()
+	maxFiles := 0
+	if cfg.FullSystem {
+		maxFiles = 400000
+	}
 	opts := scanner.Options{
 		Roots:              roots,
 		Exclude:            cfg.Exclude,
@@ -96,10 +107,15 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		NpmGlobal:          cfg.NpmGlobal,
 		Verbose:            cfg.Verbose,
 		Debug:              cfg.Verbose,
+		IncludeBinaries:    cfg.IncludeBinaries,
+		ScanArchives:       cfg.ScanArchives,
+		FullSystem:         cfg.FullSystem,
+		MaxFiles:           maxFiles,
 	}
 	available := map[string]scanner.Scanner{
 		"repo":   repo.Scanner{},
 		"npm":    npm.Scanner{},
+		"deps":   deps.Scanner{},
 		"tools":  tools.Scanner{},
 		"system": system.Scanner{},
 	}

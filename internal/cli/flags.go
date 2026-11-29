@@ -10,32 +10,37 @@ import (
 )
 
 type scanFlags struct {
-	format         string
-	severity       string
-	failOn         string
-	scanners       []string
-	all            bool
-	system         bool
-	exclude        []string
-	ignorePath     []string
-	ignoreRule     []string
-	rulePaths      []string
-	baseline       string
-	jobs           int
-	maxFileSize    string
-	maxFindings    int
-	includeHidden  bool
-	excludeHidden  bool
-	noGitignore    bool
-	showSecrets    bool
-	redactSecrets  bool
-	npmGlobal      bool
-	noNpmGlobal    bool
-	output         string
-	noSummary      bool
-	noFail         bool
-	noBuiltinRules bool
-	listScanners   bool
+	format          string
+	severity        string
+	failOn          string
+	scanners        []string
+	all             bool
+	system          bool
+	exclude         []string
+	ignorePath      []string
+	ignoreRule      []string
+	rulePaths       []string
+	baseline        string
+	jobs            int
+	maxFileSize     string
+	maxFindings     int
+	includeHidden   bool
+	excludeHidden   bool
+	noGitignore     bool
+	showSecrets     bool
+	redactSecrets   bool
+	npmGlobal       bool
+	noNpmGlobal     bool
+	output          string
+	noSummary       bool
+	noFail          bool
+	noBuiltinRules  bool
+	listScanners    bool
+	fullSystem      bool
+	includeBinaries bool
+	noBinaries      bool
+	scanArchives    bool
+	noArchives      bool
 }
 
 func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
@@ -46,7 +51,7 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	flags.StringVarP(&f.format, "format", "f", "", "output format: table, json, jsonl, sarif, markdown, csv")
 	flags.StringVarP(&f.severity, "severity", "s", "", "minimum severity to report: info, low, medium, high, critical")
 	flags.StringVar(&f.failOn, "fail-on", "", "exit 1 at or above this severity: low, medium, high, critical")
-	flags.StringSliceVar(&f.scanners, "scanners", nil, "scanners to run (comma-separated): repo,npm,tools,system")
+	flags.StringSliceVar(&f.scanners, "scanners", nil, "scanners to run (comma-separated): repo,npm,deps,tools,system")
 	flags.BoolVar(&f.all, "all", false, "run every scanner, including system")
 	flags.BoolVar(&f.system, "system", false, "add the host system scanner")
 	flags.StringSliceVar(&f.exclude, "exclude", nil, "additional glob patterns to skip")
@@ -69,6 +74,12 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	flags.BoolVar(&f.noFail, "no-fail", false, "always exit 0 when the scan completes")
 	flags.BoolVar(&f.noBuiltinRules, "no-builtin-rules", false, "use only rules supplied with --rules")
 	flags.BoolVar(&f.listScanners, "list-scanners", false, "list available scanners and exit")
+	flags.BoolVar(&f.fullSystem, "full-system", false, "scan the entire computer: root /, all scanners, binaries and archives")
+	flags.BoolVar(&f.fullSystem, "entire-computer", false, "alias for --full-system")
+	flags.BoolVar(&f.includeBinaries, "include-binaries", false, "scan compiled binaries (strings, entropy, known-bad indicators)")
+	flags.BoolVar(&f.noBinaries, "no-binaries", false, "skip binary files")
+	flags.BoolVar(&f.scanArchives, "scan-archives", false, "inspect archives (zip/tar/jar/wheel/...) in memory")
+	flags.BoolVar(&f.noArchives, "no-archives", false, "skip archive files")
 	return f
 }
 
@@ -162,6 +173,32 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	if f.noNpmGlobal {
 		cfg.NpmGlobal = false
 	}
+	if f.includeBinaries && f.noBinaries {
+		return cfg, fmt.Errorf("--include-binaries and --no-binaries cannot be used together")
+	}
+	if f.includeBinaries {
+		cfg.IncludeBinaries = true
+	}
+	if f.noBinaries {
+		cfg.IncludeBinaries = false
+	}
+	if f.scanArchives && f.noArchives {
+		return cfg, fmt.Errorf("--scan-archives and --no-archives cannot be used together")
+	}
+	if f.scanArchives {
+		cfg.ScanArchives = true
+	}
+	if f.noArchives {
+		cfg.ScanArchives = false
+	}
+	if f.fullSystem {
+		cfg.FullSystem = true
+		cfg.Scanners = config.NormalizeScanners([]string{"all"})
+		cfg.IncludeBinaries = true
+		cfg.ScanArchives = true
+		cfg.RespectGitignore = false
+		cfg.IncludeHidden = true
+	}
 	cfg.Scanners = config.NormalizeScanners(cfg.Scanners)
 	if err := validateScanners(cfg.Scanners); err != nil {
 		return cfg, err
@@ -173,7 +210,7 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 }
 
 func validateScanners(values []string) error {
-	known := map[string]struct{}{"repo": {}, "npm": {}, "tools": {}, "system": {}}
+	known := map[string]struct{}{"repo": {}, "npm": {}, "deps": {}, "tools": {}, "system": {}}
 	for _, value := range values {
 		if _, ok := known[value]; !ok {
 			return fmt.Errorf("unknown scanner %q", value)

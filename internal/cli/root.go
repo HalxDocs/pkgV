@@ -94,6 +94,7 @@ func NewRoot() *cobra.Command {
 	root.AddCommand(newInitCommand(a))
 	root.AddCommand(newDoctorCommand(a))
 	root.AddCommand(newScannersCommand(a))
+	root.AddCommand(newLanguagesCommand(a))
 	root.AddCommand(newVersionCommand())
 	return root
 }

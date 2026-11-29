@@ -11,6 +11,7 @@ import (
 
 	"github.com/HalxDocs/pkgV/internal/baseline"
 	"github.com/HalxDocs/pkgV/internal/config"
+	"github.com/HalxDocs/pkgV/internal/lang"
 	"github.com/HalxDocs/pkgV/internal/model"
 	"github.com/HalxDocs/pkgV/internal/output"
 	"github.com/HalxDocs/pkgV/internal/rules"
@@ -38,14 +39,24 @@ func newScannersCommand(a *app) *cobra.Command {
 		Run: func(cmd *cobra.Command, args []string) {
 			w := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
 			fmt.Fprintln(w, "NAME\tDESCRIPTION")
-			descs := map[string]string{
-				"repo":   "source trees, secrets, scripts, and suspicious code",
-				"npm":    "npm manifests, lifecycle scripts, lockfiles, config, and global packages",
-				"tools":  "MCP servers, AI coding tool settings, editor tasks, and prompt injection",
-				"system": "host persistence, shell startup, cron, services, SSH access, PATH, and processes",
-			}
 			for _, name := range scanner.Names {
-				fmt.Fprintf(w, "%s\t%s\n", name, descs[name])
+				fmt.Fprintf(w, "%s\t%s\n", name, scanner.Descriptions[name])
+			}
+			_ = w.Flush()
+		},
+	}
+}
+
+func newLanguagesCommand(a *app) *cobra.Command {
+	return &cobra.Command{
+		Use:   "languages",
+		Short: "List recognized languages, file types, and ecosystems",
+		Args:  cobra.NoArgs,
+		Run: func(cmd *cobra.Command, args []string) {
+			w := tabwriter.NewWriter(cmd.OutOrStdout(), 0, 4, 2, ' ', 0)
+			fmt.Fprintln(w, "LANGUAGE\tEXTENSIONS\tECOSYSTEM\tCATEGORY")
+			for _, info := range lang.All() {
+				fmt.Fprintf(w, "%s\t%s\t%s\t%s\n", info.Name, strings.Join(info.Exts, ","), info.Ecosystem, info.Category)
 			}
 			_ = w.Flush()
 		},
@@ -68,7 +79,7 @@ func newInitCommand(a *app) *cobra.Command {
 				return fmt.Errorf("%s already exists (use --force to overwrite)", path)
 			}
 			content := `# pkgV configuration — see docs/CONFIGURATION.md
-scanners: [repo, npm, tools]
+scanners: [repo, npm, deps, tools]
 severity: low
 fail_on: high
 format: table
