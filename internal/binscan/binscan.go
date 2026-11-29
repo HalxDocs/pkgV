@@ -219,6 +219,11 @@ func Scan(displayPath string, data []byte, mode uint32, size int64) []model.Find
 		}
 		strRatio = float64(strBytes) / float64(len(data))
 	}
+	findings = append(findings, CapabilityFindings(filepath.ToSlash(displayPath), joined)...)
+	if kind == KindPE {
+		findings = append(findings, PESectionFindings(filepath.ToSlash(displayPath), data)...)
+	}
+
 	if ent >= 7.2 && strRatio < 0.08 && len(data) >= 8192 && executable {
 		add("binary/packed-or-encrypted", "executable looks packed or encrypted", model.SeverityMedium,
 			fmt.Sprintf("High entropy (%.1f bits/byte) with few printable strings suggests packed/encrypted code.", ent))
