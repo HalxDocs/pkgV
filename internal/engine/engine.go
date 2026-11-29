@@ -75,8 +75,14 @@ func (e *Engine) RuleCount() int {
 	return len(e.rules)
 }
 
-// ScanFile evaluates every applicable rule against one file.
+// ScanFile evaluates every applicable rule against one file, then
+// deep-decoding: embedded base64/hex/XOR payloads are decoded (bounded)
+// and re-scanned so second-stage code cannot hide behind encoding.
 func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
+	return e.scanFile(displayPath, data, 0)
+}
+
+func (e *Engine) scanFile(displayPath string, data []byte, depth int) []model.Finding {
 	if e == nil || len(e.rules) == 0 {
 		return nil
 	}
@@ -124,7 +130,30 @@ func (e *Engine) ScanFile(displayPath string, data []byte) []model.Finding {
 		}
 		e.scanAny(compiled, displayPath, data, lineIndex, &findings, seen)
 	}
+	if depth < maxDecodeDepth && text {
+		for _, cand := range decodeCandidates(data) {
+			sub := e.scanFile(displayPath+"!"+cand.Kind, cand.Data, depth+1)
+			for _, f := range sub {
+				if depth > 0 {
+					f.Snippet = truncateSnippet(f.Snippet)
+				}
+				findings = append(findings, f)
+				if len(findings) >= e.opts.MaxFindingsPerFile {
+					return findings
+				}
+			}
+			// A decoded payload that itself matched serious rules is
+			// evidence; plain decoded blobs with no matches stay silent.
+		}
+	}
 	return findings
+}
+
+func truncateSnippet(s string) string {
+	if len(s) > 240 {
+		return s[:240] + "..."
+	}
+	return s
 }
 
 func alwaysRule(index *keywordIndex, ruleIndex int) bool {
