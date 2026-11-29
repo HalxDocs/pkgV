@@ -14,6 +14,7 @@ import (
 
 	"github.com/HalxDocs/pkgV/internal/archivex"
 	"github.com/HalxDocs/pkgV/internal/binscan"
+	"github.com/HalxDocs/pkgV/internal/distrotrust"
 	"github.com/HalxDocs/pkgV/internal/engine"
 	"github.com/HalxDocs/pkgV/internal/lang"
 	"github.com/HalxDocs/pkgV/internal/model"
@@ -262,6 +263,15 @@ func scanData(eng *engine.Engine, path, display string, data []byte, size int64,
 	if isBinary {
 		if !opts.IncludeBinaries {
 			return nil
+		}
+		if opts.FullSystem {
+			// Distro-packaged and hash-verified binaries (dpkg md5sums)
+			// are trusted system files; scanning their strings only
+			// produces noise (systemd legitimately mentions /etc/shadow).
+			absPath, err := filepath.Abs(path)
+			if err == nil && distrotrust.Default().IsVerified(absPath, data) {
+				return nil
+			}
 		}
 		findings := binscan.Scan(display, data, unixMode(mode), size)
 		findings = append(findings, eng.ScanFile(display+"!strings", binscan.StringsText(data))...)
