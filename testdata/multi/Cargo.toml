@@ -1,0 +1,5 @@
+[package]
+name = "evil"
+version = "0.1.0"
+[dependencies]
+foo = { git = "http://github.com/example/foo.git" }
