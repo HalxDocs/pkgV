@@ -1,0 +1,167 @@
+id: "lua/loadstring"
+title: "Lua loadstring/load"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(loadstring|load)\\s*\\("
+keywords:
+  - "loadstring"
+  - "load("
+file_types:
+  - "lua"
+
+---
+id: "lua/os-execute"
+title: "Lua os.execute/io.popen"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(os\\.execute|io\\.popen)\\s*\\("
+keywords:
+  - "os.execute"
+  - "io.popen"
+file_types:
+  - "lua"
+
+---
+id: "perl/system-exec"
+title: "Perl system/exec with variables"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\b(system|exec)\\s*\\(?\\s*[\"\\'][^\"\\']*\\$"
+keywords:
+  - "system"
+  - "exec"
+file_types:
+  - "pl"
+  - "pm"
+
+---
+id: "perl/backticks"
+title: "Perl backtick execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "`[^`]*\\$"
+keywords:
+  - "`"
+file_types:
+  - "pl"
+  - "pm"
+
+---
+id: "julia/run-command"
+title: "Julia run() command execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+patterns:
+  - "\\brun\\s*\\(\\s*`"
+  - "run\\(\\s*(Cmd|pipeline)"
+keywords:
+  - "run("
+file_types:
+  - "jl"
+
+---
+id: "elixir/system-cmd"
+title: "Elixir System.cmd / :os.cmd"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(System\\.cmd|:os\\.cmd|Port\\.open)"
+keywords:
+  - "System.cmd"
+  - ":os.cmd"
+file_types:
+  - "ex"
+  - "exs"
+
+---
+id: "elixir/code-eval"
+title: "Elixir Code.eval_string"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "Code\\.eval_(string|quoted)"
+keywords:
+  - "Code.eval"
+file_types:
+  - "ex"
+  - "exs"
+
+---
+id: "haskell/unsafe-perform-io"
+title: "Haskell unsafePerformIO"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "unsafePerformIO"
+keywords:
+  - "unsafePerformIO"
+file_types:
+  - "hs"
+  - "lhs"
+
+---
+id: "swift/process-launch"
+title: "Swift Process execution"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "(NSTask|Process\\(\\)\\s*\\.launch|Process\\.run)"
+keywords:
+  - "NSTask"
+  - "Process"
+file_types:
+  - "swift"
+
+---
+id: "dart/process-run"
+title: "Dart Process.run execution"
+severity: medium
+category: "execution"
+confidence: medium
+type: regex
+pattern: "Process\\.(run|start|runSync)\\s*\\("
+keywords:
+  - "Process.run"
+  - "Process.start"
+file_types:
+  - "dart"
+
+---
+id: "r/system-exec"
+title: "R system()/system2()"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "\\bsystem2?\\s*\\("
+keywords:
+  - "system("
+file_types:
+  - "r"
+
+---
+id: "python/os-popen"
+title: "Python os.popen"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+pattern: "os\\.popen\\s*\\("
+keywords:
+  - "os.popen"
+file_types:
+  - "py"
