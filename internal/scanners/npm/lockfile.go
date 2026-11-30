@@ -15,13 +15,14 @@ type npmLockfile struct {
 	Name            string `json:"name"`
 	LockfileVersion int    `json:"lockfileVersion"`
 	Packages        map[string]struct {
-		Name             string `json:"name"`
-		Version          string `json:"version"`
-		Resolved         string `json:"resolved"`
-		Integrity        string `json:"integrity"`
-		Link             bool   `json:"link"`
-		HasInstallScript bool   `json:"hasInstallScript"`
-		Dev              bool   `json:"dev"`
+		Name             string            `json:"name"`
+		Version          string            `json:"version"`
+		Resolved         string            `json:"resolved"`
+		Integrity        string            `json:"integrity"`
+		Link             bool              `json:"link"`
+		HasInstallScript bool              `json:"hasInstallScript"`
+		Dev              bool              `json:"dev"`
+		Dependencies     map[string]string `json:"dependencies"`
 	} `json:"packages"`
 }
 
@@ -52,6 +53,7 @@ func analyzeNpmLock(path string, result *scanner.Result) error {
 	if lock.LockfileVersion < 2 || len(lock.Packages) == 0 {
 		return nil
 	}
+	reconcileNpmLock(path, data, &lock, result)
 	count := 0
 	for key, pkg := range lock.Packages {
 		if key == "" || pkg.Link {
