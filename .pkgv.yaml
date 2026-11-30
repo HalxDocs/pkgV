@@ -18,6 +18,8 @@ ignore_paths:
   - "internal/scanners/**"
   - "internal/binscan/**"
   - "internal/archivex/**"
+  - "internal/model/**"
+  - "internal/distrotrust/**"
   - "**/go.sum"
   - "README.md"
   - "docs/**"
