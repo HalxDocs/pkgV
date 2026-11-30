@@ -76,6 +76,7 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 		result.Stats.FilesScanned++
 		result.Stats.BytesScanned += int64(len(data))
 		result.Findings = append(result.Findings, analyze(path, data)...)
+		result.Components = append(result.Components, componentsFor(path, data)...)
 	}
 	return result, nil
 }
