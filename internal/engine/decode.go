@@ -17,7 +17,7 @@ type decodeCandidate struct {
 }
 
 var (
-	reB64 = regexp.MustCompile(`[A-Za-z0-9+/=_-]{80,}`)
+	reB64 = regexp.MustCompile(`[A-Za-z0-9+/=_-]{48,}`)
 	reHex = regexp.MustCompile(`[0-9a-fA-F]{64,}`)
 )
 
