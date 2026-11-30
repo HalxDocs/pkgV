@@ -46,6 +46,7 @@ type Config struct {
 	ScanArchives       bool           `yaml:"scan_archives"`
 	FullSystem         bool           `yaml:"full_system"`
 	CheckOSV           bool           `yaml:"check_osv"`
+	UseCache           bool           `yaml:"use_cache"`
 }
 
 // Default returns the configuration used when no file is present.
@@ -232,6 +233,9 @@ func (c *Config) ApplyEnv() error {
 	}
 	if v := os.Getenv("PKGV_CHECK_OSV"); v == "1" || strings.EqualFold(v, "true") {
 		c.CheckOSV = true
+	}
+	if v := os.Getenv("PKGV_CACHE"); v == "1" || strings.EqualFold(v, "true") {
+		c.UseCache = true
 	}
 	return nil
 }

@@ -42,6 +42,7 @@ type scanFlags struct {
 	scanArchives    bool
 	noArchives      bool
 	checkOSV        bool
+	useCache        bool
 }
 
 func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
@@ -82,6 +83,7 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	flags.BoolVar(&f.scanArchives, "scan-archives", false, "inspect archives (zip/tar/jar/wheel/...) in memory")
 	flags.BoolVar(&f.noArchives, "no-archives", false, "skip archive files")
 	flags.BoolVar(&f.checkOSV, "check-osv", false, "query osv.dev for known vulnerabilities in discovered dependencies (sends names+versions)")
+	flags.BoolVar(&f.useCache, "cache", false, "cache per-file findings by content hash (speeds rescans and watch mode)")
 	return f
 }
 
@@ -198,6 +200,9 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	}
 	if f.checkOSV {
 		cfg.CheckOSV = true
+	}
+	if flags.Changed("cache") {
+		cfg.UseCache = f.useCache
 	}
 	if f.fullSystem {
 		cfg.FullSystem = true

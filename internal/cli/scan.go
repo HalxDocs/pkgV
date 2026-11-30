@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/HalxDocs/pkgV/internal/baseline"
+	"github.com/HalxDocs/pkgV/internal/cache"
 	"github.com/HalxDocs/pkgV/internal/config"
 	"github.com/HalxDocs/pkgV/internal/model"
 	"github.com/HalxDocs/pkgV/internal/osvquery"
@@ -95,6 +96,20 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	if cfg.FullSystem {
 		maxFiles = 400000
 	}
+	var store *cache.Store
+	rulesHash := ""
+	if cfg.UseCache {
+		cacheDir, err := os.UserCacheDir()
+		if err != nil || cacheDir == "" {
+			home, _ := os.UserHomeDir()
+			cacheDir = filepath.Join(home, ".cache")
+		}
+		store = cache.Load(filepath.Join(cacheDir, "pkgv", "findings-cache.json"))
+		rulesHash = cache.RulesHash(set)
+		if a.verbose {
+			a.logger.Verbosef("findings cache: %d entries", store.Len())
+		}
+	}
 	opts := scanner.Options{
 		Roots:              roots,
 		Exclude:            cfg.Exclude,
@@ -115,6 +130,8 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		ScanArchives:       cfg.ScanArchives,
 		FullSystem:         cfg.FullSystem,
 		MaxFiles:           maxFiles,
+		Cache:              store,
+		CacheRulesHash:     rulesHash,
 	}
 	available := map[string]scanner.Scanner{
 		"repo":    repo.Scanner{},
