@@ -96,6 +96,7 @@ func NewRoot() *cobra.Command {
 	root.AddCommand(newScannersCommand(a))
 	root.AddCommand(newLanguagesCommand(a))
 	root.AddCommand(newGraphCommand(a))
+	root.AddCommand(newQuarantineCommand(a))
 	root.AddCommand(newVersionCommand())
 	return root
 }
