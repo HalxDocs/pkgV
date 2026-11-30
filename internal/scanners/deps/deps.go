@@ -164,6 +164,7 @@ func analyze(path string, data []byte) []model.Finding {
 	kind := kindOf(path)
 	var findings []model.Finding
 	findings = append(findings, genericChecks(path, data)...)
+	findings = append(findings, analyzeReconcile(path, data)...)
 	switch kind {
 	case "pip":
 		findings = append(findings, analyzeRequirements(path, data)...)
