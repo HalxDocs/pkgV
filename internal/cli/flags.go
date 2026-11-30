@@ -41,6 +41,7 @@ type scanFlags struct {
 	noBinaries      bool
 	scanArchives    bool
 	noArchives      bool
+	checkOSV        bool
 }
 
 func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
@@ -80,6 +81,7 @@ func bindScanFlags(cmd *cobra.Command, f *scanFlags) *scanFlags {
 	flags.BoolVar(&f.noBinaries, "no-binaries", false, "skip binary files")
 	flags.BoolVar(&f.scanArchives, "scan-archives", false, "inspect archives (zip/tar/jar/wheel/...) in memory")
 	flags.BoolVar(&f.noArchives, "no-archives", false, "skip archive files")
+	flags.BoolVar(&f.checkOSV, "check-osv", false, "query osv.dev for known vulnerabilities in discovered dependencies (sends names+versions)")
 	return f
 }
 
@@ -190,6 +192,12 @@ func (a *app) resolveScanConfig(cmd *cobra.Command, f *scanFlags) (config.Config
 	}
 	if f.noArchives {
 		cfg.ScanArchives = false
+	}
+	if flags.Changed("check-osv") {
+		cfg.CheckOSV = f.checkOSV
+	}
+	if f.checkOSV {
+		cfg.CheckOSV = true
 	}
 	if f.fullSystem {
 		cfg.FullSystem = true

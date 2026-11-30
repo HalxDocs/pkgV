@@ -45,6 +45,7 @@ type Config struct {
 	IncludeBinaries    bool           `yaml:"include_binaries"`
 	ScanArchives       bool           `yaml:"scan_archives"`
 	FullSystem         bool           `yaml:"full_system"`
+	CheckOSV           bool           `yaml:"check_osv"`
 }
 
 // Default returns the configuration used when no file is present.
@@ -228,6 +229,9 @@ func (c *Config) ApplyEnv() error {
 	}
 	if v := os.Getenv("PKGV_INCLUDE_BINARIES"); v == "1" || strings.EqualFold(v, "true") {
 		c.IncludeBinaries = true
+	}
+	if v := os.Getenv("PKGV_CHECK_OSV"); v == "1" || strings.EqualFold(v, "true") {
+		c.CheckOSV = true
 	}
 	return nil
 }

@@ -6,11 +6,14 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"strings"
 	"syscall"
+	"time"
 
 	"github.com/HalxDocs/pkgV/internal/baseline"
 	"github.com/HalxDocs/pkgV/internal/config"
 	"github.com/HalxDocs/pkgV/internal/model"
+	"github.com/HalxDocs/pkgV/internal/osvquery"
 	"github.com/HalxDocs/pkgV/internal/output"
 	"github.com/HalxDocs/pkgV/internal/report"
 	"github.com/HalxDocs/pkgV/internal/rules"
@@ -154,6 +157,34 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 	if len(fatalErrors) > 0 {
 		for _, err := range fatalErrors {
 			rep.Errors = append(rep.Errors, model.ScanError{Scanner: "runner", Message: err.Error()})
+		}
+	}
+	if cfg.CheckOSV && len(rep.Components) > 0 {
+		if !cfg.Quiet {
+			fmt.Fprintln(os.Stderr, "pkgv: checking dependencies against osv.dev (names+versions will be sent)")
+		}
+		osvCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+		hits, err := osvquery.QueryBatch(osvCtx, nil, osvquery.DefaultBaseURL, rep.Components)
+		cancel()
+		if err != nil {
+			rep.Errors = append(rep.Errors, model.ScanError{Scanner: "osv", Message: err.Error()})
+		} else {
+			for idx, vulns := range hits {
+				comp := rep.Components[idx]
+				for _, v := range vulns {
+					msg := fmt.Sprintf("%s@%s (%s) is affected by %s", comp.Name, comp.CleanVersion, comp.Ecosystem, v.ID)
+					if v.Summary != "" {
+						msg += ": " + strings.TrimSpace(v.Summary)
+					}
+					rep.Findings = append(rep.Findings, model.Finding{
+						RuleID: "deps/osv-vulnerability", Title: "known vulnerability (OSV)", Severity: model.SeverityHigh,
+						Category: "deps", Confidence: "high", Scanner: "deps",
+						File: comp.SourceFile, Message: msg,
+						Remediation: "Upgrade to a fixed version; see the OSV advisory details.",
+						References:  []string{"https://osv.dev/vulnerability/" + v.ID},
+					})
+				}
+			}
 		}
 	}
 	rep.Findings = report.Apply(rep.Findings, report.Options{
