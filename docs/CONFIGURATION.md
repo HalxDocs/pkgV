@@ -6,7 +6,8 @@ pkgV discovers `.pkgv.yaml` / `.pkgv.yml` / `pkgv.yaml` by walking up from the c
 scanners: [repo, npm, deps, tools]   # or [all]
 severity: low                  # minimum reported: info|low|medium|high|critical
 fail_on: high                  # exit 1 at/above this
-format: table                  # table|json|jsonl|sarif|markdown|csv
+format: table                  # table|json|jsonl|sarif|markdown|csv|cyclonedx (SBOM)
+check_osv: false               # query osv.dev for dependency vulnerabilities (sends names+versions)
 jobs: 0                        # 0 = NumCPU
 max_file_size: 2MiB            # human sizes: KB/MB/GiB or bytes
 max_findings_per_file: 500

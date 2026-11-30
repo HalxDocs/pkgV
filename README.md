@@ -32,6 +32,9 @@ pkgv scan --all ~                             # + system scanner (cron, ssh, she
 pkgv scan --entire-computer                   # WHOLE COMPUTER: / scan, all scanners,
                                               #   binaries + archives (alias: --full-system)
 pkgv scan --include-binaries ~/Downloads      # scan executables/libraries too
+pkgv scan --scanners history .              # scan every git blob ever committed (incl. deleted files)
+pkgv scan --check-osv .                     # + known-vuln lookup on osv.dev (opt-in, sends names+versions)
+pkgv scan -f cyclonedx -o sbom.json .       # CycloneDX SBOM of discovered dependencies
 pkgv scan --scanners repo,deps .              # pick scanners
 pkgv scan -f json -o report.json .            # machine-readable
 pkgv scan -f sarif -o report.sarif .          # GitHub code-scanning format
@@ -65,6 +68,7 @@ HIGH      tools/mcp-unpinned-runner  .mcp.json  npx -y evil-mcp
 | `npm` | `package.json` scripts/deps, typosquats, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, `.npmrc`/`.yarnrc`, `.pnpmfile.cjs`, global installs. |
 | `deps` | All other ecosystems: pip/Pipfile/poetry (incl. Python typosquats), Go `go.mod` replaces, Cargo git/path deps + `build.rs`, Composer scripts/repos, Bundler gems, Maven/Gradle/sbt, NuGet, SwiftPM/CocoaPods, pub, Mix, Cabal custom builds, R remotes, CPAN, dist-info metadata. |
 | `tools` | MCP configs (`.mcp.json`, Claude/Cursor/Windsurf/OpenCode…), VS Code tasks/settings, Claude/Codex permissions, prompt injection in instruction files. |
+| `history` | Every blob in git history (`git rev-list`/`cat-file` only): secrets/malware in deleted files and old commits, attributed `path@commit`. |
 | `system` | Shell rc files, `~/.ssh`, cron, systemd user services, autostart, launchd, git config, env (`LD_PRELOAD`…), `PATH`, `/proc`; in full-system mode also sweeps `/usr/bin`, `/sbin`, `/opt`… for unexpected setuid/world-writable executables. |
 
 ## Scan the entire computer
@@ -75,6 +79,14 @@ pkgv scan --full-system -f json -o full.json --no-fail
 ```
 
 This scans `/` with every scanner (repo + npm + deps + tools + system), includes binaries and archives, ignores `.gitignore`, and skips pseudo-filesystems (`/proc`, `/sys`, `/dev`, `/run`, `/snap`). It is read-only but can take a long time and produce many low/medium findings on a lived-in machine — start with `--fail-on critical` or `--severity high`, and write JSON for review. Use `--exclude '**/node_modules/**'` style globs to prune hot spots. Equivalent manual form: `pkgv scan --all --include-binaries /`.
+
+## Next-level detection (what changed recently)
+
+- **Deep decode-and-rescan:** long base64/hex blobs and single-byte-XOR text (gated on suspicious context) are decoded in memory and re-scanned up to 2 levels deep, so second-stage payloads (`curl … | bash` inside base64) surface as findings on the virtual `file!decoded:b64` path.
+- **Binary capability analysis:** beyond single strings, pkgV looks for API *combinations* (process-injection sets, network+exec reverse-shell shape, credential-access clusters, anti-analysis checks) and PE section anomalies (packed high-entropy sections, writable+executable sections).
+- **Distro trust:** on dpkg systems, binaries whose MD5 still matches `/var/lib/dpkg/info/*.md5sums` are trusted and skipped in full-system binary scans — systemd legitimately references `/etc/shadow`; tampered binaries don't match and get flagged.
+- **Risk scoring:** each finding gets capabilities + a 0–100 risk score at report time.
+- **SBOM + OSV:** `-f cyclonedx` emits a CycloneDX SBOM from npm/pip/Go/Cargo/Composer manifests; `--check-osv` (opt-in) batch-queries osv.dev and attaches advisories (e.g. lodash 4.17.20 → 4 GHSAs) to the declaring manifest.
 
 ## Configuration
 
@@ -113,7 +125,7 @@ pkgv scan --baseline .pkgv-baseline.json .
 
 ## Output formats
 
-`table` (default), `json`, `jsonl`, `sarif`, `markdown`, `csv`.
+`table` (default), `json`, `jsonl`, `sarif`, `markdown`, `csv`, `cyclonedx` (SBOM). Every JSON finding also carries a 0–100 `risk_score` and a `capabilities` list (code-execution, persistence, credential-access, …) for triage.
 
 ## Safety model
 
