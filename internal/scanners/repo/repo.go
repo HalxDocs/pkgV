@@ -113,6 +113,11 @@ func (s Scanner) Scan(ctx context.Context, opts scanner.Options) (scanner.Result
 			scanFile(ctx, root, info.Size(), eng, opts, &result)
 		}
 	}
+	if opts.Cache != nil {
+		if err := opts.Cache.Save(); err != nil {
+			result.AddError(s.Name(), "cache", err)
+		}
+	}
 	return result, nil
 }
 
@@ -151,7 +156,7 @@ func walkRoot(ctx context.Context, root string, eng *engine.Engine, opts scanner
 					outcomes <- outcome{path: item.path, err: err}
 					continue
 				}
-				findings := scanData(eng, item.path, item.display, data, item.size, item.mode, opts)
+				findings := scanWithCache(eng, item.path, item.display, data, item.size, item.mode, opts)
 				outcomes <- outcome{findings: findings, bytes: int64(len(data)), path: item.path}
 			}
 		}()
@@ -233,7 +238,7 @@ func scanFile(ctx context.Context, path string, size int64, eng *engine.Engine, 
 	if info != nil {
 		mode = info.Mode()
 	}
-	result.Findings = append(result.Findings, scanData(eng, path, displayPath(path), data, size, mode, opts)...)
+	result.Findings = append(result.Findings, scanWithCache(eng, path, displayPath(path), data, size, mode, opts)...)
 	result.Stats.FilesScanned++
 	result.Stats.BytesScanned += int64(len(data))
 }

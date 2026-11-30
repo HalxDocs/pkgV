@@ -4,6 +4,7 @@ package scanner
 import (
 	"context"
 
+	"github.com/HalxDocs/pkgV/internal/cache"
 	"github.com/HalxDocs/pkgV/internal/model"
 	"github.com/HalxDocs/pkgV/internal/rules"
 )
@@ -42,6 +43,8 @@ type Options struct {
 	ScanArchives       bool
 	FullSystem         bool
 	MaxFiles           int
+	Cache              *cache.Store
+	CacheRulesHash     string
 }
 
 // Result is the output of one scanner run.
