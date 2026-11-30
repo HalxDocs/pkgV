@@ -16,6 +16,7 @@ import (
 	"github.com/HalxDocs/pkgV/internal/rules"
 	"github.com/HalxDocs/pkgV/internal/scanner"
 	"github.com/HalxDocs/pkgV/internal/scanners/deps"
+	"github.com/HalxDocs/pkgV/internal/scanners/history"
 	"github.com/HalxDocs/pkgV/internal/scanners/npm"
 	"github.com/HalxDocs/pkgV/internal/scanners/repo"
 	"github.com/HalxDocs/pkgV/internal/scanners/system"
@@ -113,11 +114,12 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		MaxFiles:           maxFiles,
 	}
 	available := map[string]scanner.Scanner{
-		"repo":   repo.Scanner{},
-		"npm":    npm.Scanner{},
-		"deps":   deps.Scanner{},
-		"tools":  tools.Scanner{},
-		"system": system.Scanner{},
+		"repo":    repo.Scanner{},
+		"npm":     npm.Scanner{},
+		"deps":    deps.Scanner{},
+		"tools":   tools.Scanner{},
+		"system":  system.Scanner{},
+		"history": history.Scanner{},
 	}
 	rep := model.NewReport(version.Version, roots, cfg.Scanners)
 	var fatalErrors []error
