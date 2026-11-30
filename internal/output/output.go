@@ -25,7 +25,7 @@ type Options struct {
 }
 
 // Formats lists supported output formats.
-var Formats = []string{"table", "json", "jsonl", "sarif", "markdown", "csv"}
+var Formats = []string{"table", "json", "jsonl", "sarif", "markdown", "csv", "cyclonedx"}
 
 // Write renders a report.
 func Write(report *model.Report, opts Options) error {
@@ -45,6 +45,8 @@ func Write(report *model.Report, opts Options) error {
 		return writeMarkdown(report, opts)
 	case "csv":
 		return writeCSV(report, opts)
+	case "cyclonedx":
+		return writeCycloneDX(report, opts)
 	default:
 		return fmt.Errorf("unsupported output format %q", opts.Format)
 	}

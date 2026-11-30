@@ -140,6 +140,7 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		}
 		ran++
 		rep.Findings = append(rep.Findings, result.Findings...)
+		rep.Components = append(rep.Components, result.Components...)
 		rep.Errors = append(rep.Errors, result.Errors...)
 		rep.Stats.FilesScanned += result.Stats.FilesScanned
 		rep.Stats.FilesSkipped += result.Stats.FilesSkipped
