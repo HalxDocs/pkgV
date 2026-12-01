@@ -1,5 +1,18 @@
 # Limitations
 
+## Platform support
+
+| Platform | Native binary | Scanners | Detonate | Notes |
+|---|---|---|---|---|
+| Linux (amd64/arm64) | ✅ release assets | all | bubblewrap ✅ | deepest system coverage (cron/systemd/proc/dpkg) |
+| macOS (amd64/arm64) | ✅ | all | sandbox-exec ✅ | launchd/shell/SSH paths included |
+| Windows (amd64) | ✅ `.exe` | core scanners ✅, system = env/PATH basics | via WSL2+bubblewrap | whole-computer scans root at the system drive |
+| Android (ARM64) | ✅ via Termux | core scanners ✅ | ❌ (no bubblewrap/root) | sandbox-limited file access; `termux-setup-storage` for shared storage |
+| iPhone/iPad | ❌ impossible (no arbitrary binaries) | browser build ✅ | ❌ | use the WebAssembly web app in Safari; files stay on-device |
+| HarmonyOS phones | ❌ no standalone-binary execution | browser build ✅ | ❌ | use the web app in the system browser; native binary path does not exist today |
+| Containers/CI/servers/Pi | ✅ amd64+arm64 images/binaries | all (mounted paths) | needs privileged/userns for bwrap | primary deployment targets alongside laptops |
+
+
 pkgV is a fast, read-only static scanner — not an antivirus, EDR, or sandbox.
 
 - **Pattern-based detection** can miss heavily obfuscated, encrypted, or novel malware, and can false-positive on legitimate security tooling, tests, and examples. Use baselines, `--ignore-rule`, and `--ignore-path`.

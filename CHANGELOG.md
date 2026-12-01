@@ -8,6 +8,18 @@ All notable changes to pkgV are documented here. Format follows
 
 - Nothing yet. See [ROADMAP.md](ROADMAP.md) for tagged upcoming work.
 
+## [1.0.2] - 2026-12-14
+
+- Android ARM64 release binary (`pkgv-android-arm64`) for Termux phones,
+  with documented mobile support boundaries (iOS/HarmonyOS unsupported).
+- Browser scanner (`make wasm`, GitHub Pages): the rule engine compiled
+  to WebAssembly plus a local file-picker UI — the supported path on
+  iPhone/HarmonyOS browsers; files never leave the device.
+- Cross-platform detonation: macOS via `sandbox-exec`, Windows via
+  WSL2 + bubblewrap (Linux path unchanged); Windows whole-disk scans
+  now root at the system drive.
+- Docker images now stamp the release version into `pkgv version`.
+
 ## [1.0.1] - 2026-12-13
 
 Distribution patch release (no scanner changes):

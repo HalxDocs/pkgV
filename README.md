@@ -60,6 +60,7 @@ Grab the asset for your platform from
 | macOS Intel | `pkgv-darwin-amd64` |
 | macOS Apple Silicon | `pkgv-darwin-arm64` |
 | Windows x86_64 | `pkgv-windows-amd64.exe` |
+| Android ARM64 (Termux) | `pkgv-android-arm64` |
 
 ```bash
 # Linux/macOS
@@ -75,6 +76,19 @@ pkgv version
 Invoke-WebRequest https://github.com/HalxDocs/pkgV/releases/download/v1.0.1/pkgv-windows-amd64.exe -OutFile pkgv.exe
 .\pkgv.exe version
 ```
+
+**Phones:** Android works via [Termux](https://termux.dev) (install it
+from F-Droid or GitHub, not the Play Store): download `pkgv-android-arm64`
+inside Termux, `chmod +x pkgv-android-arm64 && mv pkgv-android-arm64 $PREFIX/bin/pkgv`,
+run `termux-setup-storage` once if you want to scan shared storage, then
+`pkgv scan ~/some-folder`. iPhone/iPad and HarmonyOS phones cannot run a
+native binary (iOS forbids arbitrary executables; HarmonyOS has no
+supported standalone-binary execution), so there the supported path is
+the **browser scanner**: open the pkgV web app (see `web/` in this repo,
+deployed to GitHub Pages on each release) on any phone browser, pick files
+or a folder, and the scan runs locally in the browser via WebAssembly —
+files never leave the device. On Android the core scanners work; host
+checks (cron/systemd/`/proc`, detonation) are limited by the phone sandbox.
 
 ### Option 3 — Go install (any OS with Go 1.26+)
 
