@@ -41,6 +41,10 @@ pkgv scan -f sarif -o report.sarif .          # GitHub code-scanning format
 pkgv scan --fail-on critical .                # CI gate: exit 1 only on critical+
 pkgv rules list                               # see all 136 built-in rules
 pkgv languages                                # recognized languages & ecosystems
+pkgv graph --blast lodash .                   # what depends on lodash? (+ --cycles)
+pkgv watch --cache .                          # daemon: alert on NEW findings as files change
+pkgv quarantine --reason 'found by pkgv scan' ./suspect.sh   # vault it (hash-verified, restorable)
+pkgv detonate --dir ./suspect-pkg -- npm install             # run install in bubblewrap, trace+diff
 pkgv rules explain secrets/aws-access-key
 pkgv doctor                                   # environment check
 pkgv init                                     # write a .pkgv.yaml
@@ -87,6 +91,14 @@ This scans `/` with every scanner (repo + npm + deps + tools + system), includes
 - **Distro trust:** on dpkg systems, binaries whose MD5 still matches `/var/lib/dpkg/info/*.md5sums` are trusted and skipped in full-system binary scans — systemd legitimately references `/etc/shadow`; tampered binaries don't match and get flagged.
 - **Risk scoring:** each finding gets capabilities + a 0–100 risk score at report time.
 - **SBOM + OSV:** `-f cyclonedx` emits a CycloneDX SBOM from npm/pip/Go/Cargo/Composer manifests; `--check-osv` (opt-in) batch-queries osv.dev and attaches advisories (e.g. lodash 4.17.20 → 4 GHSAs) to the declaring manifest.
+
+## Lockfile reconciliation, graph, quarantine, watch, detonate
+
+- **Lockfile drift:** npm/Go/Cargo/Composer scanners cross-check manifests against lockfiles (`npm/lock-drift-*`, `deps/lock-drift-*`) — phantom or unresolved dependencies are flagged.
+- **Dependency graph:** `pkgv graph [--format dot|mermaid|json] [--blast <pkg>] [--cycles] [paths...]` builds the graph from npm/Cargo/Composer lockfiles.
+- **Quarantine:** `pkgv quarantine [--list|--restore <id>] [--vault DIR] <files...>` moves files into a hash-verified vault (refuses system paths without `--force-system`); restore verifies SHA-256 before putting bytes back.
+- **Cache + watch:** `--cache` stores per-file findings by content hash (`~/.cache/pkgv`); `pkgv watch` polls and re-scans only changed files, alerting on new fingerprints.
+- **Detonate:** `pkgv detonate --dir <copy> -- <cmd...>` runs the command in bubblewrap (PID namespace, network OFF by default, strace capture), then diffs the tree and rule-scans everything dropped. Requires `bwrap` (+ optional `strace`). It executes code *inside the sandbox only* — never point it at anything you aren't willing to run contained.
 
 ## Configuration
 
