@@ -2,7 +2,16 @@ name: Pages (browser scanner)
 
 on:
   push:
-    tags: ["v*"]
+    branches: ["main"]
+    paths:
+      - "web/**"
+      - "cmd/wasm/**"
+      - "internal/webui/**"
+      - "internal/engine/**"
+      - "internal/rules/**"
+      - "internal/model/**"
+      - "Makefile"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
