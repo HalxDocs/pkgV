@@ -62,7 +62,7 @@ type Result struct {
 func Available() (string, error) {
 	p, err := exec.LookPath("bwrap")
 	if err != nil {
-		return "", fmt.Errorf("bubblewrap (bwrap) not found in PATH; install it to use pkgv detonate")
+		return "", fmt.Errorf("bubblewrap (bwrap) not found in PATH; install it with: %s (or run: pkgv detonate --install-bwrap -- true)", InstallHint())
 	}
 	return p, nil
 }
