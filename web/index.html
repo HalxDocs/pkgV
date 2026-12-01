@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pkgV — browser scanner</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; background: #0d1117; color: #e6edf3; }
+  h1 { font-size: 1.6rem; } .sub { color: #8b949e; }
+  #drop { border: 2px dashed #30363d; border-radius: 12px; padding: 2rem; text-align: center; color: #8b949e; }
+  #drop.over { border-color: #1f6feb; color: #c9d1d9; }
+  button { background: #238636; color: #fff; border: 0; border-radius: 6px; padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+  th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #21262d; vertical-align: top; }
+  .sev-critical { color: #f778ba; font-weight: 700; } .sev-high { color: #ff7b72; font-weight: 700; }
+  .sev-medium { color: #d29922; } .sev-low { color: #39c5cf; } .sev-info { color: #8b949e; }
+  code { font-family: ui-monospace, monospace; }
+  .note { color: #8b949e; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>pkgV — browser scanner</h1>
+<p class="sub">Scan code entirely on your device. Files are read in this page and checked locally with the same 136-rule engine as the native binary — nothing is uploaded.</p>
+
+<div id="drop">
+  <p>Drop files or a folder here, or choose:</p>
+  <input type="file" id="picker" multiple>
+  <input type="file" id="folderPicker" webkitdirectory multiple>
+  <p><button id="run" disabled>Loading scanner…</button></p>
+  <p class="note">Text files up to 2 MiB each (max 500 files). Binary/archive/system scanning needs the native binary.</p>
+</div>
+
+<p id="status"></p>
+<div id="results"></div>
+
+<script src="wasm_exec.js"></script>
+<script>
+const statusEl = document.getElementById('status');
+const runBtn = document.getElementById('run');
+let wasmReady = false;
+
+async function boot() {
+  if (!WebAssembly.instantiateStreaming) {
+    WebAssembly.instantiateStreaming = async (resp, importObject) => {
+      const source = await (await resp).arrayBuffer();
+      return await WebAssembly.instantiate(source, importObject);
+    };
+  }
+  const go = new Go();
+  const result = await WebAssembly.instantiateStreaming(fetch('pkgv.wasm'), go.importObject);
+  go.run(result.instance); // never resolves; registers pkgvScanFiles
+  wasmReady = true;
+  runBtn.disabled = false;
+  runBtn.textContent = 'Scan selected files';
+  statusEl.textContent = 'Scanner ready.';
+}
+boot().catch(e => { statusEl.textContent = 'Failed to load scanner: ' + e; });
+
+let selected = [];
+const drop = document.getElementById('drop');
+function collect(fileList) {
+  selected = Array.from(fileList).filter(f => f.size <= 2 * 1024 * 1024);
+  statusEl.textContent = selected.length + ' text file(s) selected. The cleaner files are, the quieter the result — findings only.';
+}
+document.getElementById('picker').addEventListener('change', e => collect(e.target.files));
+document.getElementById('folderPicker').addEventListener('change', e => collect(e.target.files));
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => collect(e.dataTransfer.files));
+
+runBtn.addEventListener('click', async () => {
+  if (!wasmReady || selected.length === 0) return;
+  runBtn.disabled = true;
+  statusEl.textContent = 'Scanning ' + selected.length + ' file(s) locally…';
+  const inputs = [];
+  for (const f of selected) {
+    inputs.push({ path: f.webkitRelativePath || f.name, content: await f.text() });
+  }
+  const raw = window.pkgvScanFiles(JSON.stringify(inputs));
+  const findings = JSON.parse(raw);
+  render(findings);
+  runBtn.disabled = false;
+});
+
+function render(findings) {
+  const box = document.getElementById('results');
+  if (!findings.length) {
+    box.innerHTML = '<p>✅ No findings. (This scans text rules only — binaries, archives and host checks need the native binary.)</p>';
+    statusEl.textContent = 'No findings.';
+    return;
+  }
+  const counts = {};
+  findings.forEach(f => counts[f.severity] = (counts[f.severity] || 0) + 1);
+  statusEl.textContent = findings.length + ' finding(s): ' + Object.entries(counts).map(([k, v]) => v + ' ' + k).join(', ');
+  let html = '<table><tr><th>Severity</th><th>Rule</th><th>Location</th><th>Message</th></tr>';
+  for (const f of findings) {
+    const loc = f.file + (f.line ? ':' + f.line : '');
+    html += '<tr><td class="sev-' + f.severity + '">' + f.severity.toUpperCase() + '</td><td><code>' + esc(f.rule_id) + '</code></td><td><code>' + esc(loc) + '</code></td><td>' + esc(f.message) + '</td></tr>';
+  }
+  box.innerHTML = html + '</table>';
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+</script>
+<p class="note">Native binary (binaries, archives, git history, whole-computer): <a style="color:#58a6ff" href="https://github.com/HalxDocs/pkgV">github.com/HalxDocs/pkgV</a></p>
+</body>
+</html>
