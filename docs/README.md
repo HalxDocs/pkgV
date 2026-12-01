@@ -12,7 +12,7 @@ Start here. Everything else links from this index.
 | [Architecture](ARCHITECTURE.md) | Components, data flow, scanner contract, safety model |
 | [Development](DEVELOPMENT.md) | Build/test/lint, project layout, adding scanners & rules, releasing |
 | [Limitations](LIMITATIONS.md) | What pkgV cannot do, false-positive guidance |
-| [Roadmap](ROADMAP.md) | Tagged remaining work (`[P0]` … `[good-first-issue]`) |
+| [Roadmap](../ROADMAP.md) | Tagged remaining work (`[P0]` … `[good-first-issue]`) |
 | [Contributing](../CONTRIBUTING.md) | How to propose changes |
 | [Security](../SECURITY.md) | Reporting vulnerabilities; detonation safety |
 | [Changelog](../CHANGELOG.md) | Release notes by version |

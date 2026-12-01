@@ -20,6 +20,8 @@ ignore_paths:
   - "internal/archivex/**"
   - "internal/model/**"
   - "internal/distrotrust/**"
+  - "internal/detonate/**"
+  - "*.md"
   - "**/go.sum"
   - "README.md"
   - "docs/**"
