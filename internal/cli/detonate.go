@@ -15,7 +15,7 @@ import (
 
 func newDetonateCommand(a *app) *cobra.Command {
 	var dir string
-	var allowNet, keep, noTrace bool
+	var allowNet, keep, noTrace, installBwrap bool
 	var timeoutSec int
 	cmd := &cobra.Command{
 		Use:   "detonate [flags] -- <command...>",
@@ -25,6 +25,13 @@ func newDetonateCommand(a *app) *cobra.Command {
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {
 				return fmt.Errorf("no command given (usage: pkgv detonate -- <command...>)")
+			}
+			if installBwrap {
+				fmt.Fprintln(cmd.ErrOrStderr(), "pkgv detonate: installing bubblewrap (may prompt for sudo)...")
+				if err := detonate.Install(); err != nil {
+					return err
+				}
+				fmt.Fprintln(cmd.ErrOrStderr(), "pkgv detonate: bubblewrap ready")
 			}
 			if _, err := detonate.Available(); err != nil {
 				return err
@@ -94,6 +101,7 @@ func newDetonateCommand(a *app) *cobra.Command {
 	cmd.Flags().BoolVar(&keep, "keep", false, "keep the detonated work copy afterwards")
 	cmd.Flags().BoolVar(&noTrace, "no-trace", false, "disable strace capture")
 	cmd.Flags().IntVar(&timeoutSec, "timeout", 60, "timeout in seconds")
+	cmd.Flags().BoolVar(&installBwrap, "install-bwrap", false, "install bubblewrap via your package manager if missing (may prompt for sudo)")
 	return cmd
 }
 
