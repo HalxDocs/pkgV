@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to pkgV are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions use
+[SemVer](https://semver.org/).
+
+## [Unreleased]
+
+- Nothing yet. See [ROADMAP.md](ROADMAP.md) for tagged upcoming work.
+
+## [1.0.0] - 2026-12-13
+
+First stable release. pkgV is a read-only, single-binary supply-chain and
+host-compromise scanner (Go 1.26) covering source trees in 40+ languages,
+package ecosystems, binaries, archives, git history, and the local system —
+without executing project code.
+See the [README](README.md) and [docs/](docs/README.md) for the full tour.
+
+### Scanners
+
+- `repo`: declarative rule engine (136 built-in YAML rules) over every
+  language; binary analysis (magic, strings, entropy, capability combos,
+  PE sections); in-memory archive inspection (zip/tar/jar/wheel/nupkg/APK);
+  deep decode-and-rescan (base64/hex/XOR, depth 2).
+- `npm`: lifecycle scripts, typosquats, lockfile integrity/drift/phantom
+  detection, `.npmrc`/`.yarnrc`, `.pnpmfile.cjs`, global packages.
+- `deps`: pip/poetry, Go modules, Cargo (+ `build.rs`), Composer, Bundler,
+  Maven/Gradle/sbt, NuGet, SwiftPM/CocoaPods, pub, Mix, Cabal, R, CPAN —
+  with manifest↔lockfile reconciliation.
+- `tools`: MCP/AI-tool configs (dangerous flags, unpinned runners, env
+  secrets), VS Code tasks/trust, Claude/Codex bypasses, prompt injection.
+- `system`: shell/SSH/cron/systemd/launchd/git/env/PATH/process checks;
+  setuid/world-writable sweeps in full-system mode.
+- `history`: every git blob ever committed, attributed `path@blob-sha`.
+
+### Commands & output
+
+- `scan` (`--entire-computer`/`--full-system`, `--check-osv`, `--cache`,
+  `--include-binaries`), `rules` (list/explain/validate), `graph`
+  (dot/mermaid/json, `--blast`, `--cycles`), `watch`, `quarantine`,
+  `detonate` (bubblewrap sandbox + strace, `--install-bwrap`),
+  `baseline`, `init`, `doctor`, `languages`, `scanners`, `version`.
+- Formats: table, JSON, JSONL, SARIF, Markdown, CSV, CycloneDX SBOM.
+- Findings carry 0–100 risk scores and capability tags; secrets redacted
+  by default; baselines suppress accepted fingerprints.
+
+### Safety
+
+- Read-only by default; distro-trust (dpkg md5 verification) suppresses
+  verified system binaries in full-system scans; OSV lookups opt-in;
+  detonation isolated (PID/net namespaces, read-only host view).
