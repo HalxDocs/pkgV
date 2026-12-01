@@ -45,6 +45,7 @@ type Options struct {
 	MaxFiles           int
 	Cache              *cache.Store
 	CacheRulesHash     string
+	Deep               bool
 }
 
 // Result is the output of one scanner run.

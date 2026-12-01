@@ -132,6 +132,7 @@ func executeScan(ctx context.Context, a *app, cfg config.Config, roots []string,
 		MaxFiles:           maxFiles,
 		Cache:              store,
 		CacheRulesHash:     rulesHash,
+		Deep:               cfg.DeepScan,
 	}
 	available := map[string]scanner.Scanner{
 		"repo":    repo.Scanner{},

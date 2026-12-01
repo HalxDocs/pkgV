@@ -18,7 +18,11 @@ func scanWithCache(eng *engine.Engine, path, display string, data []byte, size i
 	if opts.Cache == nil {
 		return scanData(eng, path, display, data, size, mode, opts)
 	}
-	key := cache.KeyFor(cache.ContentHash(data), opts.CacheRulesHash, "repo", opts.RedactSecrets)
+	scannerKey := "repo"
+	if opts.Deep {
+		scannerKey = "repo/deep"
+	}
+	key := cache.KeyFor(cache.ContentHash(data), opts.CacheRulesHash, scannerKey, opts.RedactSecrets)
 	if cached, _, ok := opts.Cache.Get(key); ok {
 		return denormalizeFindings(cached, display)
 	}

@@ -12,6 +12,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/HalxDocs/pkgV/internal/anomaly"
 	"github.com/HalxDocs/pkgV/internal/archivex"
 	"github.com/HalxDocs/pkgV/internal/binscan"
 	"github.com/HalxDocs/pkgV/internal/distrotrust"
@@ -267,7 +268,9 @@ func scanData(eng *engine.Engine, path, display string, data []byte, size int64,
 		kind == binscan.KindUnknown || lang.IsBinaryName(display)
 	if isBinary {
 		if !opts.IncludeBinaries {
-			return nil
+			// Filename/magic anomalies still apply even when binary
+			// content scanning is off (e.g. an .exe hiding as .txt).
+			return anomaly.Analyze(display, data, mode, anomaly.Options{Deep: opts.Deep})
 		}
 		if opts.FullSystem {
 			// Distro-packaged and hash-verified binaries (dpkg md5sums)
@@ -280,12 +283,15 @@ func scanData(eng *engine.Engine, path, display string, data []byte, size int64,
 		}
 		findings := binscan.Scan(display, data, unixMode(mode), size)
 		findings = append(findings, eng.ScanFile(display+"!strings", binscan.StringsText(data))...)
+		findings = append(findings, anomaly.Analyze(display, data, mode, anomaly.Options{Deep: opts.Deep})...)
 		return findings
 	}
 	if opts.MaxFileSize > 0 && size > opts.MaxFileSize {
 		return nil
 	}
-	return eng.ScanFile(display, data)
+	findings := eng.ScanFile(display, data)
+	findings = append(findings, anomaly.Analyze(display, data, mode, anomaly.Options{Deep: opts.Deep})...)
+	return findings
 }
 
 func readLimited(path string, max int64) ([]byte, error) {
