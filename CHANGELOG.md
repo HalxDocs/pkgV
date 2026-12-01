@@ -8,6 +8,16 @@ All notable changes to pkgV are documented here. Format follows
 
 - Nothing yet. See [ROADMAP.md](ROADMAP.md) for tagged upcoming work.
 
+## [1.0.1] - 2026-12-13
+
+Distribution patch release (no scanner changes):
+
+- `scripts/install-binary.sh` — one-line prebuilt-binary installer
+  (no Go/git required), pinned via `PKGV_VERSION`.
+- Docker image published to `ghcr.io/halxdocs/pkgv` on every tag
+  (multi-arch linux/amd64+arm64), including bubblewrap + strace.
+- README install section now leads with no-clone options.
+
 ## [1.0.0] - 2026-12-13
 
 First stable release. pkgV is a read-only, single-binary supply-chain and

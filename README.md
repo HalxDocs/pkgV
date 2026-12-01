@@ -22,11 +22,36 @@ Contributing: [CONTRIBUTING.md](CONTRIBUTING.md) ·
 Security reports: [SECURITY.md](SECURITY.md) · Roadmap: [ROADMAP.md](ROADMAP.md) ·
 [CHANGELOG.md](CHANGELOG.md).
 
-## Install
+## Install (no clone needed)
+
+**Prebuilt binary** (Linux/macOS — no Go required):
 
 ```bash
-go install github.com/HalxDocs/pkgV/cmd/pkgv@latest
-# or build from source
+curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh | sh
+# installs the latest release to ~/.local/bin/pkgv (override: PKGV_INSTALL_DIR, PKGV_VERSION=v1.0.1)
+pkgv version
+```
+
+Or download manually from [Releases](https://github.com/HalxDocs/pkgV/releases)
+(`pkgv-linux-amd64`, `pkgv-darwin-arm64`, `pkgv-windows-amd64.exe`, …),
+then `chmod +x pkgv-<os>-<arch> && sudo mv pkgv-<os>-<arch> /usr/local/bin/pkgv`.
+
+**Go** (any OS with Go 1.26+):
+
+```bash
+go install github.com/HalxDocs/pkgV/cmd/pkgv@latest   # or @v1.0.1 to pin
+```
+
+**Docker** (image published to GHCR on each release):
+
+```bash
+docker run --rm -v "$PWD:/work" ghcr.io/halxdocs/pkgv scan /work
+# note: detonate inside a container needs --privileged or user namespaces enabled
+```
+
+**From source** (development):
+
+```bash
 git clone https://github.com/HalxDocs/pkgV && cd pkgV
 make build && sudo make install
 ```
