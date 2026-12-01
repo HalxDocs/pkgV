@@ -6,6 +6,7 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -19,6 +20,9 @@ type decodeCandidate struct {
 var (
 	reB64 = regexp.MustCompile(`[A-Za-z0-9+/=_-]{48,}`)
 	reHex = regexp.MustCompile(`[0-9a-fA-F]{64,}`)
+	// Numeric character-code arrays: [99, 117, 114, 108] or 0x63,0x75,...
+	reNumArray = regexp.MustCompile(`(?:0x[0-9a-fA-F]{1,2}|\d{1,3})(?:\s*,\s*(?:0x[0-9a-fA-F]{1,2}|\d{1,3})){7,}`)
+	reToken    = regexp.MustCompile(`[A-Za-z0-9+/=_.\-]{10,}`)
 )
 
 // decodeCandidates extracts plausible payloads embedded in data: long
@@ -28,7 +32,7 @@ func decodeCandidates(data []byte) []decodeCandidate {
 	var out []decodeCandidate
 	seen := map[[32]byte]struct{}{}
 	add := func(kind string, b []byte) {
-		if len(b) < 16 || len(b) > 1<<20 {
+		if len(b) < 8 || len(b) > 1<<20 {
 			return
 		}
 		sum := sha256.Sum256(b)
@@ -72,13 +76,21 @@ func decodeCandidates(data []byte) []decodeCandidate {
 		add("decoded:hex", decoded)
 	}
 
-	// Single-byte XOR, gated: sample a prefix and look for marker words.
+	// Single-byte XOR and Caesar/ROT13, gated on suspicious-context words:
+	// sample a prefix and look for marker words in any shifted decoding.
 	sample := data
 	if len(sample) > 64<<10 {
 		sample = sample[:64<<10]
 	}
 	lower := strings.ToLower(string(sample))
-	if strings.Contains(lower, "xor") || strings.Contains(lower, "decode") || strings.Contains(lower, "payload") || strings.Contains(lower, "obfusc") || strings.Contains(lower, "shellcode") {
+	gated := false
+	for _, w := range []string{"xor", "decode", "payload", "obfusc", "shellcode", "rot13", "caesar", "cipher"} {
+		if strings.Contains(lower, w) {
+			gated = true
+			break
+		}
+	}
+	if gated {
 		for key := byte(1); key != 0; key++ {
 			decodedSample := xorBytes(sample, key)
 			if hasMarkerWord(decodedSample) {
@@ -90,6 +102,92 @@ func decodeCandidates(data []byte) []decodeCandidate {
 				break
 			}
 		}
+		// ROT13 first (shift 13 gets its own label), then other shifts.
+		for _, shift := range append([]int{13}, func() []int {
+			var s []int
+			for i := 1; i < 26; i++ {
+				if i != 13 {
+					s = append(s, i)
+				}
+			}
+			return s
+		}()...) {
+			if hasMarkerWord(caesarBytes(sample, shift)) {
+				full := data
+				if len(full) > 1<<20 {
+					full = full[:1<<20]
+				}
+				kind := "decoded:caesar"
+				if shift == 13 {
+					kind = "decoded:rot13"
+				}
+				add(kind, caesarBytes(full, shift))
+				break
+			}
+		}
+	}
+
+	// Numeric character-code arrays decoded back to text.
+	for _, tok := range reNumArray.FindAll(data, 16) {
+		if len(out) >= 16 {
+			break
+		}
+		parts := strings.Split(string(tok), ",")
+		buf := make([]byte, 0, len(parts))
+		valid := true
+		for _, part := range parts {
+			part = strings.TrimSpace(part)
+			var v int64
+			var err error
+			if strings.HasPrefix(strings.ToLower(part), "0x") {
+				v, err = strconv.ParseInt(part[2:], 16, 64)
+			} else {
+				v, err = strconv.ParseInt(part, 10, 64)
+			}
+			if err != nil || v < 0 || v > 255 {
+				valid = false
+				break
+			}
+			buf = append(buf, byte(v))
+		}
+		if valid && mostlyPrintable(buf) {
+			add("decoded:charcodes", buf)
+		}
+	}
+
+	// Reversed tokens (e.g. "hsab" tricks): if reversing a long token
+	// reveals a marker word, scan the reversed form.
+	for _, tok := range reToken.FindAll(data, 32) {
+		if len(out) >= 20 {
+			break
+		}
+		rev := reversedBytes(tok)
+		if hasMarkerWord(rev) {
+			add("decoded:reversed", rev)
+		}
+	}
+	return out
+}
+
+func caesarBytes(data []byte, shift int) []byte {
+	out := make([]byte, len(data))
+	for i, b := range data {
+		switch {
+		case b >= 'a' && b <= 'z':
+			out[i] = 'a' + byte((int(b-'a')-shift+26)%26)
+		case b >= 'A' && b <= 'Z':
+			out[i] = 'A' + byte((int(b-'A')-shift+26)%26)
+		default:
+			out[i] = b
+		}
+	}
+	return out
+}
+
+func reversedBytes(data []byte) []byte {
+	out := make([]byte, len(data))
+	for i, b := range data {
+		out[len(data)-1-i] = b
 	}
 	return out
 }
