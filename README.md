@@ -24,37 +24,108 @@ Security reports: [SECURITY.md](SECURITY.md) · Roadmap: [ROADMAP.md](ROADMAP.md
 
 ## Install (no clone needed)
 
-**Prebuilt binary** (Linux/macOS — no Go required):
+Pick whichever fits your machine. Every method below was verified against
+the published `v1.0.1` release — no `git clone` required for any of them.
+
+### Option 1 — Prebuilt binary installer (Linux/macOS, recommended)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh -o /tmp/install-pkgv.sh && sh /tmp/install-pkgv.sh
-# installs the latest release to ~/.local/bin/pkgv (override: PKGV_INSTALL_DIR, PKGV_VERSION=v1.0.1)
 pkgv version
 ```
 
-Or download manually from [Releases](https://github.com/HalxDocs/pkgV/releases)
-(`pkgv-linux-amd64`, `pkgv-darwin-arm64`, `pkgv-windows-amd64.exe`, …),
-then `chmod +x pkgv-<os>-<arch> && sudo mv pkgv-<os>-<arch> /usr/local/bin/pkgv`.
+Downloads the latest release binary for your OS/architecture and installs
+it to `~/.local/bin/pkgv`. No Go toolchain or git needed. Options:
 
-**Go** (any OS with Go 1.26+):
+| Variable | Default | Purpose |
+|---|---|---|
+| `PKGV_VERSION` | latest release | Pin a version, e.g. `PKGV_VERSION=v1.0.1` |
+| `PKGV_INSTALL_DIR` | `~/.local/bin` | Install directory (e.g. `/usr/local/bin` with sudo) |
+| `PKGV_REPO` | `HalxDocs/pkgV` | Fork/mirror to install from |
+
+If `~/.local/bin` is not on your `PATH`, the installer tells you — add it
+(`export PATH="$HOME/.local/bin:$PATH"`) or invoke the binary by full path.
+
+### Option 2 — Manual download
+
+Grab the asset for your platform from
+[GitHub Releases](https://github.com/HalxDocs/pkgV/releases/latest):
+
+| Platform | Asset |
+|---|---|
+| Linux x86_64 | `pkgv-linux-amd64` |
+| Linux ARM64 | `pkgv-linux-arm64` |
+| macOS Intel | `pkgv-darwin-amd64` |
+| macOS Apple Silicon | `pkgv-darwin-arm64` |
+| Windows x86_64 | `pkgv-windows-amd64.exe` |
 
 ```bash
-go install github.com/HalxDocs/pkgV/cmd/pkgv@latest   # or @v1.0.1 to pin
+# Linux/macOS
+curl -LO https://github.com/HalxDocs/pkgV/releases/download/v1.0.1/pkgv-linux-amd64
+chmod +x pkgv-linux-amd64
+sudo mv pkgv-linux-amd64 /usr/local/bin/pkgv   # or mv into ~/bin, ~/.local/bin, …
+pkgv version
 ```
 
-**Docker** (image published to GHCR on each release):
+```powershell
+# Windows (PowerShell):download, then add the folder to your PATH via
+# System Properties → Environment Variables, or copy into a folder already on PATH
+Invoke-WebRequest https://github.com/HalxDocs/pkgV/releases/download/v1.0.1/pkgv-windows-amd64.exe -OutFile pkgv.exe
+.\pkgv.exe version
+```
+
+### Option 3 — Go install (any OS with Go 1.26+)
 
 ```bash
-docker run --rm -v "$PWD:/work" ghcr.io/halxdocs/pkgv scan /work
-# note: detonate inside a container needs --privileged or user namespaces enabled
+go install github.com/HalxDocs/pkgV/cmd/pkgv@latest   # or @v1.0.1 to pin a version
+# binary lands in $(go env GOPATH)/bin — make sure that is on your PATH
+pkgv version
 ```
 
-**From source** (development):
+> Builds installed this way report version `dev` (no release ldflags are
+> stamped by `go install`); release/Docker binaries report the tag.
+> Functionality is identical.
+
+### Option 4 — Docker (nothing to install)
+
+A multi-arch image (linux/amd64 + linux/arm64, with bubblewrap, strace,
+Node, Python, and git inside) is published to GHCR on every release:
+
+```bash
+docker pull ghcr.io/halxdocs/pkgv:v1.0.1            # or :latest
+docker run --rm -v "$PWD:/work" ghcr.io/halxdocs/pkgv:v1.0.1 scan /work
+docker run --rm -v "$HOME:/host-home:ro" ghcr.io/halxdocs/pkgv:v1.0.1 scan --all /host-home
+```
+
+Notes: only the mounted paths are visible inside the container, and
+`detonate` inside a container additionally needs `--privileged` (or host
+user namespaces enabled) for bubblewrap to work.
+
+### Verify the install
+
+```bash
+pkgv version     # prints version/commit (release binaries show the tag)
+pkgv doctor      # environment check: Go, rules, git/node/python/bwrap/strace
+pkgv scan --help
+```
+
+### Update / uninstall
+
+- **Installer script:** re-run it (add `PKGV_VERSION=…` to pin or roll back).
+- **Manual binary:** download the new asset and replace the old file.
+- **Go:** `go install github.com/HalxDocs/pkgV/cmd/pkgv@latest` again.
+- **Docker:** `docker pull ghcr.io/halxdocs/pkgv:latest`.
+- **Uninstall:** delete the `pkgv` binary (and optionally `~/.cache/pkgv`
+  and any `.pkgv-quarantine/` vaults you created). No other state is kept.
+
+### From source (development)
 
 ```bash
 git clone https://github.com/HalxDocs/pkgV && cd pkgV
 make build && sudo make install
 ```
+
+See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the full contributor setup.
 
 ## Quick start
 
