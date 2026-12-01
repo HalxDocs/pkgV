@@ -11,6 +11,7 @@ import (
 
 	"github.com/HalxDocs/pkgV/internal/baseline"
 	"github.com/HalxDocs/pkgV/internal/config"
+	"github.com/HalxDocs/pkgV/internal/detonate"
 	"github.com/HalxDocs/pkgV/internal/lang"
 	"github.com/HalxDocs/pkgV/internal/model"
 	"github.com/HalxDocs/pkgV/internal/output"
@@ -138,11 +139,14 @@ func newDoctorCommand(a *app) *cobra.Command {
 				}
 				fmt.Fprintf(out, "Config:      %s (scanners=%s format=%s)\n", cfgPath, strings.Join(cfg.Scanners, ","), cfg.Format)
 			}
-			for _, tool := range []string{"node", "npm", "python3", "git"} {
+			for _, tool := range []string{"node", "npm", "python3", "git", "bwrap", "strace"} {
 				if p, err := lookPath(tool); err == nil {
 					fmt.Fprintf(out, "%-13s %s\n", tool+":", p)
 				} else {
 					fmt.Fprintf(out, "%-13s not found\n", tool+":")
+					if tool == "bwrap" {
+						fmt.Fprintf(out, "%-13s detonate needs it: %s\n", "", detonate.InstallHint())
+					}
 				}
 			}
 			// Smoke-test a tiny in-memory scan.
