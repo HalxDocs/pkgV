@@ -27,7 +27,7 @@ Security reports: [SECURITY.md](SECURITY.md) · Roadmap: [ROADMAP.md](ROADMAP.md
 **Prebuilt binary** (Linux/macOS — no Go required):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh | sh
+curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh -o /tmp/install-pkgv.sh && sh /tmp/install-pkgv.sh
 # installs the latest release to ~/.local/bin/pkgv (override: PKGV_INSTALL_DIR, PKGV_VERSION=v1.0.1)
 pkgv version
 ```

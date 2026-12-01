@@ -2,7 +2,7 @@
 # Install a prebuilt pkgV binary from GitHub Releases — no Go, no git clone.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/HalxDocs/pkgV/main/scripts/install-binary.sh -o /tmp/install-pkgv.sh && sh /tmp/install-pkgv.sh
 #   PKGV_VERSION=v1.0.1 sh install-binary.sh          # pin a version
 #   PKGV_INSTALL_DIR=/usr/local/bin sh install-binary.sh
 set -eu
