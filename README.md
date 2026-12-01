@@ -98,7 +98,7 @@ This scans `/` with every scanner (repo + npm + deps + tools + system), includes
 - **Dependency graph:** `pkgv graph [--format dot|mermaid|json] [--blast <pkg>] [--cycles] [paths...]` builds the graph from npm/Cargo/Composer lockfiles.
 - **Quarantine:** `pkgv quarantine [--list|--restore <id>] [--vault DIR] <files...>` moves files into a hash-verified vault (refuses system paths without `--force-system`); restore verifies SHA-256 before putting bytes back.
 - **Cache + watch:** `--cache` stores per-file findings by content hash (`~/.cache/pkgv`); `pkgv watch` polls and re-scans only changed files, alerting on new fingerprints.
-- **Detonate:** `pkgv detonate --dir <copy> -- <cmd...>` runs the command in bubblewrap (PID namespace, network OFF by default, strace capture), then diffs the tree and rule-scans everything dropped. Requires `bwrap` (+ optional `strace`). It executes code *inside the sandbox only* — never point it at anything you aren't willing to run contained.
+- **Detonate:** `pkgv detonate --dir <copy> -- <cmd...>` runs the command in bubblewrap (PID namespace, network OFF by default, strace capture), then diffs the tree and rule-scans everything dropped. Requires `bwrap` (+ optional `strace`) — `pkgv detonate --install-bwrap -- <cmd>` installs it via apt/dnf/pacman/apk/brew when missing, and `pkgv doctor` reports sandbox tooling. It executes code *inside the sandbox only* — never point it at anything you aren't willing to run contained.
 
 ## Configuration
 
