@@ -3,7 +3,8 @@ WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /pkgv ./cmd/pkgv
+ARG PKGV_VERSION=dev
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/HalxDocs/pkgV/internal/version.Version=${PKGV_VERSION}" -o /pkgv ./cmd/pkgv
 
 FROM alpine:3.21
 RUN apk add --no-cache ca-certificates git nodejs npm python3 bubblewrap strace
