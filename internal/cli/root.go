@@ -98,6 +98,7 @@ func NewRoot() *cobra.Command {
 	root.AddCommand(newGraphCommand(a))
 	root.AddCommand(newQuarantineCommand(a))
 	root.AddCommand(newWatchCommand(a))
+	root.AddCommand(newDetonateCommand(a))
 	root.AddCommand(newVersionCommand())
 	return root
 }
