@@ -102,7 +102,7 @@ func newWatchCommand(a *app) *cobra.Command {
 				roots[i] = config.ExpandHome(roots[i])
 			}
 			if cfg.FullSystem {
-				roots = []string{"/"}
+				roots = []string{fullSystemRoot()}
 			}
 			ctx, stop := signal.NotifyContext(cmd.Context(), os.Interrupt, syscall.SIGTERM)
 			defer stop()

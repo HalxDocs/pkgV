@@ -49,9 +49,9 @@ func newScanCommand(a *app) *cobra.Command {
 			}
 			roots := args
 			if cfg.FullSystem {
-				roots = []string{"/"}
+				roots = []string{fullSystemRoot()}
 				if !cfg.Quiet {
-					fmt.Fprintln(cmd.ErrOrStderr(), "pkgv: full-system scan of / — this can take a long time on a large disk; Ctrl+C stops it")
+					fmt.Fprintf(cmd.ErrOrStderr(), "pkgv: full-system scan of %s — this can take a long time on a large disk; Ctrl+C stops it\n", roots[0])
 				}
 			}
 			if len(roots) == 0 {
