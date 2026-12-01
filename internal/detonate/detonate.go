@@ -205,7 +205,7 @@ func (l *limitedBuffer) Write(p []byte) (int, error) {
 
 // Run executes the command in the sandbox copy of SourceDir.
 func Run(ctx context.Context, opts Options) (*Result, error) {
-	bwrapPath, err := Available()
+	r, err := selectRunner()
 	if err != nil {
 		return nil, err
 	}
@@ -250,40 +250,23 @@ func Run(ctx context.Context, opts Options) (*Result, error) {
 
 	inner := opts.Command
 	tracePath := ""
-	if opts.Trace {
+	if opts.Trace && r.TraceEnabled() {
 		if _, err := exec.LookPath("strace"); err == nil {
 			tracePath = "/tmp/.pkgv-trace.log"
 			wrapped := []string{"strace", "-f", "-o", tracePath, "-e", "trace=%network,%process", "--"}
 			inner = append(wrapped, inner...)
 		}
 	}
-	// /work cannot be created on the read-only root bind; mount the tree
-	// at /tmp/work instead (pre-create the mountpoint inside the bound /tmp).
-	if err := os.MkdirAll(filepath.Join(tmpDir, "work"), 0o755); err != nil {
+	cmdName, args, dir, extraEnv, err := r.Build(work, tmpDir, homeDir, inner, opts.AllowNet)
+	if err != nil {
 		cleanup()
 		return nil, err
 	}
-	args := []string{
-		"--ro-bind", "/", "/",
-		"--bind", tmpDir, "/tmp",
-		"--bind", work, "/tmp/work",
-		"--bind", homeDir, "/root",
-		"--proc", "/proc",
-		"--dev", "/dev",
-		"--unshare-pid",
-		"--die-with-parent",
-		"--setenv", "HOME", "/root",
-		"--setenv", "TMPDIR", "/tmp",
-		"--setenv", "PATH", os.Getenv("PATH"),
-		"--chdir", "/tmp/work",
+	cmd := exec.CommandContext(runCtx, cmdName, args...)
+	cmd.Dir = dir
+	if len(extraEnv) > 0 {
+		cmd.Env = append(os.Environ(), extraEnv...)
 	}
-	if !opts.AllowNet {
-		args = append(args, "--unshare-net")
-	}
-	args = append(args, "--")
-	args = append(args, inner...)
-
-	cmd := exec.CommandContext(runCtx, bwrapPath, args...)
 	var stdout, stderr limitedBuffer
 	stdout.max = maxCapture
 	stderr.max = maxCapture

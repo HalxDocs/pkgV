@@ -33,11 +33,12 @@ func newDetonateCommand(a *app) *cobra.Command {
 				}
 				fmt.Fprintln(cmd.ErrOrStderr(), "pkgv detonate: bubblewrap ready")
 			}
-			if _, err := detonate.Available(); err != nil {
+			runnerName, err := detonate.RunnerAvailable()
+			if err != nil {
 				return err
 			}
 			out := cmd.OutOrStdout()
-			fmt.Fprintln(cmd.ErrOrStderr(), "pkgv detonate: running untrusted code in bubblewrap (network disabled unless --allow-net)")
+			fmt.Fprintf(cmd.ErrOrStderr(), "pkgv detonate: running untrusted code via %s (network disabled unless --allow-net)\n", runnerName)
 			res, err := detonate.Run(context.Background(), detonate.Options{
 				SourceDir: dir,
 				Command:   args,
