@@ -9,10 +9,12 @@ pkgV is a read-only supply-chain and host-compromise scanner written in Go. Poin
 - **npm risks** — suspicious `postinstall` scripts, typosquatted dependencies (`lndash` vs `lodash`), git/tarball deps, insecure lockfile entries, `strict-ssl=false`, global packages
 - **Every other ecosystem** — pip typosquats (`reqeusts`), Cargo `build.rs`, Composer install scripts, `go.mod` replaces, Gemfile git sources, HTTP Maven/NuGet repos, unpinned deps everywhere
 - **Binaries & archives** — executables in `/tmp`, setuid surprises, miner/C2 strings in ELF/PE/Mach-O files, evil scripts hidden inside zip/tar/jar/wheel packages
+- **Deep research (`--deep`)** — ROT13/Caesar, char-code arrays, and reversed-token payloads decoded and rescanned; disguised files (`invoice.pdf.exe`), system-binary look-alikes (`scvhost.exe`), hidden zero-width/bidi Unicode, homoglyph identifiers, dormant time/env-gated code, and binaries buried in git history
+- **Phones** — native Android (Termux) binary plus a browser scanner that runs locally in any phone browser, iPhone and HarmonyOS included
 - **AI tooling risks** — malicious MCP servers (`npx -y` unpinned, `--dangerously-skip-permissions`, Docker socket mounts, secrets in `env`), VS Code `folderOpen` tasks, prompt injection in `AGENTS.md` / `CLAUDE.md` / Cursor rules
 - **Host compromise** — cron/systemd/launchd persistence, tampered shell startup, rogue SSH keys, `LD_PRELOAD`, unsafe `PATH`, processes running deleted/temp binaries
 
-pkgV **never executes project code**. Detection is declarative YAML rules (136 built-in) plus structured parsers for npm/MCP/editor config, every major package ecosystem, compiled binaries, and archives.
+pkgV **never executes project code**. Detection is declarative YAML rules (144 built-in) plus structured parsers for npm/MCP/editor config, every major package ecosystem, compiled binaries, and archives.
 
 > **Delete is a lie your tools tell you.** That secret you removed from your code? Git history still remembers it. That package you installed last week? It may have run code during installation, before you ever looked at it. That AI coding assistant on your machine? It has shell access, and somebody may have decided how much it can do unsupervised. pkgV checks all of it — code, dependencies, git history, binaries, archives, AI-tool configs, and your entire computer — in one command.
 
@@ -84,10 +86,12 @@ run `termux-setup-storage` once if you want to scan shared storage, then
 `pkgv scan ~/some-folder`. iPhone/iPad and HarmonyOS phones cannot run a
 native binary (iOS forbids arbitrary executables; HarmonyOS has no
 supported standalone-binary execution), so there the supported path is
-the **browser scanner**: open the pkgV web app (see `web/` in this repo,
-deployed to GitHub Pages on each release) on any phone browser, pick files
-or a folder, and the scan runs locally in the browser via WebAssembly —
-files never leave the device. On Android the core scanners work; host
+the **browser scanner** at
+<https://halxdocs.github.io/pkgV/>: open it in any phone browser, use the
+single *Choose files or folder* button (or drag and drop), optionally
+leave **Deep research** on, and the scan runs locally in the browser via
+WebAssembly — files never leave the device. The same page is built from
+`web/` in this repo and redeploys on every relevant push. On Android the core scanners work; host
 checks (cron/systemd/`/proc`, detonation) are limited by the phone sandbox.
 
 ### Option 3 — Go install (any OS with Go 1.26+)
@@ -155,11 +159,12 @@ pkgv scan --include-binaries ~/Downloads      # scan executables/libraries too
 pkgv scan --scanners history .              # scan every git blob ever committed (incl. deleted files)
 pkgv scan --check-osv .                     # + known-vuln lookup on osv.dev (opt-in, sends names+versions)
 pkgv scan -f cyclonedx -o sbom.json .       # CycloneDX SBOM of discovered dependencies
+pkgv scan --deep .                              # deep research: anomalies, hidden Unicode, dormant code
 pkgv scan --scanners repo,deps .              # pick scanners
 pkgv scan -f json -o report.json .            # machine-readable
 pkgv scan -f sarif -o report.sarif .          # GitHub code-scanning format
 pkgv scan --fail-on critical .                # CI gate: exit 1 only on critical+
-pkgv rules list                               # see all 136 built-in rules
+pkgv rules list                               # see all 144 built-in rules
 pkgv languages                                # recognized languages & ecosystems
 pkgv graph --blast lodash .                   # what depends on lodash? (+ --cycles)
 pkgv watch --cache .                          # daemon: alert on NEW findings as files change
@@ -211,11 +216,11 @@ caught statically, nothing executed. Swap `--scanners repo,npm` for
 
 | Scanner | What it covers |
 |---|---|
-| `repo` | **Every language** (Go, Rust, C/C++, Java/Kotlin/Scala, C#/F#, Swift, Python, JS/TS, Ruby, PHP, Perl, Lua, Elixir, Haskell, Julia, R, Dart, Zig, PowerShell, Batch, SQL…): secrets, `exec`/`eval`/`system` sinks, deserialization, miners, obfuscation, CI risks. With `--include-binaries`: ELF/Mach-O/PE/class/Wasm magic, strings, entropy, setuid/temp executables. Archives (zip/tar/jar/wheel/nupkg/APK) inspected in memory. Honors `.gitignore`, caps file size, parallel workers. |
+| `repo` | **Every language** (Go, Rust, C/C++, Java/Kotlin/Scala, C#/F#, Swift, Python, JS/TS, Ruby, PHP, Perl, Lua, Elixir, Haskell, Julia, R, Dart, Zig, PowerShell, Batch, SQL…): secrets, `exec`/`eval`/`system` sinks, deserialization, miners, obfuscation, CI risks. Anomaly checks always run (double extensions, system-name look-alikes, magic-vs-extension mismatches); `--deep` adds hidden Unicode, homoglyphs, oversized lines, bare IP:port endpoints, wallet addresses, and covert-whitespace detection. With `--include-binaries`: ELF/Mach-O/PE/class/Wasm magic, strings, entropy, capability combos, setuid/temp executables. Archives (zip/tar/jar/wheel/nupkg/APK) inspected in memory. Honors `.gitignore`, caps file size, parallel workers. |
 | `npm` | `package.json` scripts/deps, typosquats, `package-lock.json`/`yarn.lock`/`pnpm-lock.yaml`, `.npmrc`/`.yarnrc`, `.pnpmfile.cjs`, global installs. |
 | `deps` | All other ecosystems: pip/Pipfile/poetry (incl. Python typosquats), Go `go.mod` replaces, Cargo git/path deps + `build.rs`, Composer scripts/repos, Bundler gems, Maven/Gradle/sbt, NuGet, SwiftPM/CocoaPods, pub, Mix, Cabal custom builds, R remotes, CPAN, dist-info metadata. |
 | `tools` | MCP configs (`.mcp.json`, Claude/Cursor/Windsurf/OpenCode…), VS Code tasks/settings, Claude/Codex permissions, prompt injection in instruction files. |
-| `history` | Every blob in git history (`git rev-list`/`cat-file` only): secrets/malware in deleted files and old commits, attributed `path@commit`. |
+| `history` | Every blob in git history (`git rev-list`/`cat-file` only): secrets/malware in deleted files and old commits, attributed `path@commit`, plus executable binaries and oversized blobs committed to history. |
 | `system` | Shell rc files, `~/.ssh`, cron, systemd user services, autostart, launchd, git config, env (`LD_PRELOAD`…), `PATH`, `/proc`; in full-system mode also sweeps `/usr/bin`, `/sbin`, `/opt`… for unexpected setuid/world-writable executables. |
 
 ## Scan the entire computer
@@ -225,11 +230,12 @@ pkgv scan --entire-computer                       # == --full-system
 pkgv scan --full-system -f json -o full.json --no-fail
 ```
 
-This scans `/` with every scanner (repo + npm + deps + tools + system), includes binaries and archives, ignores `.gitignore`, and skips pseudo-filesystems (`/proc`, `/sys`, `/dev`, `/run`, `/snap`). It is read-only but can take a long time and produce many low/medium findings on a lived-in machine — start with `--fail-on critical` or `--severity high`, and write JSON for review. Use `--exclude '**/node_modules/**'` style globs to prune hot spots. Equivalent manual form: `pkgv scan --all --include-binaries /`.
+This scans the filesystem root (`/` on Unix, the system drive on Windows) with every scanner (repo + npm + deps + tools + system + history), includes binaries and archives, ignores `.gitignore`, and skips pseudo-filesystems (`/proc`, `/sys`, `/dev`, `/run`, `/snap`). It is read-only but can take a long time and produce many low/medium findings on a lived-in machine — start with `--fail-on critical` or `--severity high`, and write JSON for review. Use `--exclude '**/node_modules/**'` style globs to prune hot spots. Equivalent manual form: `pkgv scan --all --include-binaries /`.
 
 ## Next-level detection (what changed recently)
 
-- **Deep decode-and-rescan:** long base64/hex blobs and single-byte-XOR text (gated on suspicious context) are decoded in memory and re-scanned up to 2 levels deep, so second-stage payloads (`curl … | bash` inside base64) surface as findings on the virtual `file!decoded:b64` path.
+- **Deep decode-and-rescan:** long base64/hex blobs, single-byte XOR, ROT13/Caesar ciphers (marker-gated brute force), numeric char-code arrays, and reversed tokens are decoded in memory and re-scanned up to 2 levels deep, so second-stage payloads (`curl … | bash` inside base64) surface as findings on the virtual `file!decoded:b64` path.
+- **Deep research anomalies:** filename/magic checks always run — double extensions, system-binary look-alikes, binary content in text-named files, executable text files. `--deep` adds statistical hunting: hidden zero-width/bidi Unicode, mixed-script homoglyph identifiers, oversized (packed-shape) lines, hardcoded IP:port endpoints and wallet addresses, covert trailing-whitespace channels, plus dormant-code rules for env/time-gated execution, anti-debug/VM checks, and DNS-exfiltration shapes.
 - **Binary capability analysis:** beyond single strings, pkgV looks for API *combinations* (process-injection sets, network+exec reverse-shell shape, credential-access clusters, anti-analysis checks) and PE section anomalies (packed high-entropy sections, writable+executable sections).
 - **Distro trust:** on dpkg systems, binaries whose MD5 still matches `/var/lib/dpkg/info/*.md5sums` are trusted and skipped in full-system binary scans — systemd legitimately references `/etc/shadow`; tampered binaries don't match and get flagged.
 - **Risk scoring:** each finding gets capabilities + a 0–100 risk score at report time.
@@ -241,7 +247,7 @@ This scans `/` with every scanner (repo + npm + deps + tools + system), includes
 - **Dependency graph:** `pkgv graph [--format dot|mermaid|json] [--blast <pkg>] [--cycles] [paths...]` builds the graph from npm/Cargo/Composer lockfiles.
 - **Quarantine:** `pkgv quarantine [--list|--restore <id>] [--vault DIR] <files...>` moves files into a hash-verified vault (refuses system paths without `--force-system`); restore verifies SHA-256 before putting bytes back.
 - **Cache + watch:** `--cache` stores per-file findings by content hash (`~/.cache/pkgv`); `pkgv watch` polls and re-scans only changed files, alerting on new fingerprints.
-- **Detonate:** `pkgv detonate --dir <copy> -- <cmd...>` runs the command in bubblewrap (PID namespace, network OFF by default, strace capture), then diffs the tree and rule-scans everything dropped. Requires `bwrap` (+ optional `strace`) — `pkgv detonate --install-bwrap -- <cmd>` installs it via apt/dnf/pacman/apk/brew when missing, and `pkgv doctor` reports sandbox tooling. It executes code *inside the sandbox only* — never point it at anything you aren't willing to run contained.
+- **Detonate:** `pkgv detonate --dir <copy> -- <cmd...>` runs the command in a platform sandbox — bubblewrap on Linux (PID namespace, network OFF by default, strace capture), `sandbox-exec` on macOS, WSL2 + bubblewrap on Windows — then diffs the tree and rule-scans everything dropped. On Linux, `pkgv detonate --install-bwrap -- <cmd>` installs bubblewrap via apt/dnf/pacman/apk/brew when missing, and `pkgv doctor` reports sandbox tooling. It executes code *inside the sandbox only* — never point it at anything you aren't willing to run contained.
 
 ## Configuration
 
@@ -256,7 +262,7 @@ exclude: ["**/*.lock"]
 ignore_rules: ["obfuscation/base64-blob"]
 ```
 
-Environment overrides: `PKGV_FORMAT`, `PKGV_FAIL_ON`, `PKGV_SEVERITY`, `PKGV_SCANNERS`, `NO_COLOR`.
+Environment overrides: `PKGV_FORMAT`, `PKGV_FAIL_ON`, `PKGV_SEVERITY`, `PKGV_SCANNERS`, `PKGV_DEEP`, `PKGV_CACHE`, `PKGV_CHECK_OSV`, `PKGV_FULL_SYSTEM`, `NO_COLOR`.
 
 ## Custom rules
 
@@ -284,7 +290,7 @@ pkgv scan --baseline .pkgv-baseline.json .
 
 ## Safety model
 
-- Read-only: pkgV only reads files; it never runs scripts, install hooks, or MCP servers.
+- Read-only scanning: pkgV only reads files; it never runs scripts, install hooks, or MCP servers. The two explicit exceptions are operator-invoked `detonate` (sandboxed execution) and `quarantine` (deliberate file moves into the vault).
 - Secret snippets are redacted by default (`--show-secrets` to disable).
 - File size caps, bounded workers, context cancellation (`Ctrl+C`).
 - Rules are data (regex/glob), never executable code.
@@ -295,6 +301,19 @@ pkgv scan --baseline .pkgv-baseline.json .
 make test vet lint build
 ./pkgv scan --scanners repo .     # dogfood: scan pkgV itself
 ```
+
+## Platform support
+
+| Platform | Native binary | Highlights |
+|---|---|---|
+| Linux amd64/arm64 | ✅ | deepest system coverage; bubblewrap detonation |
+| macOS amd64/arm64 | ✅ | sandbox-exec detonation |
+| Windows amd64 | ✅ `.exe` | detonation via WSL2 + bubblewrap; whole-disk scans root at the system drive |
+| Android arm64 | ✅ via Termux | core scanners in the phone sandbox |
+| iPhone / HarmonyOS | ❌ (platforms forbid it) | browser scanner at <https://halxdocs.github.io/pkgV/> — local WASM, files never uploaded |
+| Containers / CI / Pi | ✅ Docker multi-arch image | mount the target tree, scan in place |
+
+Full matrix and per-feature caveats: `docs/LIMITATIONS.md`.
 
 ## Limits
 
