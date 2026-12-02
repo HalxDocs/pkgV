@@ -18,11 +18,12 @@ func main() {
 		if len(args) == 0 {
 			return "[]"
 		}
+		deep := len(args) > 1 && args[1].Truthy()
 		var files []webui.FileInput
 		if err := json.Unmarshal([]byte(args[0].String()), &files); err != nil {
 			return "[]"
 		}
-		findings, err := webui.ScanFiles(files)
+		findings, err := webui.ScanFiles(files, deep)
 		if err != nil {
 			return "[]"
 		}

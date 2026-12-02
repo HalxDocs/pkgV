@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/HalxDocs/pkgV/internal/anomaly"
 	"github.com/HalxDocs/pkgV/internal/engine"
 	"github.com/HalxDocs/pkgV/internal/rules"
 )
@@ -56,7 +57,9 @@ func engineInstance() (*engine.Engine, error) {
 
 // ScanFiles scans in-memory files with the full built-in rule corpus
 // (including deep-decode rescan) plus lightweight npm manifest checks.
-func ScanFiles(files []FileInput) ([]Finding, error) {
+// When deep is true, statistical anomaly checks also run (hidden
+// Unicode, homoglyphs, oversized lines, covert endpoints).
+func ScanFiles(files []FileInput, deep bool) ([]Finding, error) {
 	e, err := engineInstance()
 	if err != nil {
 		return nil, err
@@ -70,6 +73,12 @@ func ScanFiles(files []FileInput) ([]Finding, error) {
 			continue
 		}
 		for _, found := range e.ScanFile(f.Path, []byte(f.Content)) {
+			out = append(out, Finding{
+				RuleID: found.RuleID, Title: found.Title, Severity: found.Severity.String(),
+				File: found.File, Line: found.Line, Message: found.Message, Snippet: found.Snippet,
+			})
+		}
+		for _, found := range anomaly.Analyze(f.Path, []byte(f.Content), 0o644, anomaly.Options{Deep: deep}) {
 			out = append(out, Finding{
 				RuleID: found.RuleID, Title: found.Title, Severity: found.Severity.String(),
 				File: found.File, Line: found.Line, Message: found.Message, Snippet: found.Snippet,
