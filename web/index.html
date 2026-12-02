@@ -15,7 +15,9 @@
   #drop.over { border-color: #1f6feb; color: #c9d1d9; }
   .choose-btn { display: inline-block; background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: .7rem 1.2rem; font-size: 1rem; cursor: pointer; margin: .25rem; }
   .choose-btn:hover { border-color: #8b949e; }
-  #picker { display: none; }
+  /* visually hidden, NOT display:none — iOS Safari won't open the
+     picker for a display:none input triggered via label/button */
+  #picker { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
   button { background: #238636; color: #fff; border: 0; border-radius: 6px; padding: .7rem 1.4rem; font-size: 1rem; cursor: pointer; margin-top: .75rem; width: min(320px, 100%); }
   button:disabled { opacity: .5; cursor: wait; }
   .deep-row { margin-top: 1rem; font-size: .95rem; color: #c9d1d9; }
@@ -45,7 +47,7 @@
 <div id="drop">
   <p>Drop files or a folder here, or use the one chooser below — it
      accepts individual files and whole folders:</p>
-  <label class="choose-btn" for="picker">Choose files or folder</label>
+  <button type="button" class="choose-btn" id="chooseBtn">Choose files or folder</button>
   <!-- One input for both: webkitdirectory enables folder picking where
        supported (Chrome/Edge desktop & Android); elsewhere it degrades
        to a normal multi-file picker (e.g. iOS Safari). -->
@@ -106,6 +108,16 @@ async function runScan() {
   runBtn.disabled = false;
 }
 window.runScan = runScan;
+
+// One chooser button for both files and folders: showPicker() where
+// available, plain click() fallback (iOS Safari older versions).
+document.getElementById('chooseBtn').addEventListener('click', () => {
+  if (typeof picker.showPicker === 'function') {
+    picker.showPicker().catch(() => picker.click());
+  } else {
+    picker.click();
+  }
+});
 
 const drop = document.getElementById('drop');
 ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
