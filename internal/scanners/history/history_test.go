@@ -69,3 +69,42 @@ func TestHistoryFindsDeletedEvilFile(t *testing.T) {
 		t.Fatalf("non-repo should be a no-op: err=%v findings=%+v", err, res2.Findings)
 	}
 }
+
+func TestHistoryFlagsBinaryBlob(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git not available")
+	}
+	dir := t.TempDir()
+	git(t, dir, "init", "-q")
+	elf := append([]byte{0x7f, 'E', 'L', 'F', 2, 1, 1, 0}, []byte("fake payload bytes here")...)
+	if err := os.WriteFile(filepath.Join(dir, "payload.bin"), elf, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	git(t, dir, "add", ".")
+	git(t, dir, "commit", "-qm", "add binary")
+	if err := os.Remove(filepath.Join(dir, "payload.bin")); err != nil {
+		t.Fatal(err)
+	}
+	git(t, dir, "add", "-A")
+	git(t, dir, "commit", "-qm", "remove binary")
+
+	set, err := rules.LoadBuiltin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := Scanner{}.Scan(context.Background(), scanner.Options{
+		Roots: []string{dir}, RuleSet: set, MaxFileSize: 1 << 20, RedactSecrets: true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, f := range res.Findings {
+		if f.RuleID == "history/binary-blob" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("binary blob in history not flagged: %+v", res.Findings)
+	}
+}

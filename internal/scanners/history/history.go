@@ -231,6 +231,21 @@ func scanBlobs(ctx context.Context, gitPath, repo string, blobs []blobRef, eng *
 					display = blob.Path + "@" + blob.SHA[:12]
 				}
 				findings := eng.ScanFile(display, data)
+				switch binscan.DetectKind(data) {
+				case binscan.KindELF, binscan.KindMachO, binscan.KindPE, binscan.KindClass, binscan.KindWasm:
+					findings = append(findings, model.Finding{
+						RuleID: "history/binary-blob", Title: "executable binary committed to git history", Severity: model.SeverityMedium,
+						Category: "anomaly", Confidence: "high", Scanner: "history", File: display,
+						Message: "A compiled binary (" + string(binscan.DetectKind(data)) + ") was committed to this repository's history. Verify its provenance or purge it from history.",
+					})
+				}
+				if int64(len(data)) > 1<<20 {
+					findings = append(findings, model.Finding{
+						RuleID: "history/large-blob", Title: "oversized blob in git history", Severity: model.SeverityLow,
+						Category: "anomaly", Confidence: "medium", Scanner: "history", File: display,
+						Message: "Blob exceeds 1 MiB in git history — large committed files often hide payloads or bloat every clone.",
+					})
+				}
 				if opts.IncludeBinaries && binscan.IsBinaryData(data) {
 					var mode uint32 = 0o755
 					findings = append(findings, binscan.Scan(display, data, mode, int64(len(data)))...)
