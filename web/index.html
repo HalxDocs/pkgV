@@ -4,42 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pkgV — browser scanner</title>
+<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
 <style>
   :root { color-scheme: dark; }
-  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; background: #0d1117; color: #e6edf3; }
-  h1 { font-size: 1.6rem; } .sub { color: #8b949e; }
-  #drop { border: 2px dashed #30363d; border-radius: 12px; padding: 2rem; text-align: center; color: #8b949e; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; background: #0d1117; color: #e6edf3; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  .sub { color: #8b949e; margin-top: 0; }
+  #drop { border: 2px dashed #30363d; border-radius: 12px; padding: 2rem 1rem; text-align: center; color: #8b949e; }
   #drop.over { border-color: #1f6feb; color: #c9d1d9; }
-  button { background: #238636; color: #fff; border: 0; border-radius: 6px; padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+  .choose-btn { display: inline-block; background: #21262d; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: .7rem 1.2rem; font-size: 1rem; cursor: pointer; margin: .25rem; }
+  .choose-btn:hover { border-color: #8b949e; }
+  #picker { display: none; }
+  button { background: #238636; color: #fff; border: 0; border-radius: 6px; padding: .7rem 1.4rem; font-size: 1rem; cursor: pointer; margin-top: .75rem; width: min(320px, 100%); }
   button:disabled { opacity: .5; cursor: wait; }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
+  .deep-row { margin-top: 1rem; font-size: .95rem; color: #c9d1d9; }
+  .deep-row input { width: 1.1rem; height: 1.1rem; vertical-align: -0.2rem; }
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 560px; }
   th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid #21262d; vertical-align: top; }
   .sev-critical { color: #f778ba; font-weight: 700; } .sev-high { color: #ff7b72; font-weight: 700; }
   .sev-medium { color: #d29922; } .sev-low { color: #39c5cf; } .sev-info { color: #8b949e; }
-  code { font-family: ui-monospace, monospace; }
+  code { font-family: ui-monospace, SFMono-Regular, monospace; }
   .note { color: #8b949e; font-size: .9rem; }
+  @media (max-width: 640px) {
+    body { margin: 1rem auto; padding: 0 .75rem; }
+    h1 { font-size: 1.3rem; }
+    #drop { padding: 1.25rem .75rem; }
+    .choose-btn, button { width: 100%; padding: .9rem 1rem; font-size: 1.05rem; }
+    .choose-btn { margin: .25rem 0; }
+    table { font-size: .85rem; min-width: 520px; }
+    th, td { padding: .4rem .4rem; }
+  }
 </style>
 </head>
 <body>
 <h1>pkgV — browser scanner</h1>
-<p class="sub">Scan code entirely on your device. Files are read in this page and checked locally with the same 136-rule engine as the native binary — nothing is uploaded.</p>
+<p class="sub">Scan code entirely on your device. Files are read in this page and checked locally with the same 144-rule engine as the native binary — nothing is uploaded.</p>
 
 <div id="drop">
-  <p>Drop files or a folder here, or choose:</p>
-  <input type="file" id="picker" multiple>
-  <input type="file" id="folderPicker" webkitdirectory multiple>
-  <p><button id="run" disabled>Loading scanner…</button></p>
+  <p>Drop files or a folder here, or use the one chooser below — it
+     accepts individual files and whole folders:</p>
+  <label class="choose-btn" for="picker">Choose files or folder</label>
+  <!-- One input for both: webkitdirectory enables folder picking where
+       supported (Chrome/Edge desktop & Android); elsewhere it degrades
+       to a normal multi-file picker (e.g. iOS Safari). -->
+  <input type="file" id="picker" multiple webkitdirectory hx-on:change="collectFiles(event.target.files)">
+  <div class="deep-row">
+    <label><input type="checkbox" id="deep" checked> Deep research (hidden Unicode, homoglyphs, covert channels, endpoint &amp; wallet patterns)</label>
+  </div>
+  <div>
+    <button id="run" disabled hx-on:click="runScan()">Loading scanner…</button>
+  </div>
   <p class="note">Text files up to 2 MiB each (max 500 files). Binary/archive/system scanning needs the native binary.</p>
 </div>
 
-<p id="status"></p>
+<p id="status" aria-live="polite"></p>
 <div id="results"></div>
 
 <script src="wasm_exec.js"></script>
 <script>
 const statusEl = document.getElementById('status');
 const runBtn = document.getElementById('run');
+const picker = document.getElementById('picker');
 let wasmReady = false;
+let selected = [];
 
 async function boot() {
   if (!WebAssembly.instantiateStreaming) {
@@ -56,52 +85,63 @@ async function boot() {
   runBtn.textContent = 'Scan selected files';
   statusEl.textContent = 'Scanner ready.';
 }
-boot().catch(e => { statusEl.textContent = 'Failed to load scanner: ' + e; });
 
-let selected = [];
-const drop = document.getElementById('drop');
-function collect(fileList) {
-  selected = Array.from(fileList).filter(f => f.size <= 2 * 1024 * 1024);
-  statusEl.textContent = selected.length + ' text file(s) selected. The cleaner files are, the quieter the result — findings only.';
+function collectFiles(fileList) {
+  selected = Array.from(fileList || []).filter(f => f.size <= 2 * 1024 * 1024);
+  statusEl.textContent = selected.length + ' text file(s) selected.';
 }
-document.getElementById('picker').addEventListener('change', e => collect(e.target.files));
-document.getElementById('folderPicker').addEventListener('change', e => collect(e.target.files));
-['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => collect(e.dataTransfer.files));
+window.collectFiles = collectFiles;
 
-runBtn.addEventListener('click', async () => {
+async function runScan() {
   if (!wasmReady || selected.length === 0) return;
   runBtn.disabled = true;
-  statusEl.textContent = 'Scanning ' + selected.length + ' file(s) locally…';
+  const deep = document.getElementById('deep').checked;
+  statusEl.textContent = 'Scanning ' + selected.length + ' file(s) locally' + (deep ? ' (deep research on)' : '') + '…';
   const inputs = [];
   for (const f of selected) {
     inputs.push({ path: f.webkitRelativePath || f.name, content: await f.text() });
   }
-  const raw = window.pkgvScanFiles(JSON.stringify(inputs));
-  const findings = JSON.parse(raw);
+  const findings = JSON.parse(window.pkgvScanFiles(JSON.stringify(inputs), deep));
   render(findings);
   runBtn.disabled = false;
+}
+window.runScan = runScan;
+
+const drop = document.getElementById('drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => collectFiles(e.dataTransfer.files));
+
+// Fallback if the htmx CDN is unreachable: bind the same handlers manually.
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    if (!window.htmx) {
+      picker.addEventListener('change', e => collectFiles(e.target.files));
+      runBtn.addEventListener('click', runScan);
+    }
+  }, 400);
 });
 
 function render(findings) {
   const box = document.getElementById('results');
   if (!findings.length) {
-    box.innerHTML = '<p>✅ No findings. (This scans text rules only — binaries, archives and host checks need the native binary.)</p>';
+    box.innerHTML = '<p>✅ No findings. (Deep checks and text rules only — binaries, archives and host checks need the native binary.)</p>';
     statusEl.textContent = 'No findings.';
     return;
   }
   const counts = {};
   findings.forEach(f => counts[f.severity] = (counts[f.severity] || 0) + 1);
   statusEl.textContent = findings.length + ' finding(s): ' + Object.entries(counts).map(([k, v]) => v + ' ' + k).join(', ');
-  let html = '<table><tr><th>Severity</th><th>Rule</th><th>Location</th><th>Message</th></tr>';
+  let html = '<div class="tablewrap"><table><tr><th>Severity</th><th>Rule</th><th>Location</th><th>Message</th></tr>';
   for (const f of findings) {
     const loc = f.file + (f.line ? ':' + f.line : '');
     html += '<tr><td class="sev-' + f.severity + '">' + f.severity.toUpperCase() + '</td><td><code>' + esc(f.rule_id) + '</code></td><td><code>' + esc(loc) + '</code></td><td>' + esc(f.message) + '</td></tr>';
   }
-  box.innerHTML = html + '</table>';
+  box.innerHTML = html + '</table></div>';
 }
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+boot().catch(e => { statusEl.textContent = 'Failed to load scanner: ' + e; });
 </script>
 <p class="note">Native binary (binaries, archives, git history, whole-computer): <a style="color:#58a6ff" href="https://github.com/HalxDocs/pkgV">github.com/HalxDocs/pkgV</a></p>
 </body>
