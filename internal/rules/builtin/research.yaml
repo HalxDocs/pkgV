@@ -1,0 +1,115 @@
+id: "research/anti-debug-source"
+title: "Anti-debugging checks in source"
+severity: medium
+category: "evasion"
+confidence: medium
+type: regex
+pattern: "(IsDebuggerPresent|CheckRemoteDebuggerPresent|BeingDebugged|ptrace\\s*\\(\\s*PTRACE_TRACEME|isDebuggerConnected)"
+keywords:
+  - "debuggerpresent"
+  - "ptrace"
+  - "beingdebugged"
+  - "isdebuggerconnected"
+
+---
+id: "research/vm-detection"
+title: "VM/sandbox environment detection"
+severity: medium
+category: "evasion"
+confidence: medium
+type: regex
+pattern: "(vmware|virtualbox|vboxservice|qemu-ga|hypervisor|sandboxie|wireshark|procmon)"
+flags: "i"
+keywords:
+  - "vmware"
+  - "virtualbox"
+  - "hypervisor"
+  - "sandboxie"
+  - "qemu"
+
+---
+id: "research/env-gated-exec"
+title: "Environment-gated execution (dormant payload shape)"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+patterns:
+  - "(getenv\\s*\\(|process\\.env|os\\.environ|Environment\\.GetEnvironmentVariable|std::getenv)"
+  - "(\\bexec\\w*\\s*\\(|\\bsystem\\s*\\(|popen\\s*\\(|Process\\.Start|Runtime\\.getRuntime|subprocess)"
+mode: all
+keywords:
+  - "getenv"
+  - "process.env"
+  - "os.environ"
+  - "Environment.GetEnvironmentVariable"
+
+---
+id: "research/time-gated-exec"
+title: "Time-gated execution (time-bomb shape)"
+severity: high
+category: "execution"
+confidence: high
+type: regex
+patterns:
+  - "(time\\.time\\s*\\(|Date\\.now\\s*\\(|datetime\\.now|chrono::|gettimeofday|SystemTime::now)"
+  - "(\\bexec\\w*\\s*\\(|\\bsystem\\s*\\(|popen\\s*\\(|Runtime\\.getRuntime|subprocess)"
+mode: all
+keywords:
+  - "time.time"
+  - "Date.now"
+  - "datetime"
+  - "gettimeofday"
+  - "SystemTime"
+
+---
+id: "research/dns-exfiltration-shape"
+title: "Long-subdomain DNS exfiltration shape"
+severity: medium
+category: "malware"
+confidence: medium
+type: regex
+pattern: "(?:[a-z0-9]{20,}\\.){2,}(?:com|net|org|io|info|xyz|top|club)\\b"
+flags: "i"
+
+---
+id: "research/signal-ignore-persistence"
+title: "Signal/termination handling suppression"
+severity: medium
+category: "evasion"
+confidence: medium
+type: regex
+pattern: "(signal\\s*\\(\\s*SIGTERM\\s*,\\s*SIG_IGN|signal\\s*\\(\\s*SIGINT\\s*,\\s*SIG_IGN|atexit\\s*\\(|trap\\b[^\"\\n]*EXIT)"
+keywords:
+  - "sigterm"
+  - "sigint"
+  - "atexit"
+  - "trap"
+
+---
+id: "research/windows-run-key"
+title: "Windows Run-key persistence in source"
+severity: high
+category: "persistence"
+confidence: high
+type: regex
+pattern: "(CurrentVersion\\\\\\\\Run|RegSetValue[^\"\\n]*\\\\Run\\b)"
+keywords:
+  - "CurrentVersion"
+  - "RegSetValue"
+
+---
+id: "research/service-install-source"
+title: "Service/scheduled-task installation in source"
+severity: high
+category: "persistence"
+confidence: high
+type: regex
+pattern: "(CreateService\\s*\\(|New-Service\\b|schtasks\\s*/create|Register-ScheduledTask|launchctl\\s+load|systemctl\\s+enable)"
+flags: "i"
+keywords:
+  - "CreateService"
+  - "New-Service"
+  - "schtasks"
+  - "launchctl"
+  - "systemctl"
