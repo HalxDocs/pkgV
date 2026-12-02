@@ -21,6 +21,7 @@ ignore_paths:
   - "internal/model/**"
   - "internal/distrotrust/**"
   - "internal/detonate/**"
+  - "internal/webui/**"
   - "*.md"
   - "**/go.sum"
   - "README.md"

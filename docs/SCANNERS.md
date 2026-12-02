@@ -8,7 +8,8 @@
 - Text files: rule engine (136 built-in rules). See `docs/RULES.md`.
 - **Binaries** (`--include-binaries`): magic detection (ELF/Mach-O/PE/class/Wasm/ar), ASCII+UTF-16 strings fed to the engine, known-bad indicators (miner pools, Meterpreter/Mimikatz, `/dev/tcp`, injection APIs), capability combos (≥3 injection APIs, network+exec, credential clusters, anti-analysis, keylogging), PE section entropy + writable/executable sections, temp-dir/setuid executable checks. In full-system mode, **dpkg-verified** binaries are trusted and skipped.
 - **Archives** (default on): zip/tar/tar.gz/jar/war/ear/nupkg/whl/apk/gem inspected in memory — traversal entries, embedded scripts/binaries, credential files, nested archives; text entries are rule-scanned as `archive!entry`. Caps: 5,000 entries, 1 MiB/entry, 16 MiB total, depth 3.
-- **Deep decode:** base64/hex/XOR payloads are decoded and re-scanned (depth ≤ 2).
+- **Deep decode:** base64/hex/XOR/ROT13-Caesar/char-code/reversed-token payloads are decoded and re-scanned (depth ≤ 2).
+- **Anomaly research:** filename/magic checks always run (double extensions, system-process look-alike names, binary content in text-named files, executable text files). With `--deep`: oversized lines, hidden zero-width/bidi Unicode, mixed-script homoglyph identifiers, hardcoded IP:port endpoints and wallet addresses, and covert trailing-whitespace channels.
 
 ## npm
 

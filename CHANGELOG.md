@@ -6,7 +6,20 @@ All notable changes to pkgV are documented here. Format follows
 
 ## [Unreleased]
 
-- Nothing yet. See [ROADMAP.md](ROADMAP.md) for tagged upcoming work.
+### Added — deep research
+
+- Deep decode-and-rescan extended: ROT13/Caesar brute-force (marker-gated),
+  numeric character-code arrays, and reversed-token payloads.
+- Anomaly engine (`internal/anomaly`): magic-vs-extension mismatches,
+  double-extension disguises, system-process filename look-alikes,
+  executable text files; `--deep` adds oversized lines, hidden
+  zero-width/bidi Unicode, homoglyph identifiers, hardcoded IP:port
+  endpoints, crypto wallet addresses, and covert-whitespace detection.
+- History scanner flags executable binaries and oversized blobs
+  committed to git history.
+- Dormant-code research rules: env/time-gated execution, anti-debug and
+  VM detection in source, DNS-exfiltration shapes, Run-key/service
+  persistence installers (144 rules total).
 
 ## [1.0.2] - 2026-12-14
 
